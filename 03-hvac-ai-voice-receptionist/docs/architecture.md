@@ -34,8 +34,8 @@ N8N AUTOMATION BACKEND (15 Production Workflows + Phase 1 Verifier)
    |                    |                    |                    |                    |
    v                    v                    v                    v                    v
 SUPABASE CLOUD   GOOGLE CALENDAR          GMAIL                TWILIO          EXTERNAL CRM
-(Primary DB /    (kunaldekate390@       (Owner &              (Customer &      (HubSpot OAuth2
- Source of Truth) gmail.com / OAuth2)    Escalation Alerts)    On-Call SMS)     <CREDENTIAL_ID>)
+(Primary DB /    (alerts@example.com     (Owner &              (Customer &      (HubSpot OAuth2
+ Source of Truth)  / OAuth2)             Escalation Alerts)    On-Call SMS)     <CREDENTIAL_ID>)
    |
    v
 NEXT.JS DEMO DASHBOARD (Separate Read/Reporting App)
