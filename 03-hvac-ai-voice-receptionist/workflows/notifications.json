@@ -1,0 +1,1548 @@
+{
+  "id": "sOadWBQR6jsOm7zr",
+  "name": "HVAC – WF9 Customer SMS Notifications",
+  "active": true,
+  "publicationStatus": {
+    "status": "published",
+    "versionId": "cca3c2b2-918d-47ad-84cc-3993ac8755a1",
+    "liveVersionId": "cca3c2b2-918d-47ad-84cc-3993ac8755a1",
+    "pendingVersionId": null,
+    "triggers": [
+      {
+        "nodeId": "e2f3584a-5bcc-4741-8168-b7661d53b335",
+        "status": "activated",
+        "errorMessage": null
+      }
+    ],
+    "errorMessage": null
+  },
+  "isArchived": false,
+  "versionId": "252a0d02-aa06-47eb-a26b-0bb562f379ae",
+  "activeVersionId": "cca3c2b2-918d-47ad-84cc-3993ac8755a1",
+  "triggerCount": 1,
+  "nodeCount": 17,
+  "createdAt": "2026-12-13T16:45:47.538Z",
+  "updatedAt": "2026-12-13T16:47:47.956Z",
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": true,
+    "errorWorkflow": "V71V7RSIhXwY1mUx",
+    "binaryMode": "separate"
+  },
+  "tags": [],
+  "parentFolderId": null,
+  "scopes": [
+    "execution:delete",
+    "execution:list",
+    "execution:read",
+    "execution:reveal",
+    "workflow:create",
+    "workflow:delete",
+    "workflow:disableRedaction",
+    "workflow:enableRedaction",
+    "workflow:execute",
+    "workflow:execute-chat",
+    "workflow:export",
+    "workflow:import",
+    "workflow:list",
+    "workflow:move",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:share",
+    "workflow:unpublish",
+    "workflow:unshare",
+    "workflow:update"
+  ],
+  "canExecute": true,
+  "connections": {
+    "Webhook Send SMS": {
+      "main": [
+        [
+          {
+            "node": "Validate & Render SMS Template",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate & Render SMS Template": {
+      "main": [
+        [
+          {
+            "node": "Input Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Input Valid?": {
+      "main": [
+        [
+          {
+            "node": "Fetch Business Config",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 400 Invalid Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Business Config": {
+      "main": [
+        [
+          {
+            "node": "Business Found?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Business Found?": {
+      "main": [
+        [
+          {
+            "node": "Check Notification Idempotency",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 404 Business Not Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Notification Idempotency": {
+      "main": [
+        [
+          {
+            "node": "Duplicate SMS?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Duplicate SMS?": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 Duplicate Prevented",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Compose Localized SMS Body",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compose Localized SMS Body": {
+      "main": [
+        [
+          {
+            "node": "Real SMS Enabled & From Set?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Real SMS Enabled & From Set?": {
+      "main": [
+        [
+          {
+            "node": "Send Customer SMS (Twilio)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Dev-Mode SMS Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Customer SMS (Twilio)": {
+      "main": [
+        [
+          {
+            "node": "Log SMS Sent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log SMS Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log SMS Sent": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 SMS Processed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log SMS Failure": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 SMS Processed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Dev-Mode SMS Audit": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 SMS Processed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hvac/send-sms",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "e2f3584a-5bcc-4741-8168-b7661d53b335",
+      "name": "Webhook Send SMS",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        96
+      ],
+      "webhookId": "0b775147-9b3a-4f8f-b1d3-e57ee8f32ab6",
+      "notes": "POST /webhook/hvac/send-sms - Customer SMS confirmations, reminders, reschedules, cancellations & follow-ups with dev-mode guard and delivery tracking"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const raw = $input.item.json.body ?? $input.item.json;\nconst isUuid = (v) => typeof v === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v.trim());\nconst clean = (v) => (v === undefined || v === null) ? '' : String(v).trim();\nconst cleanPhone = (p) => {\n  const s = clean(p);\n  if (!s) return '';\n  const digits = s.replace(/[^0-9+]/g, '');\n  return digits.startsWith('+') ? digits : (digits.length === 10 ? '+1' + digits : digits);\n};\n\nconst business_id = clean(raw.business_id);\nconst to_phone = cleanPhone(raw.customer_phone || raw.to || raw.phone);\nconst notification_type_raw = clean(raw.notification_type || raw.type || 'booking_confirmation').toLowerCase();\nconst allowedTypes = {\n  booking_confirmation: 'booking_confirmation',\n  reminder: 'reminder',\n  reschedule: 'reschedule',\n  reschedule_confirmation: 'reschedule',\n  cancellation: 'cancellation',\n  cancellation_confirmation: 'cancellation',\n  follow_up: 'follow_up',\n};\nconst notification_type = allowedTypes[notification_type_raw];\n\nif (!isUuid(business_id)) {\n  return { validation: { valid: false, message: 'Valid business_id UUID is required' } };\n}\nif (!to_phone || !/^\\+?[1-9]\\d{7,14}$/.test(to_phone)) {\n  return { validation: { valid: false, message: 'Valid customer_phone (E.164 recommended) is required' } };\n}\nif (!notification_type) {\n  return { validation: { valid: false, message: 'Unsupported notification_type. Use booking_confirmation, reminder, reschedule, cancellation, or follow_up' } };\n}\n\nreturn {\n  validation: { valid: true, message: null },\n  business_id,\n  customer_id: isUuid(raw.customer_id) ? clean(raw.customer_id) : null,\n  service_job_id: isUuid(raw.service_job_id) ? clean(raw.service_job_id) : null,\n  appointment_id: isUuid(raw.appointment_id) ? clean(raw.appointment_id) : null,\n  call_id: isUuid(raw.call_id) ? clean(raw.call_id) : null,\n  to_phone,\n  customer_name: clean(raw.customer_name) || 'there',\n  service_label: clean(raw.service_name || raw.service_type || 'HVAC service').replace(/_/g, ' '),\n  date_label: clean(raw.date_label || raw.appointment_date || ''),\n  time_label: clean(raw.time_label || raw.appointment_time || ''),\n  language: clean(raw.language || 'en').toLowerCase() === 'es' ? 'es' : 'en',\n  custom_message: clean(raw.message),\n  notification_type,\n  idempotency_key: clean(raw.idempotency_key) || ('sms-' + notification_type + '-' + business_id + '-' + to_phone + '-' + (clean(raw.appointment_id) || Date.now())),\n  has_explicit_idempotency: Boolean(clean(raw.idempotency_key)),\n  send_real_sms: raw.send_real_sms === true,\n  twilio_from: cleanPhone(raw.twilio_from),\n  status_callback: clean(raw.status_callback),\n};"
+      },
+      "id": "96418632-fd99-43da-accc-a7f820b1fc5f",
+      "name": "Validate & Render SMS Template",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "c-valid",
+              "leftValue": "={{ $json.validation.valid }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "83f24a2e-1346-4a81-b312-db9867cadc99",
+      "name": "Input Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "businesses",
+        "limit": 1,
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $json.business_id }}"
+            }
+          ]
+        }
+      },
+      "id": "89f70d21-8f62-4763-9bcc-9b40a5698e50",
+      "name": "Fetch Business Config",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        720,
+        320
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "c-biz",
+              "leftValue": "={{ $json.id }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "d04359f8-9713-4b76-8222-14a4ab112c11",
+      "name": "Business Found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        944,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "notifications",
+        "limit": 1,
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "business_id",
+              "condition": "eq",
+              "keyValue": "={{ $(\"Validate & Render SMS Template\").item.json.business_id }}"
+            },
+            {
+              "keyName": "idempotency_key",
+              "condition": "eq",
+              "keyValue": "={{ $(\"Validate & Render SMS Template\").item.json.idempotency_key }}"
+            }
+          ]
+        }
+      },
+      "id": "237512fc-5ee3-4e0d-9d57-40a11c440b07",
+      "name": "Check Notification Idempotency",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1168,
+        224
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "c-dup",
+              "leftValue": "={{ Boolean($json.id) && $(\"Validate & Render SMS Template\").item.json.has_explicit_idempotency }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c9e80038-f35c-4a58-8faf-782f01073e63",
+      "name": "Duplicate SMS?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1392,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { success: true, duplicate_prevented: true, notification_id: $json.id, status: $json.status, recipient: $json.recipient, message_body: $json.body } }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "f5ca1e22-be81-4ab2-9a4e-eff1cb8916d2",
+      "name": "Respond 200 Duplicate Prevented",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1616,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const v = $('Validate & Render SMS Template').item.json;\nconst biz = $('Fetch Business Config').item.json;\nconst bizName = biz.name || 'Apex Heating & Cooling';\nconst firstName = (v.customer_name || 'there').split(' ')[0];\nconst when = [v.date_label, v.time_label].filter(Boolean).join(v.language === 'es' ? ' a las ' : ' at ');\n\nlet body = v.custom_message;\nif (!body) {\n  if (v.language === 'es') {\n    if (v.notification_type === 'booking_confirmation') {\n      body = 'Hola ' + firstName + ', su cita de ' + v.service_label + ' con ' + bizName + ' esta confirmada' + (when ? ' para ' + when : '') + '. Un tecnico se comunicara antes de llegar.';\n    } else if (v.notification_type === 'reminder') {\n      body = 'Recordatorio de ' + bizName + ': Hola ' + firstName + ', su servicio de ' + v.service_label + ' esta programado' + (when ? ' para ' + when : '') + '.';\n    } else if (v.notification_type === 'reschedule') {\n      body = 'Hola ' + firstName + ', su cita de ' + v.service_label + ' con ' + bizName + ' fue reprogramada' + (when ? ' para ' + when : '') + '.';\n    } else if (v.notification_type === 'cancellation') {\n      body = 'Hola ' + firstName + ', su cita de ' + v.service_label + ' con ' + bizName + ' ha sido cancelada. Responda o llame al ' + (biz.phone || '') + ' si desea reprogramar.';\n    } else {\n      body = 'Hola ' + firstName + ', gracias por elegir a ' + bizName + '. Esperamos que su servicio de ' + v.service_label + ' haya sido excelente.';\n    }\n  } else {\n    if (v.notification_type === 'booking_confirmation') {\n      body = 'Hi ' + firstName + ', your ' + v.service_label + ' appointment with ' + bizName + ' is confirmed' + (when ? ' for ' + when : '') + '. A technician will contact you before arriving.';\n    } else if (v.notification_type === 'reminder') {\n      body = 'Reminder from ' + bizName + ': Hi ' + firstName + ', your ' + v.service_label + ' appointment is scheduled' + (when ? ' for ' + when : '') + '.';\n    } else if (v.notification_type === 'reschedule') {\n      body = 'Hi ' + firstName + ', your ' + v.service_label + ' appointment with ' + bizName + ' has been rescheduled' + (when ? ' to ' + when : '') + '.';\n    } else if (v.notification_type === 'cancellation') {\n      body = 'Hi ' + firstName + ', your ' + v.service_label + ' appointment with ' + bizName + ' has been cancelled. Reply or call ' + (biz.phone || '') + ' if you need to rebook.';\n    } else {\n      body = 'Hi ' + firstName + ', thank you for choosing ' + bizName + '! Please reply or call ' + (biz.phone || '') + ' if you need anything after your ' + v.service_label + ' visit.';\n    }\n  }\n}\n\nconst canSendReal = Boolean(v.send_real_sms && v.twilio_from);\nreturn {\n  ...v,\n  business_name: bizName,\n  message_body: body,\n  can_send_real: canSendReal,\n  from_number: v.twilio_from || biz.phone || '',\n};"
+      },
+      "id": "3c4e763f-1e63-4468-8af8-8d9fc1de8c25",
+      "name": "Compose Localized SMS Body",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1616,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "c-real",
+              "leftValue": "={{ $json.can_send_real }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "ae91fb96-6a04-4611-82ec-7436bece5244",
+      "name": "Real SMS Enabled & From Set?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1840,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "from": "={{ $json.twilio_from }}",
+        "to": "={{ $json.to_phone }}",
+        "message": "={{ $json.message_body }}",
+        "options": {
+          "statusCallback": "={{ $json.status_callback || undefined }}"
+        }
+      },
+      "id": "c0d3dff5-09ef-45a6-8ad2-3297037cb51b",
+      "name": "Send Customer SMS (Twilio)",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        2064,
+        224
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "tableId": "notifications",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "business_id",
+              "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.business_id }}"
+            },
+            {
+              "fieldId": "customer_id",
+              "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.customer_id }}"
+            },
+            {
+              "fieldId": "service_job_id",
+              "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.service_job_id }}"
+            },
+            {
+              "fieldId": "appointment_id",
+              "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.appointment_id }}"
+            },
+            {
+              "fieldId": "call_id",
+              "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.call_id }}"
+            },
+            {
+              "fieldId": "channel",
+              "fieldValue": "sms"
+            },
+            {
+              "fieldId": "notification_type",
+              "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.notification_type }}"
+            },
+            {
+              "fieldId": "recipient",
+              "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.to_phone }}"
+            },
+            {
+              "fieldId": "body",
+              "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.message_body }}"
+            },
+            {
+              "fieldId": "status",
+              "fieldValue": "={{ $json.status || \"sent\" }}"
+            },
+            {
+              "fieldId": "provider",
+              "fieldValue": "twilio"
+            },
+            {
+              "fieldId": "provider_message_id",
+              "fieldValue": "={{ $json.sid || \"\" }}"
+            },
+            {
+              "fieldId": "idempotency_key",
+              "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.idempotency_key }}"
+            },
+            {
+              "fieldId": "sent_at",
+              "fieldValue": "={{ $now.toISO() }}"
+            }
+          ]
+        }
+      },
+      "id": "3f2e1d72-a9aa-4015-8cb0-55f8456297f7",
+      "name": "Log SMS Sent",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2288,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { success: $json.status !== \"failed\", duplicate_prevented: false, notification_id: $json.id, channel: $json.channel, notification_type: $json.notification_type, recipient: $json.recipient, delivery_status: $json.status, provider: $json.provider, provider_message_id: $json.provider_message_id || null, error_message: $json.error_message || null, message_body: $json.body } }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "0d6a12ab-07be-4a87-8d60-378f4cea7630",
+      "name": "Respond 200 SMS Processed",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2512,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "tableId": "notifications",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "business_id",
+              "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.business_id }}"
+            },
+            {
+              "fieldId": "customer_id",
+              "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.customer_id }}"
+            },
+            {
+              "fieldId": "service_job_id",
+              "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.service_job_id }}"
+            },
+            {
+              "fieldId": "appointment_id",
+              "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.appointment_id }}"
+            },
+            {
+              "fieldId": "call_id",
+              "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.call_id }}"
+            },
+            {
+              "fieldId": "channel",
+              "fieldValue": "sms"
+            },
+            {
+              "fieldId": "notification_type",
+              "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.notification_type }}"
+            },
+            {
+              "fieldId": "recipient",
+              "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.to_phone }}"
+            },
+            {
+              "fieldId": "body",
+              "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.message_body }}"
+            },
+            {
+              "fieldId": "status",
+              "fieldValue": "failed"
+            },
+            {
+              "fieldId": "provider",
+              "fieldValue": "twilio"
+            },
+            {
+              "fieldId": "error_message",
+              "fieldValue": "={{ $json.error?.message || $json.message || \"Twilio SMS delivery error\" }}"
+            },
+            {
+              "fieldId": "idempotency_key",
+              "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.idempotency_key }}"
+            }
+          ]
+        }
+      },
+      "id": "2f4f783f-5c75-45b4-8a4d-f957f2d25cc4",
+      "name": "Log SMS Failure",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2288,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "tableId": "notifications",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "business_id",
+              "fieldValue": "={{ $json.business_id }}"
+            },
+            {
+              "fieldId": "customer_id",
+              "fieldValue": "={{ $json.customer_id }}"
+            },
+            {
+              "fieldId": "service_job_id",
+              "fieldValue": "={{ $json.service_job_id }}"
+            },
+            {
+              "fieldId": "appointment_id",
+              "fieldValue": "={{ $json.appointment_id }}"
+            },
+            {
+              "fieldId": "call_id",
+              "fieldValue": "={{ $json.call_id }}"
+            },
+            {
+              "fieldId": "channel",
+              "fieldValue": "sms"
+            },
+            {
+              "fieldId": "notification_type",
+              "fieldValue": "={{ $json.notification_type }}"
+            },
+            {
+              "fieldId": "recipient",
+              "fieldValue": "={{ $json.to_phone }}"
+            },
+            {
+              "fieldId": "body",
+              "fieldValue": "={{ $json.message_body }}"
+            },
+            {
+              "fieldId": "status",
+              "fieldValue": "simulated_dev"
+            },
+            {
+              "fieldId": "provider",
+              "fieldValue": "dev_noop"
+            },
+            {
+              "fieldId": "error_message",
+              "fieldValue": "Real SMS disabled in dev mode (set send_real_sms=true and twilio_from once A2P 10DLC number is active)"
+            },
+            {
+              "fieldId": "idempotency_key",
+              "fieldValue": "={{ $json.idempotency_key }}"
+            }
+          ]
+        }
+      },
+      "id": "29f62fe9-96fd-48b4-bb85-d59952a9ccc4",
+      "name": "Log Dev-Mode SMS Audit",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2288,
+        512
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { success: false, error: \"Business not found\" } }}",
+        "options": {
+          "responseCode": 404
+        }
+      },
+      "id": "fef0d16e-dd85-4601-896d-1d815030a5f3",
+      "name": "Respond 404 Business Not Found",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1168,
+        416
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { success: false, error: $json.validation.message || \"Invalid SMS payload\" } }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "2b4f080a-67bc-4a89-b078-db01dfe2e792",
+      "name": "Respond 400 Invalid Input",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        832,
+        192
+      ]
+    }
+  ],
+  "nodeGroups": [
+    {
+      "id": "722f6c1c-8470-4a9e-a6e6-6f2937e1f55a",
+      "name": "SMS Template, Idempotency & Twilio Delivery Tracking",
+      "nodeNames": [
+        "Fetch Business Config",
+        "Business Found?",
+        "Respond 404 Business Not Found",
+        "Check Notification Idempotency",
+        "Duplicate SMS?",
+        "Respond 200 Duplicate Prevented",
+        "Compose Localized SMS Body",
+        "Real SMS Enabled & From Set?",
+        "Send Customer SMS (Twilio)",
+        "Log SMS Sent",
+        "Log SMS Failure",
+        "Log Dev-Mode SMS Audit",
+        "Respond 200 SMS Processed"
+      ],
+      "description": "Renders localized SMS, checks idempotency, sends via Twilio when enabled, and logs delivery"
+    }
+  ],
+  "activeVersion": {
+    "sameAsDraft": false,
+    "nodes": [
+      {
+        "id": "e2f3584a-5bcc-4741-8168-b7661d53b335",
+        "name": "Webhook Send SMS",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2.3,
+        "position": [
+          0,
+          96
+        ],
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "hvac/send-sms",
+          "authentication": "headerAuth",
+          "responseMode": "responseNode",
+          "options": {}
+        },
+        "webhookId": "0b775147-9b3a-4f8f-b1d3-e57ee8f32ab6",
+        "notes": "POST /webhook/hvac/send-sms - Customer SMS confirmations, reminders, reschedules, cancellations & follow-ups with dev-mode guard and delivery tracking"
+      },
+      {
+        "id": "96418632-fd99-43da-accc-a7f820b1fc5f",
+        "name": "Validate & Render SMS Template",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          224,
+          96
+        ],
+        "parameters": {
+          "mode": "runOnceForEachItem",
+          "jsCode": "const raw = $input.item.json.body ?? $input.item.json;\nconst isUuid = (v) => typeof v === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v.trim());\nconst clean = (v) => (v === undefined || v === null) ? '' : String(v).trim();\nconst cleanPhone = (p) => {\n  const s = clean(p);\n  if (!s) return '';\n  const digits = s.replace(/[^0-9+]/g, '');\n  return digits.startsWith('+') ? digits : (digits.length === 10 ? '+1' + digits : digits);\n};\n\nconst business_id = clean(raw.business_id);\nconst to_phone = cleanPhone(raw.customer_phone || raw.to || raw.phone);\nconst notification_type_raw = clean(raw.notification_type || raw.type || 'booking_confirmation').toLowerCase();\nconst allowedTypes = {\n  booking_confirmation: 'booking_confirmation',\n  reminder: 'reminder',\n  reschedule: 'reschedule',\n  reschedule_confirmation: 'reschedule',\n  cancellation: 'cancellation',\n  cancellation_confirmation: 'cancellation',\n  follow_up: 'follow_up',\n};\nconst notification_type = allowedTypes[notification_type_raw];\n\nif (!isUuid(business_id)) {\n  return { validation: { valid: false, message: 'Valid business_id UUID is required' } };\n}\nif (!to_phone || !/^\\+?[1-9]\\d{7,14}$/.test(to_phone)) {\n  return { validation: { valid: false, message: 'Valid customer_phone (E.164 recommended) is required' } };\n}\nif (!notification_type) {\n  return { validation: { valid: false, message: 'Unsupported notification_type. Use booking_confirmation, reminder, reschedule, cancellation, or follow_up' } };\n}\n\nreturn {\n  validation: { valid: true, message: null },\n  business_id,\n  customer_id: isUuid(raw.customer_id) ? clean(raw.customer_id) : null,\n  service_job_id: isUuid(raw.service_job_id) ? clean(raw.service_job_id) : null,\n  appointment_id: isUuid(raw.appointment_id) ? clean(raw.appointment_id) : null,\n  call_id: isUuid(raw.call_id) ? clean(raw.call_id) : null,\n  to_phone,\n  customer_name: clean(raw.customer_name) || 'there',\n  service_label: clean(raw.service_name || raw.service_type || 'HVAC service').replace(/_/g, ' '),\n  date_label: clean(raw.date_label || raw.appointment_date || ''),\n  time_label: clean(raw.time_label || raw.appointment_time || ''),\n  language: clean(raw.language || 'en').toLowerCase() === 'es' ? 'es' : 'en',\n  custom_message: clean(raw.message),\n  notification_type,\n  idempotency_key: clean(raw.idempotency_key) || ('sms-' + notification_type + '-' + business_id + '-' + to_phone + '-' + (clean(raw.appointment_id) || Date.now())),\n  has_explicit_idempotency: Boolean(clean(raw.idempotency_key)),\n  send_real_sms: raw.send_real_sms === true,\n  twilio_from: cleanPhone(raw.twilio_from),\n  status_callback: clean(raw.status_callback),\n};"
+        }
+      },
+      {
+        "id": "83f24a2e-1346-4a81-b312-db9867cadc99",
+        "name": "Input Valid?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.4,
+        "position": [
+          448,
+          96
+        ],
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict"
+            },
+            "conditions": [
+              {
+                "id": "c-valid",
+                "leftValue": "={{ $json.validation.valid }}",
+                "operator": {
+                  "type": "boolean",
+                  "operation": "true",
+                  "singleValue": true
+                }
+              }
+            ],
+            "combinator": "and"
+          }
+        }
+      },
+      {
+        "id": "89f70d21-8f62-4763-9bcc-9b40a5698e50",
+        "name": "Fetch Business Config",
+        "type": "n8n-nodes-base.supabase",
+        "typeVersion": 1,
+        "position": [
+          720,
+          320
+        ],
+        "parameters": {
+          "resource": "row",
+          "operation": "getAll",
+          "tableId": "businesses",
+          "returnAll": false,
+          "limit": 1,
+          "filterType": "manual",
+          "matchType": "allFilters",
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "id",
+                "condition": "eq",
+                "keyValue": "={{ $json.business_id }}"
+              }
+            ]
+          }
+        },
+        "alwaysOutputData": true
+      },
+      {
+        "id": "d04359f8-9713-4b76-8222-14a4ab112c11",
+        "name": "Business Found?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.4,
+        "position": [
+          944,
+          320
+        ],
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "loose"
+            },
+            "conditions": [
+              {
+                "id": "c-biz",
+                "leftValue": "={{ $json.id }}",
+                "operator": {
+                  "type": "string",
+                  "operation": "notEmpty",
+                  "singleValue": true
+                }
+              }
+            ],
+            "combinator": "and"
+          }
+        }
+      },
+      {
+        "id": "237512fc-5ee3-4e0d-9d57-40a11c440b07",
+        "name": "Check Notification Idempotency",
+        "type": "n8n-nodes-base.supabase",
+        "typeVersion": 1,
+        "position": [
+          1168,
+          224
+        ],
+        "parameters": {
+          "resource": "row",
+          "operation": "getAll",
+          "tableId": "notifications",
+          "returnAll": false,
+          "limit": 1,
+          "filterType": "manual",
+          "matchType": "allFilters",
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "business_id",
+                "condition": "eq",
+                "keyValue": "={{ $(\"Validate & Render SMS Template\").item.json.business_id }}"
+              },
+              {
+                "keyName": "idempotency_key",
+                "condition": "eq",
+                "keyValue": "={{ $(\"Validate & Render SMS Template\").item.json.idempotency_key }}"
+              }
+            ]
+          }
+        },
+        "alwaysOutputData": true
+      },
+      {
+        "id": "c9e80038-f35c-4a58-8faf-782f01073e63",
+        "name": "Duplicate SMS?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.4,
+        "position": [
+          1392,
+          224
+        ],
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "loose"
+            },
+            "conditions": [
+              {
+                "id": "c-dup",
+                "leftValue": "={{ Boolean($json.id) && $(\"Validate & Render SMS Template\").item.json.has_explicit_idempotency }}",
+                "operator": {
+                  "type": "boolean",
+                  "operation": "true",
+                  "singleValue": true
+                }
+              }
+            ],
+            "combinator": "and"
+          }
+        }
+      },
+      {
+        "id": "f5ca1e22-be81-4ab2-9a4e-eff1cb8916d2",
+        "name": "Respond 200 Duplicate Prevented",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.5,
+        "position": [
+          1616,
+          128
+        ],
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ { success: true, duplicate_prevented: true, notification_id: $json.id, status: $json.status, recipient: $json.recipient, message_body: $json.body } }}",
+          "options": {
+            "responseCode": 200
+          }
+        }
+      },
+      {
+        "id": "3c4e763f-1e63-4468-8af8-8d9fc1de8c25",
+        "name": "Compose Localized SMS Body",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1616,
+          320
+        ],
+        "parameters": {
+          "mode": "runOnceForEachItem",
+          "jsCode": "const v = $('Validate & Render SMS Template').item.json;\nconst biz = $('Fetch Business Config').item.json;\nconst bizName = biz.name || 'Apex Heating & Cooling';\nconst firstName = (v.customer_name || 'there').split(' ')[0];\nconst when = [v.date_label, v.time_label].filter(Boolean).join(v.language === 'es' ? ' a las ' : ' at ');\n\nlet body = v.custom_message;\nif (!body) {\n  if (v.language === 'es') {\n    if (v.notification_type === 'booking_confirmation') {\n      body = 'Hola ' + firstName + ', su cita de ' + v.service_label + ' con ' + bizName + ' esta confirmada' + (when ? ' para ' + when : '') + '. Un tecnico se comunicara antes de llegar.';\n    } else if (v.notification_type === 'reminder') {\n      body = 'Recordatorio de ' + bizName + ': Hola ' + firstName + ', su servicio de ' + v.service_label + ' esta programado' + (when ? ' para ' + when : '') + '.';\n    } else if (v.notification_type === 'reschedule') {\n      body = 'Hola ' + firstName + ', su cita de ' + v.service_label + ' con ' + bizName + ' fue reprogramada' + (when ? ' para ' + when : '') + '.';\n    } else if (v.notification_type === 'cancellation') {\n      body = 'Hola ' + firstName + ', su cita de ' + v.service_label + ' con ' + bizName + ' ha sido cancelada. Responda o llame al ' + (biz.phone || '') + ' si desea reprogramar.';\n    } else {\n      body = 'Hola ' + firstName + ', gracias por elegir a ' + bizName + '. Esperamos que su servicio de ' + v.service_label + ' haya sido excelente.';\n    }\n  } else {\n    if (v.notification_type === 'booking_confirmation') {\n      body = 'Hi ' + firstName + ', your ' + v.service_label + ' appointment with ' + bizName + ' is confirmed' + (when ? ' for ' + when : '') + '. A technician will contact you before arriving.';\n    } else if (v.notification_type === 'reminder') {\n      body = 'Reminder from ' + bizName + ': Hi ' + firstName + ', your ' + v.service_label + ' appointment is scheduled' + (when ? ' for ' + when : '') + '.';\n    } else if (v.notification_type === 'reschedule') {\n      body = 'Hi ' + firstName + ', your ' + v.service_label + ' appointment with ' + bizName + ' has been rescheduled' + (when ? ' to ' + when : '') + '.';\n    } else if (v.notification_type === 'cancellation') {\n      body = 'Hi ' + firstName + ', your ' + v.service_label + ' appointment with ' + bizName + ' has been cancelled. Reply or call ' + (biz.phone || '') + ' if you need to rebook.';\n    } else {\n      body = 'Hi ' + firstName + ', thank you for choosing ' + bizName + '! Please reply or call ' + (biz.phone || '') + ' if you need anything after your ' + v.service_label + ' visit.';\n    }\n  }\n}\n\nconst canSendReal = Boolean(v.send_real_sms && v.twilio_from);\nreturn {\n  ...v,\n  business_name: bizName,\n  message_body: body,\n  can_send_real: canSendReal,\n  from_number: v.twilio_from || biz.phone || '',\n};"
+        }
+      },
+      {
+        "id": "ae91fb96-6a04-4611-82ec-7436bece5244",
+        "name": "Real SMS Enabled & From Set?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.4,
+        "position": [
+          1840,
+          320
+        ],
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict"
+            },
+            "conditions": [
+              {
+                "id": "c-real",
+                "leftValue": "={{ $json.can_send_real }}",
+                "operator": {
+                  "type": "boolean",
+                  "operation": "true",
+                  "singleValue": true
+                }
+              }
+            ],
+            "combinator": "and"
+          }
+        }
+      },
+      {
+        "id": "c0d3dff5-09ef-45a6-8ad2-3297037cb51b",
+        "name": "Send Customer SMS (Twilio)",
+        "type": "n8n-nodes-base.twilio",
+        "typeVersion": 1,
+        "position": [
+          2064,
+          224
+        ],
+        "parameters": {
+          "resource": "sms",
+          "operation": "send",
+          "from": "={{ $json.twilio_from }}",
+          "to": "={{ $json.to_phone }}",
+          "toWhatsapp": false,
+          "message": "={{ $json.message_body }}",
+          "options": {
+            "statusCallback": "={{ $json.status_callback || undefined }}"
+          }
+        },
+        "onError": "continueErrorOutput"
+      },
+      {
+        "id": "3f2e1d72-a9aa-4015-8cb0-55f8456297f7",
+        "name": "Log SMS Sent",
+        "type": "n8n-nodes-base.supabase",
+        "typeVersion": 1,
+        "position": [
+          2288,
+          128
+        ],
+        "parameters": {
+          "resource": "row",
+          "operation": "create",
+          "tableId": "notifications",
+          "fieldsUi": {
+            "fieldValues": [
+              {
+                "fieldId": "business_id",
+                "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.business_id }}"
+              },
+              {
+                "fieldId": "customer_id",
+                "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.customer_id }}"
+              },
+              {
+                "fieldId": "service_job_id",
+                "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.service_job_id }}"
+              },
+              {
+                "fieldId": "appointment_id",
+                "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.appointment_id }}"
+              },
+              {
+                "fieldId": "call_id",
+                "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.call_id }}"
+              },
+              {
+                "fieldId": "channel",
+                "fieldValue": "sms"
+              },
+              {
+                "fieldId": "notification_type",
+                "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.notification_type }}"
+              },
+              {
+                "fieldId": "recipient",
+                "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.to_phone }}"
+              },
+              {
+                "fieldId": "body",
+                "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.message_body }}"
+              },
+              {
+                "fieldId": "status",
+                "fieldValue": "={{ $json.status || \"sent\" }}"
+              },
+              {
+                "fieldId": "provider",
+                "fieldValue": "twilio"
+              },
+              {
+                "fieldId": "provider_message_id",
+                "fieldValue": "={{ $json.sid || \"\" }}"
+              },
+              {
+                "fieldId": "idempotency_key",
+                "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.idempotency_key }}"
+              },
+              {
+                "fieldId": "sent_at",
+                "fieldValue": "={{ $now.toISO() }}"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "0d6a12ab-07be-4a87-8d60-378f4cea7630",
+        "name": "Respond 200 SMS Processed",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.5,
+        "position": [
+          2512,
+          320
+        ],
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ { success: $json.status !== \"failed\", duplicate_prevented: false, notification_id: $json.id, channel: $json.channel, notification_type: $json.notification_type, recipient: $json.recipient, delivery_status: $json.status, provider: $json.provider, provider_message_id: $json.provider_message_id || null, error_message: $json.error_message || null, message_body: $json.body } }}",
+          "options": {
+            "responseCode": 200
+          }
+        }
+      },
+      {
+        "id": "2f4f783f-5c75-45b4-8a4d-f957f2d25cc4",
+        "name": "Log SMS Failure",
+        "type": "n8n-nodes-base.supabase",
+        "typeVersion": 1,
+        "position": [
+          2288,
+          320
+        ],
+        "parameters": {
+          "resource": "row",
+          "operation": "create",
+          "tableId": "notifications",
+          "fieldsUi": {
+            "fieldValues": [
+              {
+                "fieldId": "business_id",
+                "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.business_id }}"
+              },
+              {
+                "fieldId": "customer_id",
+                "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.customer_id }}"
+              },
+              {
+                "fieldId": "service_job_id",
+                "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.service_job_id }}"
+              },
+              {
+                "fieldId": "appointment_id",
+                "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.appointment_id }}"
+              },
+              {
+                "fieldId": "call_id",
+                "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.call_id }}"
+              },
+              {
+                "fieldId": "channel",
+                "fieldValue": "sms"
+              },
+              {
+                "fieldId": "notification_type",
+                "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.notification_type }}"
+              },
+              {
+                "fieldId": "recipient",
+                "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.to_phone }}"
+              },
+              {
+                "fieldId": "body",
+                "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.message_body }}"
+              },
+              {
+                "fieldId": "status",
+                "fieldValue": "failed"
+              },
+              {
+                "fieldId": "provider",
+                "fieldValue": "twilio"
+              },
+              {
+                "fieldId": "error_message",
+                "fieldValue": "={{ $json.error?.message || $json.message || \"Twilio SMS delivery error\" }}"
+              },
+              {
+                "fieldId": "idempotency_key",
+                "fieldValue": "={{ $(\"Compose Localized SMS Body\").item.json.idempotency_key }}"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "29f62fe9-96fd-48b4-bb85-d59952a9ccc4",
+        "name": "Log Dev-Mode SMS Audit",
+        "type": "n8n-nodes-base.supabase",
+        "typeVersion": 1,
+        "position": [
+          2288,
+          512
+        ],
+        "parameters": {
+          "resource": "row",
+          "operation": "create",
+          "tableId": "notifications",
+          "fieldsUi": {
+            "fieldValues": [
+              {
+                "fieldId": "business_id",
+                "fieldValue": "={{ $json.business_id }}"
+              },
+              {
+                "fieldId": "customer_id",
+                "fieldValue": "={{ $json.customer_id }}"
+              },
+              {
+                "fieldId": "service_job_id",
+                "fieldValue": "={{ $json.service_job_id }}"
+              },
+              {
+                "fieldId": "appointment_id",
+                "fieldValue": "={{ $json.appointment_id }}"
+              },
+              {
+                "fieldId": "call_id",
+                "fieldValue": "={{ $json.call_id }}"
+              },
+              {
+                "fieldId": "channel",
+                "fieldValue": "sms"
+              },
+              {
+                "fieldId": "notification_type",
+                "fieldValue": "={{ $json.notification_type }}"
+              },
+              {
+                "fieldId": "recipient",
+                "fieldValue": "={{ $json.to_phone }}"
+              },
+              {
+                "fieldId": "body",
+                "fieldValue": "={{ $json.message_body }}"
+              },
+              {
+                "fieldId": "status",
+                "fieldValue": "simulated_dev"
+              },
+              {
+                "fieldId": "provider",
+                "fieldValue": "dev_noop"
+              },
+              {
+                "fieldId": "error_message",
+                "fieldValue": "Real SMS disabled in dev mode (set send_real_sms=true and twilio_from once A2P 10DLC number is active)"
+              },
+              {
+                "fieldId": "idempotency_key",
+                "fieldValue": "={{ $json.idempotency_key }}"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "fef0d16e-dd85-4601-896d-1d815030a5f3",
+        "name": "Respond 404 Business Not Found",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.5,
+        "position": [
+          1168,
+          416
+        ],
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ { success: false, error: \"Business not found\" } }}",
+          "options": {
+            "responseCode": 404
+          }
+        }
+      },
+      {
+        "id": "2b4f080a-67bc-4a89-b078-db01dfe2e792",
+        "name": "Respond 400 Invalid Input",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.5,
+        "position": [
+          832,
+          192
+        ],
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ { success: false, error: $json.validation.message || \"Invalid SMS payload\" } }}",
+          "options": {
+            "responseCode": 400
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Webhook Send SMS": {
+        "main": [
+          [
+            {
+              "node": "Validate & Render SMS Template",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Validate & Render SMS Template": {
+        "main": [
+          [
+            {
+              "node": "Input Valid?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Input Valid?": {
+        "main": [
+          [
+            {
+              "node": "Fetch Business Config",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Respond 400 Invalid Input",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Fetch Business Config": {
+        "main": [
+          [
+            {
+              "node": "Business Found?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Business Found?": {
+        "main": [
+          [
+            {
+              "node": "Check Notification Idempotency",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Respond 404 Business Not Found",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Check Notification Idempotency": {
+        "main": [
+          [
+            {
+              "node": "Duplicate SMS?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Duplicate SMS?": {
+        "main": [
+          [
+            {
+              "node": "Respond 200 Duplicate Prevented",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Compose Localized SMS Body",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Compose Localized SMS Body": {
+        "main": [
+          [
+            {
+              "node": "Real SMS Enabled & From Set?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Real SMS Enabled & From Set?": {
+        "main": [
+          [
+            {
+              "node": "Send Customer SMS (Twilio)",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Log Dev-Mode SMS Audit",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Send Customer SMS (Twilio)": {
+        "main": [
+          [
+            {
+              "node": "Log SMS Sent",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Log SMS Failure",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Log SMS Sent": {
+        "main": [
+          [
+            {
+              "node": "Respond 200 SMS Processed",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Log SMS Failure": {
+        "main": [
+          [
+            {
+              "node": "Respond 200 SMS Processed",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Log Dev-Mode SMS Audit": {
+        "main": [
+          [
+            {
+              "node": "Respond 200 SMS Processed",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "nodeGroups": [
+      {
+        "id": "722f6c1c-8470-4a9e-a6e6-6f2937e1f55a",
+        "name": "SMS Template, Idempotency & Twilio Delivery Tracking",
+        "nodeNames": [
+          "Fetch Business Config",
+          "Business Found?",
+          "Respond 404 Business Not Found",
+          "Check Notification Idempotency",
+          "Duplicate SMS?",
+          "Respond 200 Duplicate Prevented",
+          "Compose Localized SMS Body",
+          "Real SMS Enabled & From Set?",
+          "Send Customer SMS (Twilio)",
+          "Log SMS Sent",
+          "Log SMS Failure",
+          "Log Dev-Mode SMS Audit",
+          "Respond 200 SMS Processed"
+        ],
+        "description": "Renders localized SMS, checks idempotency, sends via Twilio when enabled, and logs delivery"
+      }
+    ]
+  },
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}

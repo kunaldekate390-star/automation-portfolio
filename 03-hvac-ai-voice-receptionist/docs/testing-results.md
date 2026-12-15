@@ -1,0 +1,51 @@
+# Testing Results
+
+All results below reflect actual n8n workflow executions inspected via `get_workflow_execution` (`status: "success"`) and live HTTP webhook verification.
+
+## Phase 1: Supabase Cloud Connection, Schema & CRUD Verification
+
+- **Workflow**: `HVAC – Phase 1 Supabase Verification` (`Kk0UTi3fq0dl6e3Y`), Execution `36`
+- **Verified**: Seed tenant lookup (`11111111-1111-4111-8111-111111111101`), all 10 tables readable (`businesses`, `customers`, `technicians`, `calls`, `service_jobs`, `appointments`, `notifications`, `emergency_events`, `handoff_requests`, `api_requests`), customer insert/read/update, FK `service_jobs` insert, and cleanup (`status: "phase_1_verified"`).
+
+## Phase 2–6 Comprehensive Test Matrix
+
+| Req # | Test Case | Workflow | Execution / Evidence | Result | Observed Verification |
+|---|---|---|---|---|---|
+| 1 | Successful booking + Calendar event + Job + Appt | WF5 (`3wDu2h9WweyLrLPc`) | Exec `48` | PASS | Created job `401c94f3-62ac-4aae-aa88-15c658ac3b0e` (`scheduled`), Google Calendar event `oekedcnqe274u6k2sdlvd3e9d0`, appointment `fa3ac656-85e5-4598-8b46-ef65db21e8a8` (`confirmed`) |
+| 2 | Returning customer lookup & history | WF2 (`InKMqWDtxD0Q2xKS`), WF1 (`1i1alJ6qKfqqEMgJ`) | Exec `37`, `39` | PASS | Loaded `John Carter` (`33333333-3333-4333-8333-333333333301`) + historical job; Exec `40` verified unknown phone `+12145559999` returned `Not Found` without customer creation |
+| 3 | Outside service area (`90210`) | WF3 (`dlEJOjVPasd6Iv5D`) | Exec `41` | PASS | Evaluated `90210` against `service_area_zips` (vs covered `75219` in Exec `38`) |
+| 4 | No available slots / no qualified technician (`75244` + `furnace_repair`) | WF4 (`AKbp82aVB01pozf9`) | Exec `65` (also Exec `47`, `61`) | PASS | Exec `47` returned 3 real slots; Exec `61` skipped closed Sunday (`2026-12-20`) to Monday `2026-12-21`; Exec `65` returned `qualified_technicians_count: 0`, `available_slots: []`, `no_technician_available: true`, `offer_human_assistance: true` |
+| 5 | Calendar failure fallback (`pending_confirmation`) | WF5 (`3wDu2h9WweyLrLPc`) | Exec `46` | PASS | Invalid `calendar_id_override` caught via `continueErrorOutput`; saved job `4b9e6455-2f09-4f24-9906-fe2180415ffe` + appt `899122ac-41a4-4bde-b295-f71a2541548f` as `pending_confirmation` and sent Gmail alert `1a270425e5353d39` |
+| 6 | Emergency gas-leak scenario & classification | WF1 (`1i1alJ6qKfqqEMgJ`), WF6 (`ormAUF8ntUfrxJCy`) | Exec `43`, `52` | PASS | Detected `"smell gas"` (`gas_leak`), set urgency `CRITICAL`, created call `bd1ade9d-4318-4ba8-b481-de6c36210f00` & `emergency_events` `17b59a49-29d1-48a1-93f4-babf5e7640ce` |
+| 7 | Emergency notification | WF6 (`ormAUF8ntUfrxJCy`) | Exec `52` | PASS | Resolved on-call tech `David Miller`, sent Gmail alert `1a270468ce694f96`, recorded `email_status: "sent"`, `sms_status: "skipped_dev_mode"`, logged `notifications` `23aaa83d-79c9-4027-98ba-98cfb05fab50` |
+| 8 | Human transfer initiation | WF7 (`IYnciK1SLBvCuE0l`) | Exec `53` | PASS | Returned escalation phone `+1-214-555-0150`, emailed dispatch `1a27046899062217`, saved `handoff_requests` `c67c507e-5234-4463-af21-3be70c59cf7e` |
+| 9 | Failed human transfer fallback | WF7 (`IYnciK1SLBvCuE0l`) | Exec `54` | PASS | `transfer_status: "failed"` triggered dispatch Gmail `1a270468dd66e871` and saved `handoff_requests` `d4f027a5-e94f-4a2e-81da-8765b116c266` (`transfer_status: "office_notified"`, `office_notified: true`) |
+| 10 | Duplicate booking prevention | WF5 (`3wDu2h9WweyLrLPc`) | Exec `49` | PASS | Idempotency key `idem-phase3-book-001` returned existing record without duplicate DB/calendar writes |
+| 11 | Spanish language support (`es`) | WF1 (`1i1alJ6qKfqqEMgJ`), WF9 (`sOadWBQR6jsOm7zr`) | Exec `43`, `59`, `64` | PASS | Preserved `preferred_language: "es"` for `Maria Gonzalez` and generated localized Spanish reschedule (`717da307-9521-4371-ac20-35ea994afb75`) and reminder (`3ab8bbc3-51b3-4307-bdab-c9ca72c96730`, `"a las 3:00 PM"`) SMS records |
+| 12 | Cancellation | WF5C (`NoJpTuq3VtmWSAUF`) | Exec `51` | PASS | Deleted Calendar event `oekedcnqe274u6k2sdlvd3e9d0` and marked appointment `fa3ac656-85e5-4598-8b46-ef65db21e8a8` + job `401c94f3-62ac-4aae-aa88-15c658ac3b0e` as `cancelled` |
+| 13 | Rescheduling | WF5B (`Vt5yOOfIr7hcYT8g`) | Exec `50` | PASS | Moved appointment `fa3ac656-85e5-4598-8b46-ef65db21e8a8` & Calendar event `oekedcnqe274u6k2sdlvd3e9d0` to `2026-12-17T20:00:00+00:00` (`status: "rescheduled"`) |
+| 14 | Missing information (`400 Bad Request`) | WF5 (`3wDu2h9WweyLrLPc`) | Exec `62` | PASS | Rejected incomplete booking payload via `Respond 400 Bad Request` with per-field validation errors |
+| 15 | Invalid / missing authentication (`403`) | Live HTTPS Webhooks | Live `Invoke-WebRequest` (`test-suite.ps1`) | PASS | `/webhook/hvac/customer-lookup`, `/book-job`, `/after-call`, `/send-sms` all returned `HTTP 403` when called without Header Auth |
+| Edge A | After-Call transcript/summary + Idempotency | WF8 (`gZu6xYu8ylDuXczy`) | Exec `55`, `56`, `57` | PASS | Exec `56` skipped duplicate `call_phase2_test_001`; Exec `57` classified `ac_repair`, extracted email/ZIP, created customer `Elena Vance` + call `d17edf09-14bd-4974-96bd-268339e10307`, sent Gmail `1a2704b283ad9a4a` |
+| Edge B | Wrong number handling | WF1 (`1i1alJ6qKfqqEMgJ`) | Exec `63` | PASS | Recorded `call_edge_wrong_number_001` (`59411913-b686-4e8d-88eb-8b2e131764a4`, `intent: "wrong_number"`) with `customer_id: null` and zero job creation |
+| Edge C | SMS booking confirmation + duplicate guard | WF9 (`sOadWBQR6jsOm7zr`) | Exec `58`, `60` | PASS | Exec `58` logged dev-mode confirmation SMS `41281e2c-6357-4895-be70-5567eaea6a2b`; Exec `60` prevented duplicate on `idem-sms-phase6-001` |
+| Adapter | Voice AI Tool Adapter & Safety Helpers | Local JS (`src/adapters/`) | Node ESM check | PASS | Verified `9` Gemini/Vapi/Retell tool declarations, instantaneous EN/ES gas-leak safety detector, phone normalization, and `America/Chicago` DST formatting |
+
+## External CRM Synchronization (HubSpot) Test Matrix
+
+| Test # | Scenario | Workflow(s) | Execution / Evidence | Result | Observed Verification |
+|---|---|---|---|---|---|
+| CRM-1 | Manual / Webhook Sync (Post-Final-Edit Verification) | CRM Engine (`hQkjrNh4JACXHhvB`), HubSpot Adapter (`PoyBvDfoz7TI1XC5`) | Exec `90` -> Sub-exec `91` (also initial Exec `66` -> `67`) | PASS | Synced `John Carter` (`33333333-3333-4333-8333-333333333301`), job `401c94f3-62ac-4aae-aa88-15c658ac3b0e`, appt `fa3ac656-85e5-4598-8b46-ef65db21e8a8` -> HubSpot Contact `623538779864`, Deal `381555769070`, Meeting `437296292596` (`crm_sync_status: "synced"`) |
+| CRM-2 | Deduplication / Update Re-Sync | CRM Engine (`hQkjrNh4JACXHhvB`), HubSpot Adapter (`PoyBvDfoz7TI1XC5`) | Exec `68` -> Sub-exec `69` | PASS | Re-sync on `John Carter` updated existing HubSpot IDs (`623538779864` / `381555769070` / `437296292596`) without creating duplicate records |
+| CRM-3 | Phone-Only Customer Sync (No Email) | CRM Engine (`hQkjrNh4JACXHhvB`), HubSpot Adapter (`PoyBvDfoz7TI1XC5`) | Exec `86` -> Sub-exec `88` | PASS | Deduped phone-only `Sarah Jenkins` (`+12145550177`, `b5e7bed6-d334-4eec-81bf-e36977c6670f`) -> Contact `623463524080`, Deal `381329854138`, Meeting `437148176078` |
+| CRM-4 | Async Booking Hook (`WF5`) | WF5 (`3wDu2h9WweyLrLPc`) -> CRM Engine (`hQkjrNh4JACXHhvB`) | Exec `76` -> Async Exec `77` (`74ms` hook) | PASS | `WF5` booked `Sarah Jenkins` (`idem-crm-e2e-002`) and triggered non-blocking CRM sync -> Contact `623463524080`, Deal `381256701672`, Meeting `437280313020` |
+| CRM-5 | Async Reschedule Hook (`WF5B`) | WF5B (`Vt5yOOfIr7hcYT8g`) -> CRM Engine (`hQkjrNh4JACXHhvB`) | Exec `80` -> Async Exec `81` | PASS | Moved appointment `3873a7c8-...` to `2026-12-18` `16:00` and updated HubSpot Deal & Meeting (`RESCHEDULED`) |
+| CRM-6 | Async Cancel Hook (`WF5C`) | WF5C (`NoJpTuq3VtmWSAUF`) -> CRM Engine (`hQkjrNh4JACXHhvB`) | Exec `83` -> Async Exec `84` | PASS | Deleted Google Calendar event `gr8hr6ekf8p119gtvu8i3711o4` and updated HubSpot Deal (`closedlost`) + Meeting (`CANCELED`) |
+| CRM-7 | Async After-Call Hook (`WF8`) | WF8 (`gZu6xYu8ylDuXczy`) -> CRM Engine (`hQkjrNh4JACXHhvB`) | Exec `70` -> Async Exec `72` | PASS | Processed `Maria Gonzalez` (`call_crm_aftercall_001`) -> synced HubSpot Contact `623534270172` |
+| CRM-8 | Unknown Business Graceful Skip (Post-Final-Edit Verification) | CRM Engine (`hQkjrNh4JACXHhvB`) | Exec `89` | PASS | Unknown `business_id` `99999999-9999-4999-8999-999999999999` returned `crm_sync_status: "skipped"` and logged `api_requests` row `e13e693f-7114-4125-9e8f-027d5e83389e` with `business_id: null` (zero FK error) |
+| CRM-9 | Invalid Payload Validation (`400`) & Auth Check (`403`) | CRM Engine (`hQkjrNh4JACXHhvB`) | Exec `71` + Live `test-suite.ps1` | PASS | Exec `71` returned `400 Invalid Sync Input`; live `Invoke-WebRequest` without Header Auth returned `HTTP 403` across `/customer-lookup`, `/book-job`, `/after-call`, `/send-sms`, `/crm-sync`, `/vapi-events` |
+| VAPI-1 | Vapi Server Event Bridge Routing | Vapi Bridge (`k7mQLSdIHiEW6xUg`) | Exec `95` (`status-update` -> `WF1`), Exec `94` (`speech-update` -> `ignored`) | PASS | After fixing `Header Auth account` header name to `X-HVAC-Auth`, `Call WF1 Inbound Processor` returned live `HTTP 200` (`ok: true`, `call_record_id: ef084ba0-cb25-4ac3-adfa-044e583ced49`) |
+| VAPI-2 | Vapi Assistant Prompt, Credential, Server URL & Phone Routing | Vapi `HVAC AI RECEPTIONIST DEMO` (`a7b009e5-eb1e-407f-9b8c-32e3715deabb`) | `get_assistant`, `get_tool`, `update_phone_number` verified | PASS (Ready for Live Demo Call) | Attached `11` tools, bound Custom Credential `<CREDENTIAL_ID>` to all `9` `apiRequest` webhooks + `assistant.server` (`https://your-n8n-instance.example.com/webhook/hvac/vapi-events`), routed `+1XXXXXXXXXX` (`00c9f232-7026-40fd-9e4c-b2f74fede4f7`) to `a7b009e5-eb1e-407f-9b8c-32e3715deabb` |
+
+## Centralized Error Handler Linking
+- `HVAC – WF10 Centralized Error Handling` (`V71V7RSIhXwY1mUx`) is published and assigned as `settings.errorWorkflow` on all operational workflows (`WF1`–`WF9`, `CRM Synchronization Engine` `hQkjrNh4JACXHhvB`, `CRM Adapter (HubSpot)` `PoyBvDfoz7TI1XC5`, and `Vapi Server Event Bridge` `k7mQLSdIHiEW6xUg`).

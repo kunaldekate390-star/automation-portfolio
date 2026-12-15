@@ -1,0 +1,786 @@
+{
+  "id": "1i1alJ6qKfqqEMgJ",
+  "name": "HVAC – WF1 Inbound Call Processor",
+  "active": true,
+  "publicationStatus": {
+    "status": "published",
+    "versionId": "7e07647f-cc48-4230-bd40-e08b0bad562e",
+    "liveVersionId": "7e07647f-cc48-4230-bd40-e08b0bad562e",
+    "pendingVersionId": null,
+    "triggers": [
+      {
+        "nodeId": "54fae67e-5b51-48d5-9ded-0546f24989ee",
+        "status": "activated",
+        "errorMessage": null
+      }
+    ],
+    "errorMessage": null
+  },
+  "isArchived": false,
+  "versionId": "7e07647f-cc48-4230-bd40-e08b0bad562e",
+  "activeVersionId": "7e07647f-cc48-4230-bd40-e08b0bad562e",
+  "triggerCount": 1,
+  "nodeCount": 16,
+  "createdAt": "2026-12-13T15:43:37.923Z",
+  "updatedAt": "2026-12-13T16:46:43.037Z",
+  "settings": {
+    "timezone": "America/Chicago",
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "errorWorkflow": "V71V7RSIhXwY1mUx"
+  },
+  "tags": [],
+  "parentFolderId": null,
+  "description": "POST /webhook/hvac/inbound â€” Inbound call processor with tenant lookup, customer history, call upsert, emergency/pricing/wrong-number handling.",
+  "scopes": [
+    "execution:delete",
+    "execution:list",
+    "execution:read",
+    "execution:reveal",
+    "workflow:create",
+    "workflow:delete",
+    "workflow:disableRedaction",
+    "workflow:enableRedaction",
+    "workflow:execute",
+    "workflow:execute-chat",
+    "workflow:export",
+    "workflow:import",
+    "workflow:list",
+    "workflow:move",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:share",
+    "workflow:unpublish",
+    "workflow:unshare",
+    "workflow:update"
+  ],
+  "canExecute": true,
+  "connections": {
+    "Webhook Inbound Call": {
+      "main": [
+        [
+          {
+            "node": "Validate & Normalize Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate & Normalize Input": {
+      "main": [
+        [
+          {
+            "node": "Input Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Input Valid?": {
+      "main": [
+        [
+          {
+            "node": "Fetch Business Config",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 400 Bad Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Business Config": {
+      "main": [
+        [
+          {
+            "node": "Business Found?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Database Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Business Found?": {
+      "main": [
+        [
+          {
+            "node": "Lookup Customer by Phone",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 404 Business Not Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lookup Customer by Phone": {
+      "main": [
+        [
+          {
+            "node": "Fetch Customer Service History",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Database Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Customer Service History": {
+      "main": [
+        [
+          {
+            "node": "Check Existing Call",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Database Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Existing Call": {
+      "main": [
+        [
+          {
+            "node": "Call Record Exists?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Database Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Record Exists?": {
+      "main": [
+        [
+          {
+            "node": "Update Call Record",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Call Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Call Record": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 Inbound Context",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Database Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Call Record": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 Inbound Context",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Database Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "54fae67e-5b51-48d5-9ded-0546f24989ee",
+      "name": "Webhook Inbound Call",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        96
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hvac/inbound",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "0e616cf2-b8d4-4425-8c53-ff6d2b058efd"
+    },
+    {
+      "id": "51fd443d-d6fc-423f-98d1-5eb5037ce3cb",
+      "name": "Validate & Normalize Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        96
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "val-res",
+              "name": "validation",
+              "type": "object",
+              "value": "={{ (() => {\n  const b = ($json.body && typeof $json.body === 'object') ? $json.body : $json;\n  const errors = [];\n  const businessId = typeof b.business_id === 'string' ? b.business_id.trim() : '';\n  const callId = typeof b.call_id === 'string' ? b.call_id.trim() : '';\n  const rawPhone = typeof b.caller_phone === 'string' ? b.caller_phone.trim() : '';\n  if (!businessId) errors.push({ field: 'business_id', message: 'Missing required field \"business_id\"' });\n  else if (!/^[0-9a-fA-F-]{36}$/.test(businessId)) errors.push({ field: 'business_id', message: 'Expected UUID string for \"business_id\"' });\n  if (!callId) errors.push({ field: 'call_id', message: 'Missing required field \"call_id\"' });\n  if (!rawPhone) errors.push({ field: 'caller_phone', message: 'Missing required field \"caller_phone\"' });\n  const digits = rawPhone.replace(/\\D/g, '');\n  let normalizedPhone = rawPhone;\n  if (digits.length === 10) normalizedPhone = '+1' + digits;\n  else if (digits.length === 11 && digits.startsWith('1')) normalizedPhone = '+' + digits;\n  else if (rawPhone.startsWith('+')) normalizedPhone = '+' + digits;\n  const rawZip = typeof b.zip_code === 'string' ? b.zip_code.trim() : '';\n  const zipMatch = rawZip.match(/\\d{5}/);\n  const zipCode = zipMatch ? zipMatch[0] : '';\n  const rawIntent = typeof b.intent === 'string' ? b.intent.trim().toLowerCase().replace(/[\\s-]+/g, '_') : 'general_inquiry';\n  const rawService = typeof b.service_type === 'string' ? b.service_type.trim().toLowerCase().replace(/[\\s-]+/g, '_') : '';\n  const description = typeof b.description === 'string' ? b.description.trim() : '';\n  const rawUrgency = typeof b.urgency === 'string' ? b.urgency.trim().toLowerCase() : 'normal';\n  const combinedText = (rawIntent + ' ' + rawService + ' ' + description).toLowerCase();\n  const emergencyKeywords = ['gas leak', 'smell gas', 'smells like gas', 'carbon monoxide', 'co alarm', 'smoke', 'fire', 'electrical burning', 'burning smell', 'sparks'];\n  const matchedEmergency = emergencyKeywords.filter(k => combinedText.indexOf(k) !== -1);\n  const isEmergency = matchedEmergency.length > 0 || rawIntent === 'emergency' || rawUrgency === 'critical';\n  const details = {};\n  for (let i = 0; i < errors.length; i++) { details[errors[i].field] = errors[i].message; }\n  return {\n    valid: errors.length === 0,\n    message: errors.length ? ('Validation failed: ' + errors.map(e => e.message).join('; ')) : null,\n    details,\n    business_id: businessId,\n    call_id: callId,\n    caller_phone: normalizedPhone,\n    caller_name: typeof b.caller_name === 'string' ? b.caller_name.trim() : '',\n    intent: rawIntent || 'general_inquiry',\n    service_type: rawService,\n    description,\n    urgency: isEmergency ? 'critical' : (['low', 'normal', 'high', 'critical'].indexOf(rawUrgency) !== -1 ? rawUrgency : 'normal'),\n    address: typeof b.address === 'string' ? b.address.trim() : '',\n    zip_code: zipCode,\n    conversation_status: typeof b.conversation_status === 'string' && b.conversation_status.trim() ? b.conversation_status.trim() : 'in_progress',\n    language: typeof b.language === 'string' && b.language.trim() ? b.language.trim().toLowerCase() : 'en',\n    emergency_detected: isEmergency,\n    matched_emergency_keywords: matchedEmergency\n  };\n})() }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "316a55d6-92bf-4ebd-88e3-41fd888f9af3",
+      "name": "Input Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        96
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.validation.valid }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "5075c8bc-207d-4789-8cf4-38272d2d1c2d",
+      "name": "Fetch Business Config",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        720,
+        608
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "authentication": "secretKey",
+        "tableId": "businesses",
+        "returnAll": false,
+        "limit": 1,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate & Normalize Input').item.json.validation.business_id }}"
+            },
+            {
+              "keyName": "active",
+              "condition": "is",
+              "keyValue": "true"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "c31ecbe2-718a-4daf-aac7-783c7dd71dfd",
+      "name": "Business Found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        944,
+        544
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.id }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              },
+              "rightValue": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "255e2ca4-b528-4787-be5f-95ab17e3ece5",
+      "name": "Lookup Customer by Phone",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1168,
+        448
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "authentication": "secretKey",
+        "tableId": "customers",
+        "returnAll": false,
+        "limit": 1,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "business_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate & Normalize Input').item.json.validation.business_id }}"
+            },
+            {
+              "keyName": "phone",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate & Normalize Input').item.json.validation.caller_phone }}"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "f78eea41-a459-49d6-b040-09ac3b712c6c",
+      "name": "Fetch Customer Service History",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1392,
+        368
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "authentication": "secretKey",
+        "tableId": "service_jobs",
+        "returnAll": false,
+        "limit": 5,
+        "orderBy": "created_at.desc",
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "business_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate & Normalize Input').item.json.validation.business_id }}"
+            },
+            {
+              "keyName": "customer_id",
+              "condition": "eq",
+              "keyValue": "={{ $(\"Lookup Customer by Phone\").first().json.id || \"00000000-0000-0000-0000-000000000000\" }}"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "94aa0e16-0bf1-4db8-9495-ad1b40bc8ff7",
+      "name": "Check Existing Call",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1616,
+        304
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "authentication": "secretKey",
+        "tableId": "calls",
+        "returnAll": false,
+        "limit": 1,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "business_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate & Normalize Input').item.json.validation.business_id }}"
+            },
+            {
+              "keyName": "external_call_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate & Normalize Input').item.json.validation.call_id }}"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "0a4b6168-07ca-40a8-8771-289e491ee44f",
+      "name": "Call Record Exists?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1840,
+        224
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $('Check Existing Call').item.json.id }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              },
+              "rightValue": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "172eec2c-d2dd-49c5-9371-bd8babb4ad91",
+      "name": "Update Call Record",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2064,
+        128
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "authentication": "secretKey",
+        "tableId": "calls",
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $('Check Existing Call').item.json.id }}"
+            }
+          ]
+        },
+        "dataToSend": "defineBelow",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "customer_id",
+              "fieldValue": "={{ $(\"Lookup Customer by Phone\").first().json.id || null }}"
+            },
+            {
+              "fieldId": "caller_name",
+              "fieldValue": "={{ $(\"Validate & Normalize Input\").first().json.validation.caller_name || $(\"Lookup Customer by Phone\").first().json.full_name || null }}"
+            },
+            {
+              "fieldId": "intent",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.intent }}"
+            },
+            {
+              "fieldId": "service_type",
+              "fieldValue": "={{ $(\"Validate & Normalize Input\").first().json.validation.service_type || null }}"
+            },
+            {
+              "fieldId": "urgency",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.urgency }}"
+            },
+            {
+              "fieldId": "language",
+              "fieldValue": "={{ $(\"Lookup Customer by Phone\").first().json.preferred_language || $(\"Validate & Normalize Input\").first().json.validation.language || \"en\" }}"
+            },
+            {
+              "fieldId": "conversation_status",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.conversation_status }}"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "c2e8d13f-0da5-47f2-aa4e-eb914426bec6",
+      "name": "Respond 200 Inbound Context",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2288,
+        176
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ (() => {\n  const v = $(\"Validate & Normalize Input\").first().json.validation;\n  const biz = $(\"Fetch Business Config\").first().json;\n  const custRaw = $(\"Lookup Customer by Phone\").first().json;\n  const customerFound = Boolean(custRaw && custRaw.id);\n  const history = $(\"Fetch Customer Service History\").all().map(i => i.json).filter(j => j && j.id);\n  const callRow = $json;\n  const zips = Array.isArray(biz.service_area_zips) ? biz.service_area_zips : [];\n  const effectiveZip = v.zip_code || (customerFound ? custRaw.zip_code : '');\n  const serviceAreaCovered = effectiveZip ? (zips.indexOf(effectiveZip) !== -1) : null;\n  const services = Array.isArray(biz.services) ? biz.services : [];\n  const matchedService = v.service_type ? (services.find(s => s.code === v.service_type) || null) : null;\n  let operation = v.intent;\n  if (v.emergency_detected) operation = 'emergency';\n  else if (v.intent === 'wrong_number') operation = 'wrong_number';\n  else if (['new_service', 'existing_appointment', 'reschedule', 'cancel', 'pricing', 'emergency', 'human_assistance', 'general_inquiry'].indexOf(v.intent) === -1) operation = 'general_inquiry';\n  const actionMap = {\n    emergency: 'trigger_emergency_protocol',\n    human_assistance: 'transfer_to_human',\n    new_service: 'validate_service_area_and_check_availability',\n    existing_appointment: 'review_existing_appointments',\n    reschedule: 'check_availability_and_reschedule',\n    cancel: 'confirm_and_cancel_appointment',\n    pricing: 'quote_configured_service_pricing_only',\n    wrong_number: 'polite_close_do_not_create_job',\n    general_inquiry: 'answer_with_business_config'\n  };\n  return {\n    ok: true,\n    call_record_id: callRow.id || null,\n    external_call_id: v.call_id,\n    operation,\n    recommended_action: actionMap[operation],\n    create_service_job_allowed: operation !== 'wrong_number',\n    emergency_detected: v.emergency_detected,\n    matched_emergency_keywords: v.matched_emergency_keywords,\n    business: {\n      id: biz.id,\n      name: biz.name,\n      city: biz.city,\n      state: biz.state,\n      timezone: biz.timezone,\n      phone: biz.phone,\n      operating_hours: biz.operating_hours,\n      escalation_phone: biz.escalation_phone\n    },\n    customer_found: customerFound,\n    customer: customerFound ? {\n      id: custRaw.id,\n      full_name: custRaw.full_name,\n      phone: custRaw.phone,\n      email: custRaw.email,\n      address: custRaw.address,\n      zip_code: custRaw.zip_code,\n      preferred_language: custRaw.preferred_language || 'en'\n    } : null,\n    previous_service_history: history,\n    service_area_zip_checked: effectiveZip || null,\n    service_area_covered: serviceAreaCovered,\n    requested_service: matchedService,\n    configured_pricing: operation === 'pricing' ? services : (matchedService ? [matchedService] : []),\n    language: (customerFound && custRaw.preferred_language) ? custRaw.preferred_language : v.language\n  };\n})() }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "1e6d23dc-75b8-431b-9d2b-07c4c08e8e10",
+      "name": "Respond 500 Database Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2288,
+        560
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: \"database_error\", message: $json.error?.message ?? $json.message ?? \"Supabase inbound call processing failed\" } }}",
+        "options": {
+          "responseCode": 500
+        }
+      }
+    },
+    {
+      "id": "e1dcaa99-b4b7-4675-b71a-f11b1517dfdf",
+      "name": "Create Call Record",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2064,
+        320
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "create",
+        "authentication": "secretKey",
+        "tableId": "calls",
+        "dataToSend": "defineBelow",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "business_id",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.business_id }}"
+            },
+            {
+              "fieldId": "customer_id",
+              "fieldValue": "={{ $(\"Lookup Customer by Phone\").first().json.id || null }}"
+            },
+            {
+              "fieldId": "external_call_id",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.call_id }}"
+            },
+            {
+              "fieldId": "caller_phone",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.caller_phone }}"
+            },
+            {
+              "fieldId": "caller_name",
+              "fieldValue": "={{ $(\"Validate & Normalize Input\").first().json.validation.caller_name || $(\"Lookup Customer by Phone\").first().json.full_name || null }}"
+            },
+            {
+              "fieldId": "intent",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.intent }}"
+            },
+            {
+              "fieldId": "service_type",
+              "fieldValue": "={{ $(\"Validate & Normalize Input\").first().json.validation.service_type || null }}"
+            },
+            {
+              "fieldId": "urgency",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.urgency }}"
+            },
+            {
+              "fieldId": "language",
+              "fieldValue": "={{ $(\"Lookup Customer by Phone\").first().json.preferred_language || $(\"Validate & Normalize Input\").first().json.validation.language || \"en\" }}"
+            },
+            {
+              "fieldId": "conversation_status",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.conversation_status }}"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "32a0aa68-3462-4bc0-b292-bfb1d36e51b8",
+      "name": "Respond 404 Business Not Found",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1168,
+        800
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: \"business_not_found\", message: \"Active business configuration not found for business_id\", business_id: $(\"Validate & Normalize Input\").item.json.validation.business_id } }}",
+        "options": {
+          "responseCode": 404
+        }
+      }
+    },
+    {
+      "id": "ef4f85ed-89e9-4698-8ff4-77682ffa9132",
+      "name": "Respond 400 Bad Request",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        832,
+        192
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: \"validation_error\", message: $(\"Validate & Normalize Input\").item.json.validation.message, details: $(\"Validate & Normalize Input\").item.json.validation.details } }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "0182fde9-f2d1-48b8-afc6-7a02228ff182",
+      "name": "Sticky Note 19f3e20b",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        192,
+        0
+      ],
+      "parameters": {
+        "content": "### WF1: Inbound Call Processor\nPOST /webhook/hvac/inbound\nLoads tenant config, identifies returning customer + history, upserts call record, detects emergencies/wrong-number/pricing, returns Voice AI context.",
+        "color": 4,
+        "width": 656,
+        "height": 736
+      }
+    }
+  ],
+  "nodeGroups": [
+    {
+      "id": "4756751a-8d18-43bf-acc2-e94914ab3d11",
+      "name": "Process Inbound Call",
+      "nodeNames": [
+        "Fetch Business Config",
+        "Business Found?",
+        "Respond 404 Business Not Found",
+        "Lookup Customer by Phone",
+        "Fetch Customer Service History",
+        "Check Existing Call",
+        "Call Record Exists?",
+        "Update Call Record",
+        "Create Call Record",
+        "Respond 200 Inbound Context",
+        "Respond 500 Database Error"
+      ],
+      "description": "Loads tenant, looks up customer/history, upserts call record, and responds to Voice AI"
+    }
+  ],
+  "activeVersion": {
+    "sameAsDraft": true
+  },
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}

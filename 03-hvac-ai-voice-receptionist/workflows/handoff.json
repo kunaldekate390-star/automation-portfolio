@@ -1,0 +1,494 @@
+{
+  "id": "IYnciK1SLBvCuE0l",
+  "name": "HVAC – WF7 Human Handoff",
+  "active": true,
+  "publicationStatus": {
+    "status": "published",
+    "versionId": "4bfe62c4-ce98-4ecc-85c6-0821a4af5a87",
+    "liveVersionId": "4bfe62c4-ce98-4ecc-85c6-0821a4af5a87",
+    "pendingVersionId": null,
+    "triggers": [
+      {
+        "nodeId": "2c1179ec-8855-44bd-b632-be15691d8731",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "835da936-8132-4c04-8460-8d3b877f018e",
+        "status": "activated",
+        "errorMessage": null
+      }
+    ],
+    "errorMessage": null
+  },
+  "isArchived": false,
+  "versionId": "4bfe62c4-ce98-4ecc-85c6-0821a4af5a87",
+  "activeVersionId": "4bfe62c4-ce98-4ecc-85c6-0821a4af5a87",
+  "triggerCount": 1,
+  "nodeCount": 11,
+  "createdAt": "2026-12-13T16:39:27.101Z",
+  "updatedAt": "2026-12-13T16:46:59.255Z",
+  "settings": {
+    "timezone": "America/Chicago",
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "errorWorkflow": "V71V7RSIhXwY1mUx"
+  },
+  "tags": [],
+  "parentFolderId": null,
+  "description": "POST /webhook/hvac/handoff â€” Coordinates human call transfers, handles failed transfers, notifies office, and records handoff_requests in Supabase.",
+  "scopes": [
+    "execution:delete",
+    "execution:list",
+    "execution:read",
+    "execution:reveal",
+    "workflow:create",
+    "workflow:delete",
+    "workflow:disableRedaction",
+    "workflow:enableRedaction",
+    "workflow:execute",
+    "workflow:execute-chat",
+    "workflow:export",
+    "workflow:import",
+    "workflow:list",
+    "workflow:move",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:share",
+    "workflow:unpublish",
+    "workflow:unshare",
+    "workflow:update"
+  ],
+  "canExecute": true,
+  "connections": {
+    "Webhook Human Handoff": {
+      "main": [
+        [
+          {
+            "node": "Validate & Normalize Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate & Normalize Input": {
+      "main": [
+        [
+          {
+            "node": "Input Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Input Valid?": {
+      "main": [
+        [
+          {
+            "node": "Fetch Escalation Config",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 400 Bad Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Escalation Config": {
+      "main": [
+        [
+          {
+            "node": "Notify Office Needed?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Handoff Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify Office Needed?": {
+      "main": [
+        [
+          {
+            "node": "Notify Office (Handoff)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Handoff Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify Office (Handoff)": {
+      "main": [
+        [
+          {
+            "node": "Create Handoff Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Handoff Record": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 Handoff",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Handoff Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "835da936-8132-4c04-8460-8d3b877f018e",
+      "name": "Webhook Human Handoff",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        96
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hvac/handoff",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "05fdf0f1-275d-4266-b073-6f8cd8d7d3b9"
+    },
+    {
+      "id": "403810a9-7b37-4a61-b822-cd9a405ba58d",
+      "name": "Validate & Normalize Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        96
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "val-res",
+              "name": "validation",
+              "type": "object",
+              "value": "={{ (() => {\n  const b = ($json.body && typeof $json.body === 'object') ? $json.body : $json;\n  const errors = [];\n  const businessId = typeof b.business_id === 'string' ? b.business_id.trim() : '';\n  const rawPhone = typeof b.caller_phone === 'string' ? b.caller_phone.trim() : '';\n  const reason = typeof b.reason === 'string' ? b.reason.trim() : '';\n  if (!businessId || !/^[0-9a-fA-F-]{36}$/.test(businessId)) errors.push({ field: 'business_id', message: 'Valid UUID \"business_id\" is required' });\n  if (!rawPhone) errors.push({ field: 'caller_phone', message: 'Missing required field \"caller_phone\"' });\n  if (!reason) errors.push({ field: 'reason', message: 'Missing required field \"reason\"' });\n  const callIdRaw = typeof b.call_id === 'string' ? b.call_id.trim() : '';\n  const callUuid = /^[0-9a-fA-F-]{36}$/.test(callIdRaw) ? callIdRaw : null;\n  const urgency = typeof b.urgency === 'string' && b.urgency.trim() ? b.urgency.trim().toLowerCase() : 'normal';\n  const transferStatus = typeof b.transfer_status === 'string' && ['initiated', 'connected', 'failed', 'office_notified'].indexOf(b.transfer_status) !== -1\n    ? b.transfer_status\n    : 'initiated';\n  const details = {};\n  for (let i = 0; i < errors.length; i++) { details[errors[i].field] = errors[i].message; }\n  return {\n    valid: errors.length === 0,\n    message: errors.length ? ('Validation failed: ' + errors.map(e => e.message).join('; ')) : null,\n    details,\n    business_id: businessId,\n    handoff_id: typeof b.handoff_id === 'string' ? b.handoff_id.trim() : '',\n    call_uuid: callUuid,\n    caller_phone: rawPhone,\n    reason,\n    conversation_summary: typeof b.conversation_summary === 'string' ? b.conversation_summary.trim() : '',\n    urgency,\n    transfer_status: transferStatus\n  };\n})() }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "0433d5b1-76bb-4dcd-aed4-9f734313e598",
+      "name": "Input Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        96
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.validation.valid }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "7fe89f06-2c51-4059-85d7-ff9cdaf566ab",
+      "name": "Fetch Escalation Config",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        720,
+        272
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "authentication": "secretKey",
+        "tableId": "businesses",
+        "returnAll": false,
+        "limit": 1,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate & Normalize Input').item.json.validation.business_id }}"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "2e48cfdc-e5e5-4595-bab3-20f41fb10c1d",
+      "name": "Notify Office Needed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        944,
+        208
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "or",
+          "conditions": [
+            {
+              "leftValue": "={{ $(\"Validate & Normalize Input\").first().json.validation.urgency }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "rightValue": "high"
+            },
+            {
+              "leftValue": "={{ $(\"Validate & Normalize Input\").first().json.validation.urgency }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "rightValue": "critical"
+            },
+            {
+              "leftValue": "={{ $(\"Validate & Normalize Input\").first().json.validation.transfer_status }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "rightValue": "failed"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2c1179ec-8855-44bd-b632-be15691d8731",
+      "name": "Notify Office (Handoff)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1168,
+        128
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $(\"Fetch Escalation Config\").first().json.escalation_email || $(\"Fetch Escalation Config\").first().json.owner_email || \"dispatch-alerts@example.com\" }}",
+        "subject": "=[{{ $(\"Fetch Escalation Config\").first().json.name }}] Human Handoff ({{ $(\"Validate & Normalize Input\").first().json.validation.transfer_status.toUpperCase() }})",
+        "emailType": "text",
+        "message": "=Caller: {{ $(\"Validate & Normalize Input\").first().json.validation.caller_phone }}\\nUrgency: {{ $(\"Validate & Normalize Input\").first().json.validation.urgency }}\\nStatus: {{ $(\"Validate & Normalize Input\").first().json.validation.transfer_status }}\\nReason: {{ $(\"Validate & Normalize Input\").first().json.validation.reason }}\\nSummary: {{ $(\"Validate & Normalize Input\").first().json.validation.conversation_summary || \"N/A\" }}"
+      },
+      "executeOnce": true,
+      "onError": "continueRegularOutput",
+      "webhookId": "2903b0ce-3ada-4ae3-acc3-a1fb1bd8cc7b"
+    },
+    {
+      "id": "f4f84a81-23bf-498a-a7d5-ed0a25114bc4",
+      "name": "Create Handoff Record",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1392,
+        208
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "create",
+        "authentication": "secretKey",
+        "tableId": "handoff_requests",
+        "dataToSend": "defineBelow",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "business_id",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.business_id }}"
+            },
+            {
+              "fieldId": "call_id",
+              "fieldValue": "={{ $(\"Validate & Normalize Input\").first().json.validation.call_uuid || null }}"
+            },
+            {
+              "fieldId": "caller_phone",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.caller_phone }}"
+            },
+            {
+              "fieldId": "reason",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.reason }}"
+            },
+            {
+              "fieldId": "conversation_summary",
+              "fieldValue": "={{ $(\"Validate & Normalize Input\").first().json.validation.conversation_summary || null }}"
+            },
+            {
+              "fieldId": "urgency",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.urgency }}"
+            },
+            {
+              "fieldId": "transfer_destination",
+              "fieldValue": "={{ $(\"Fetch Escalation Config\").first().json.escalation_phone || $(\"Fetch Escalation Config\").first().json.owner_phone || $(\"Fetch Escalation Config\").first().json.phone }}"
+            },
+            {
+              "fieldId": "transfer_status",
+              "fieldValue": "={{ $(\"Validate & Normalize Input\").first().json.validation.transfer_status === \"failed\" ? \"office_notified\" : $(\"Validate & Normalize Input\").first().json.validation.transfer_status }}"
+            },
+            {
+              "fieldId": "office_notified",
+              "fieldValue": "={{ Boolean($json.id) }}"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "664e15d2-a5c0-41a2-b1cc-1c67f67bfbc4",
+      "name": "Respond 500 Handoff Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1616,
+        368
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: \"handoff_error\", message: $json.error?.message ?? $json.message ?? \"Failed to coordinate human handoff\" } }}",
+        "options": {
+          "responseCode": 500
+        }
+      }
+    },
+    {
+      "id": "0244c230-c80e-4154-8fdb-5f11fdd7164b",
+      "name": "Respond 400 Bad Request",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        832,
+        192
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: \"validation_error\", message: $(\"Validate & Normalize Input\").item.json.validation.message, details: $(\"Validate & Normalize Input\").item.json.validation.details } }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "c0400f0b-223d-427d-9e86-852e0d993b99",
+      "name": "Respond 200 Handoff",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1616,
+        160
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, handoff_id: $json.id, transfer_destination: $json.transfer_destination, transfer_status: $json.transfer_status, office_notified: $json.office_notified, platform_action: \"execute_telephony_transfer\", message: $json.transfer_status === \"office_notified\" ? \"Transfer failed; office has been notified to call customer back immediately.\" : (\"Transferring call to \" + $json.transfer_destination) } }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "085f6c1a-3edf-4d27-aa10-952afb08814b",
+      "name": "Sticky Note be5dc6fc",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        192,
+        0
+      ],
+      "parameters": {
+        "content": "### WF7: Human Handoff\nPOST /webhook/hvac/handoff\nRetrieves escalation_phone, records handoff_requests, notifies office via Gmail on high urgency or failed transfer, returns transfer destination.",
+        "color": 5,
+        "width": 656,
+        "height": 400
+      }
+    }
+  ],
+  "nodeGroups": [
+    {
+      "id": "06f339cd-2776-412b-86d2-78f8c47bb189",
+      "name": "Handoff Coordination",
+      "nodeNames": [
+        "Fetch Escalation Config",
+        "Notify Office Needed?",
+        "Notify Office (Handoff)",
+        "Create Handoff Record",
+        "Respond 200 Handoff",
+        "Respond 500 Handoff Error"
+      ],
+      "description": "Loads escalation target, notifies office if urgent/failed, logs handoff_requests, returns destination"
+    }
+  ],
+  "activeVersion": {
+    "sameAsDraft": true
+  },
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "business_id": "11111111-1111-4111-8111-111111111101",
+  "customer_id": "33333333-3333-4333-8333-333333333301",
+  "customer_name": "John Carter",
+  "customer_phone": "+12145550141",
+  "service_type": "ac_repair",
+  "date_label": "December 15",
+  "time_label": "10:00 AM",
+  "language": "en",
+  "notification_type": "booking_confirmation",
+  "idempotency_key": "idem-sms-demo-001",
+  "send_real_sms": false
+}

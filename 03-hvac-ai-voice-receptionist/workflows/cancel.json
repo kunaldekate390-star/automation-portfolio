@@ -1,0 +1,697 @@
+{
+  "id": "NoJpTuq3VtmWSAUF",
+  "name": "HVAC – WF5C Cancel Appointment",
+  "active": true,
+  "publicationStatus": {
+    "status": "published",
+    "versionId": "4b85acba-399a-4f78-bac9-fb4fbc1967d0",
+    "liveVersionId": "4b85acba-399a-4f78-bac9-fb4fbc1967d0",
+    "pendingVersionId": null,
+    "triggers": [
+      {
+        "nodeId": "8a5422fe-8a59-4204-8f9d-b9c70bdbaa10",
+        "status": "activated",
+        "errorMessage": null
+      }
+    ],
+    "errorMessage": null
+  },
+  "isArchived": false,
+  "versionId": "4b85acba-399a-4f78-bac9-fb4fbc1967d0",
+  "activeVersionId": "4b85acba-399a-4f78-bac9-fb4fbc1967d0",
+  "triggerCount": 1,
+  "nodeCount": 15,
+  "createdAt": "2026-12-13T16:36:08.151Z",
+  "updatedAt": "2026-12-14T11:05:44.297Z",
+  "settings": {
+    "timezone": "America/Chicago",
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "errorWorkflow": "V71V7RSIhXwY1mUx"
+  },
+  "tags": [],
+  "parentFolderId": null,
+  "description": "POST /webhook/hvac/cancel-job â€” Cancels an appointment in Supabase and deletes its Google Calendar event.",
+  "scopes": [
+    "execution:delete",
+    "execution:list",
+    "execution:read",
+    "execution:reveal",
+    "workflow:create",
+    "workflow:delete",
+    "workflow:disableRedaction",
+    "workflow:enableRedaction",
+    "workflow:execute",
+    "workflow:execute-chat",
+    "workflow:export",
+    "workflow:import",
+    "workflow:list",
+    "workflow:move",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:share",
+    "workflow:unpublish",
+    "workflow:unshare",
+    "workflow:update"
+  ],
+  "canExecute": true,
+  "connections": {
+    "Webhook Cancel Job": {
+      "main": [
+        [
+          {
+            "node": "Validate & Normalize Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate & Normalize Input": {
+      "main": [
+        [
+          {
+            "node": "Input Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Input Valid?": {
+      "main": [
+        [
+          {
+            "node": "Fetch Appointment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 400 Bad Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Appointment": {
+      "main": [
+        [
+          {
+            "node": "Appointment Found?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Cancel Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Appointment Found?": {
+      "main": [
+        [
+          {
+            "node": "Has Calendar Event?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 404 Not Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Calendar Event?": {
+      "main": [
+        [
+          {
+            "node": "Delete Google Calendar Event",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark Appointment Cancelled",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete Google Calendar Event": {
+      "main": [
+        [
+          {
+            "node": "Mark Appointment Cancelled",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Appointment Cancelled": {
+      "main": [
+        [
+          {
+            "node": "Mark Job Cancelled",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Cancel Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Job Cancelled": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 Cancelled",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Execute CRM Sync (Cancel)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Cancel Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "8a5422fe-8a59-4204-8f9d-b9c70bdbaa10",
+      "name": "Webhook Cancel Job",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        96
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hvac/cancel-job",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "e9962b9c-c95b-43f6-9a3a-8c37900d5d85"
+    },
+    {
+      "id": "81e467d3-51e4-441b-abae-8c9639a2aea4",
+      "name": "Validate & Normalize Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        96
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "val-res",
+              "name": "validation",
+              "type": "object",
+              "value": "={{ (() => {\n  const b = ($json.body && typeof $json.body === 'object') ? $json.body : $json;\n  const errors = [];\n  const businessId = typeof b.business_id === 'string' ? b.business_id.trim() : '';\n  const apptId = typeof b.appointment_id === 'string' ? b.appointment_id.trim() : '';\n  const jobId = typeof b.job_id === 'string' ? b.job_id.trim() : (typeof b.service_job_id === 'string' ? b.service_job_id.trim() : '');\n  if (!businessId || !/^[0-9a-fA-F-]{36}$/.test(businessId)) errors.push({ field: 'business_id', message: 'Valid UUID \"business_id\" is required' });\n  if (!apptId && !jobId) errors.push({ field: 'appointment_id', message: 'Either \"appointment_id\" or \"job_id\" is required' });\n  const details = {};\n  for (let i = 0; i < errors.length; i++) { details[errors[i].field] = errors[i].message; }\n  return {\n    valid: errors.length === 0,\n    message: errors.length ? ('Validation failed: ' + errors.map(e => e.message).join('; ')) : null,\n    details,\n    business_id: businessId,\n    appointment_id: apptId,\n    job_id: jobId,\n    reason: typeof b.reason === 'string' && b.reason.trim() ? b.reason.trim() : 'Cancelled by customer'\n  };\n})() }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "471912c1-ec62-46b6-bbe0-30c24e7dd4d5",
+      "name": "Input Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        96
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.validation.valid }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dea9323e-4b0d-4170-877d-c5bd004c7b17",
+      "name": "Fetch Appointment",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        720,
+        416
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "authentication": "secretKey",
+        "tableId": "appointments",
+        "returnAll": false,
+        "limit": 1,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "business_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate & Normalize Input').item.json.validation.business_id }}"
+            },
+            {
+              "keyName": "={{ $(\"Validate & Normalize Input\").first().json.validation.appointment_id ? \"id\" : \"service_job_id\" }}",
+              "condition": "eq",
+              "keyValue": "={{ $(\"Validate & Normalize Input\").first().json.validation.appointment_id || $(\"Validate & Normalize Input\").first().json.validation.job_id }}"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "09ee4bdf-fee9-49f7-99e5-2c36b4ec4441",
+      "name": "Appointment Found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        944,
+        352
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $('Fetch Appointment').item.json.id }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              },
+              "rightValue": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "6ba79d95-3038-4ca4-9eb1-79677d4bd23d",
+      "name": "Has Calendar Event?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1168,
+        256
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $('Fetch Appointment').item.json.google_calendar_event_id }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              },
+              "rightValue": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "352336b1-9fb1-4495-a75f-b3163f610092",
+      "name": "Delete Google Calendar Event",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.4,
+      "position": [
+        1392,
+        176
+      ],
+      "parameters": {
+        "resource": "event",
+        "operation": "delete",
+        "calendar": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ ($(\"Fetch Appointment\").first().json.google_calendar_id && $(\"Fetch Appointment\").first().json.google_calendar_id !== \"primary\") ? $(\"Fetch Appointment\").first().json.google_calendar_id : \"alerts@example.com\" }}"
+        },
+        "eventId": "={{ $('Fetch Appointment').item.json.google_calendar_event_id }}",
+        "options": {}
+      },
+      "executeOnce": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "f9b081ff-1b5d-4ae8-b568-a4980f65e68a",
+      "name": "Mark Appointment Cancelled",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1616,
+        256
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "authentication": "secretKey",
+        "tableId": "appointments",
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $('Fetch Appointment').item.json.id }}"
+            }
+          ]
+        },
+        "dataToSend": "defineBelow",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "status",
+              "fieldValue": "cancelled"
+            },
+            {
+              "fieldId": "notes",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.reason }}"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "30319081-f560-4827-830d-0943f4ea8303",
+      "name": "Respond 404 Not Found",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1168,
+        448
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: \"appointment_not_found\", message: \"No matching appointment found\" } }}",
+        "options": {
+          "responseCode": 404
+        }
+      }
+    },
+    {
+      "id": "0f2282e9-5874-4414-affb-fbd5b6d421e9",
+      "name": "Respond 500 Cancel Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2064,
+        464
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: \"cancel_error\", message: $json.error?.message ?? $json.message ?? \"Failed to cancel appointment\" } }}",
+        "options": {
+          "responseCode": 500
+        }
+      }
+    },
+    {
+      "id": "0a5ea62f-b48d-42ee-93d0-f014adeb0dca",
+      "name": "Respond 400 Bad Request",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        832,
+        192
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: \"validation_error\", message: $(\"Validate & Normalize Input\").item.json.validation.message, details: $(\"Validate & Normalize Input\").item.json.validation.details } }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "f3c525a5-32a1-4c07-ba88-04052a7333e0",
+      "name": "Mark Job Cancelled",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1840,
+        176
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "authentication": "secretKey",
+        "tableId": "service_jobs",
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $('Fetch Appointment').item.json.service_job_id }}"
+            }
+          ]
+        },
+        "dataToSend": "defineBelow",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "status",
+              "fieldValue": "cancelled"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "24da5ced-2bd5-4db1-9c93-abf0cd1d7247",
+      "name": "Respond 200 Cancelled",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2064,
+        128
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, status: \"cancelled\", appointment_id: $(\"Fetch Appointment\").first().json.id, job_id: $(\"Fetch Appointment\").first().json.service_job_id, google_calendar_event_id: $(\"Fetch Appointment\").first().json.google_calendar_event_id || null, reason: $(\"Validate & Normalize Input\").first().json.validation.reason, message: \"Appointment cancelled successfully.\" } }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "087a78af-e0a4-45a5-a917-5c3f49ca66bb",
+      "name": "Sticky Note 7b7afccb",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        192,
+        0
+      ],
+      "parameters": {
+        "content": "### WF5C: Cancel Appointment\nPOST /webhook/hvac/cancel-job\nDeletes Google Calendar event (if present) and marks appointment & service_job cancelled.",
+        "color": 4,
+        "width": 656,
+        "height": 544
+      }
+    },
+    {
+      "id": "ea4b529e-33a4-461d-8647-2e13dfb60e60",
+      "name": "Execute CRM Sync (Cancel)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        2064,
+        304
+      ],
+      "parameters": {
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": false
+        },
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "hQkjrNh4JACXHhvB"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "business_id",
+              "id": "business_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "event_type",
+              "id": "event_type",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "customer_id",
+              "id": "customer_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "service_job_id",
+              "id": "service_job_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "appointment_id",
+              "id": "appointment_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "call_id",
+              "id": "call_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "source_workflow",
+              "id": "source_workflow",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "appointment_id": "={{ $(\"Mark Appointment Cancelled\").item.json.id }}",
+            "business_id": "={{ $json.business_id }}",
+            "call_id": "",
+            "customer_id": "={{ $json.customer_id }}",
+            "event_type": "appointment_cancelled",
+            "service_job_id": "={{ $json.id }}",
+            "source_workflow": "WF5C Cancel Appointment"
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "nodeGroups": [
+    {
+      "id": "846e2dc4-515d-4709-9197-2ff89b77ea9f",
+      "name": "Cancel Appointment Flow",
+      "nodeNames": [
+        "Fetch Appointment",
+        "Appointment Found?",
+        "Respond 404 Not Found",
+        "Has Calendar Event?",
+        "Delete Google Calendar Event",
+        "Mark Appointment Cancelled",
+        "Mark Job Cancelled",
+        "Respond 200 Cancelled",
+        "Respond 500 Cancel Error",
+        "Execute CRM Sync (Cancel)"
+      ],
+      "description": "Fetches appointment, deletes Google Calendar event, and marks appointment & job cancelled"
+    }
+  ],
+  "activeVersion": {
+    "sameAsDraft": true
+  },
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}

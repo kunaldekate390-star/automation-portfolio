@@ -1,0 +1,683 @@
+{
+  "id": "AKbp82aVB01pozf9",
+  "name": "HVAC – WF4 Availability Check",
+  "active": true,
+  "publicationStatus": {
+    "status": "published",
+    "versionId": "aacc58b4-f1ee-493a-ad9a-ad7d4ff317c5",
+    "liveVersionId": "aacc58b4-f1ee-493a-ad9a-ad7d4ff317c5",
+    "pendingVersionId": null,
+    "triggers": [
+      {
+        "nodeId": "b94b03f3-68ce-4af6-a40b-2d49488a9dc0",
+        "status": "activated",
+        "errorMessage": null
+      }
+    ],
+    "errorMessage": null
+  },
+  "isArchived": false,
+  "versionId": "aacc58b4-f1ee-493a-ad9a-ad7d4ff317c5",
+  "activeVersionId": "aacc58b4-f1ee-493a-ad9a-ad7d4ff317c5",
+  "triggerCount": 1,
+  "nodeCount": 17,
+  "createdAt": "2026-12-13T16:33:34.805Z",
+  "updatedAt": "2026-12-13T16:46:44.900Z",
+  "settings": {
+    "timezone": "America/Chicago",
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "errorWorkflow": "V71V7RSIhXwY1mUx"
+  },
+  "tags": [],
+  "parentFolderId": null,
+  "description": "POST /webhook/hvac/check-availability â€” Computes real technician and Google Calendar availability in America/Chicago timezone and returns up to 3 slots.",
+  "scopes": [
+    "execution:delete",
+    "execution:list",
+    "execution:read",
+    "execution:reveal",
+    "workflow:create",
+    "workflow:delete",
+    "workflow:disableRedaction",
+    "workflow:enableRedaction",
+    "workflow:execute",
+    "workflow:execute-chat",
+    "workflow:export",
+    "workflow:import",
+    "workflow:list",
+    "workflow:move",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:share",
+    "workflow:unpublish",
+    "workflow:unshare",
+    "workflow:update"
+  ],
+  "canExecute": true,
+  "connections": {
+    "Webhook Check Availability": {
+      "main": [
+        [
+          {
+            "node": "Validate & Normalize Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate & Normalize Input": {
+      "main": [
+        [
+          {
+            "node": "Input Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Input Valid?": {
+      "main": [
+        [
+          {
+            "node": "Fetch Business Config",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 400 Bad Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Business Config": {
+      "main": [
+        [
+          {
+            "node": "Business Found?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Upstream Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Business Found?": {
+      "main": [
+        [
+          {
+            "node": "Check Eligibility & Search Window",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 404 Business Not Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Eligibility & Search Window": {
+      "main": [
+        [
+          {
+            "node": "Area & Service Eligible?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Area & Service Eligible?": {
+      "main": [
+        [
+          {
+            "node": "Fetch Active Technicians",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 200 Ineligible",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Active Technicians": {
+      "main": [
+        [
+          {
+            "node": "Fetch Existing Appointments",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Upstream Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Existing Appointments": {
+      "main": [
+        [
+          {
+            "node": "Fetch Google Calendar Events",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Upstream Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Google Calendar Events": {
+      "main": [
+        [
+          {
+            "node": "Compute Available Slots",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Upstream Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute Available Slots": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 Availability",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "b94b03f3-68ce-4af6-a40b-2d49488a9dc0",
+      "name": "Webhook Check Availability",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        96
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hvac/check-availability",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "e8213620-51d8-4662-802e-1237cc6cbbb4"
+    },
+    {
+      "id": "eb4da567-7d8b-4baa-be5a-c95d62963526",
+      "name": "Validate & Normalize Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        96
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "val-res",
+              "name": "validation",
+              "type": "object",
+              "value": "={{ (() => {\n  const b = ($json.body && typeof $json.body === 'object') ? $json.body : $json;\n  const errors = [];\n  const businessId = typeof b.business_id === 'string' ? b.business_id.trim() : '';\n  const rawService = typeof b.service_type === 'string' ? b.service_type.trim() : '';\n  const serviceType = rawService.toLowerCase().replace(/[\\s-]+/g, '_');\n  const rawZip = typeof b.customer_zip === 'string' ? b.customer_zip.trim() : (typeof b.zip_code === 'string' ? b.zip_code.trim() : '');\n  const zipMatch = rawZip.match(/\\d{5}/);\n  const customerZip = zipMatch ? zipMatch[0] : '';\n  const rawDate = typeof b.preferred_date === 'string' ? b.preferred_date.trim() : '';\n  if (!businessId) errors.push({ field: 'business_id', message: 'Missing required field \"business_id\"' });\n  else if (!/^[0-9a-fA-F-]{36}$/.test(businessId)) errors.push({ field: 'business_id', message: 'Expected UUID string for \"business_id\"' });\n  if (!serviceType) errors.push({ field: 'service_type', message: 'Missing required field \"service_type\"' });\n  if (!rawZip) errors.push({ field: 'customer_zip', message: 'Missing required field \"customer_zip\"' });\n  else if (!customerZip) errors.push({ field: 'customer_zip', message: 'Expected a 5-digit US ZIP code for \"customer_zip\"' });\n  if (rawDate && !/^\\d{4}-\\d{2}-\\d{2}$/.test(rawDate)) errors.push({ field: 'preferred_date', message: 'Expected YYYY-MM-DD format for \"preferred_date\"' });\n  const details = {};\n  for (let i = 0; i < errors.length; i++) { details[errors[i].field] = errors[i].message; }\n  return {\n    valid: errors.length === 0,\n    message: errors.length ? ('Validation failed: ' + errors.map(e => e.message).join('; ')) : null,\n    details,\n    business_id: businessId,\n    service_type: serviceType,\n    customer_zip: customerZip,\n    preferred_date: rawDate,\n    urgency: typeof b.urgency === 'string' && b.urgency.trim() ? b.urgency.trim().toLowerCase() : 'normal'\n  };\n})() }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "50228c60-8e8c-4a88-9929-365b59e05640",
+      "name": "Input Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        96
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.validation.valid }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "69e149c6-0af4-4fe6-ad2e-afcb92a2f2a4",
+      "name": "Fetch Business Config",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        720,
+        592
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "authentication": "secretKey",
+        "tableId": "businesses",
+        "returnAll": false,
+        "limit": 1,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate & Normalize Input').item.json.validation.business_id }}"
+            },
+            {
+              "keyName": "active",
+              "condition": "is",
+              "keyValue": "true"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "43980e88-f31e-484d-9d79-6d81e2c94b1c",
+      "name": "Business Found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        944,
+        512
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.id }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              },
+              "rightValue": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "d671fccc-cae8-4f9d-9b97-9cb1e6f30f1f",
+      "name": "Check Eligibility & Search Window",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1168,
+        416
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const v = $('Validate & Normalize Input').first().json.validation;\nconst biz = $('Fetch Business Config').first().json;\nconst tz = biz.timezone || 'America/Chicago';\nconst zips = Array.isArray(biz.service_area_zips) ? biz.service_area_zips : [];\nconst covered = zips.indexOf(v.customer_zip) !== -1;\nconst services = Array.isArray(biz.services) ? biz.services : [];\nconst matchedService = services.find(s =>\n  (s.code && s.code.toLowerCase() === v.service_type) ||\n  (s.name && s.name.toLowerCase().replace(/[\\s-]+/g, '_') === v.service_type)\n) || null;\n\nfunction tzOffsetMinutes(utcDate, timeZone) {\n  const parts = new Intl.DateTimeFormat('en-US', {\n    timeZone, year: 'numeric', month: '2-digit', day: '2-digit',\n    hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false\n  }).formatToParts(utcDate);\n  const m = {};\n  for (const p of parts) m[p.type] = p.value;\n  const h = m.hour === '24' ? '00' : m.hour;\n  const asUtc = Date.UTC(+m.year, +m.month - 1, +m.day, +h, +m.minute, +m.second);\n  return Math.round((asUtc - utcDate.getTime()) / 60000);\n}\nfunction localParts(utcDate, timeZone) {\n  const parts = new Intl.DateTimeFormat('en-CA', {\n    timeZone, year: 'numeric', month: '2-digit', day: '2-digit'\n  }).formatToParts(utcDate);\n  const m = {};\n  for (const p of parts) m[p.type] = p.value;\n  return m.year + '-' + m.month + '-' + m.day;\n}\nfunction localToIso(dateStr, hh, mm, timeZone) {\n  const [y, mo, d] = dateStr.split('-').map(Number);\n  const guess = new Date(Date.UTC(y, mo - 1, d, hh, mm, 0));\n  const off1 = tzOffsetMinutes(guess, timeZone);\n  const utc = new Date(guess.getTime() - off1 * 60000);\n  const off2 = tzOffsetMinutes(utc, timeZone);\n  const sign = off2 >= 0 ? '+' : '-';\n  const abs = Math.abs(off2);\n  const oh = String(Math.floor(abs / 60)).padStart(2, '0');\n  const om = String(abs % 60).padStart(2, '0');\n  const pad = n => String(n).padStart(2, '0');\n  return y + '-' + pad(mo) + '-' + pad(d) + 'T' + pad(hh) + ':' + pad(mm) + ':00' + sign + oh + ':' + om;\n}\nfunction addDays(dateStr, days) {\n  const [y, mo, d] = dateStr.split('-').map(Number);\n  const dt = new Date(Date.UTC(y, mo - 1, d + days, 12, 0, 0));\n  return dt.toISOString().slice(0, 10);\n}\n\nconst todayLocal = localParts(new Date(), tz);\nconst startDate = (v.preferred_date && v.preferred_date >= todayLocal) ? v.preferred_date : todayLocal;\nconst endDate = addDays(startDate, 7);\n\nreturn [{\n  json: {\n    eligible: Boolean(covered && matchedService),\n    covered,\n    service_available: Boolean(matchedService),\n    service_details: matchedService,\n    timezone: tz,\n    window_start_iso: localToIso(startDate, 0, 0, tz),\n    window_end_iso: localToIso(endDate, 23, 59, tz),\n    search_start_date: startDate\n  }\n}];"
+      }
+    },
+    {
+      "id": "5f54fdc7-247c-474a-8f48-800ccdd7498e",
+      "name": "Area & Service Eligible?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1392,
+        416
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.eligible }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "3e1cc089-58ff-4977-95b1-8e313d0f712e",
+      "name": "Fetch Active Technicians",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1616,
+        320
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "authentication": "secretKey",
+        "tableId": "technicians",
+        "returnAll": true,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "business_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate & Normalize Input').item.json.validation.business_id }}"
+            },
+            {
+              "keyName": "active",
+              "condition": "is",
+              "keyValue": "true"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "471d4847-deaf-4e5b-8f6d-50c8a32706a4",
+      "name": "Fetch Existing Appointments",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1840,
+        256
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "authentication": "secretKey",
+        "tableId": "appointments",
+        "returnAll": true,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "business_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate & Normalize Input').item.json.validation.business_id }}"
+            },
+            {
+              "keyName": "scheduled_end",
+              "condition": "gte",
+              "keyValue": "={{ $('Check Eligibility & Search Window').item.json.window_start_iso }}"
+            },
+            {
+              "keyName": "scheduled_start",
+              "condition": "lte",
+              "keyValue": "={{ $('Check Eligibility & Search Window').item.json.window_end_iso }}"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "64689483-927e-42e9-8008-24a474cbd486",
+      "name": "Fetch Google Calendar Events",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.4,
+      "position": [
+        2064,
+        176
+      ],
+      "parameters": {
+        "resource": "event",
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ ($(\"Fetch Business Config\").first().json.calendar_config?.default_calendar_id && $(\"Fetch Business Config\").first().json.calendar_config.default_calendar_id !== \"primary\") ? $(\"Fetch Business Config\").first().json.calendar_config.default_calendar_id : \"alerts@example.com\" }}"
+        },
+        "returnAll": true,
+        "timeMin": "={{ $('Check Eligibility & Search Window').item.json.window_start_iso }}",
+        "timeMax": "={{ $('Check Eligibility & Search Window').item.json.window_end_iso }}",
+        "options": {
+          "orderBy": "startTime",
+          "showDeleted": false
+        }
+      },
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "9d70e0f0-1f43-4a77-bf2a-9a716d05e13a",
+      "name": "Compute Available Slots",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2288,
+        128
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const v = $('Validate & Normalize Input').first().json.validation;\nconst biz = $('Fetch Business Config').first().json;\nconst win = $('Check Eligibility & Search Window').first().json;\nconst tz = win.timezone || 'America/Chicago';\nconst calCfg = biz.calendar_config || {};\nconst durationMin = (win.service_details && win.service_details.duration_minutes) || calCfg.default_duration_minutes || 90;\nconst stepMin = calCfg.slot_step_minutes || 60;\nconst bufferMin = calCfg.buffer_minutes || 15;\nconst maxOptions = calCfg.max_options_returned || 3;\n\nconst allTechs = $('Fetch Active Technicians').all().map(i => i.json).filter(t => t && t.id);\nconst qualifiedTechs = allTechs.filter(t => {\n  const skills = Array.isArray(t.skills) ? t.skills : [];\n  const zips = Array.isArray(t.service_zips) ? t.service_zips : [];\n  return skills.indexOf(v.service_type) !== -1 && zips.indexOf(v.customer_zip) !== -1;\n});\n\nif (qualifiedTechs.length === 0) {\n  return [{\n    json: {\n      ok: true,\n      eligible: true,\n      business_id: biz.id,\n      business_name: biz.name,\n      timezone: tz,\n      service_type: v.service_type,\n      customer_zip: v.customer_zip,\n      qualified_technicians_count: 0,\n      available_slots: [],\n      no_technician_available: true,\n      offer_human_assistance: true,\n      message: 'No qualified technician currently covers ZIP ' + v.customer_zip + ' for ' + v.service_type + '. Offering human dispatch assistance.'\n    }\n  }];\n}\n\nfunction tzOffsetMinutes(utcDate, timeZone) {\n  const parts = new Intl.DateTimeFormat('en-US', {\n    timeZone, year: 'numeric', month: '2-digit', day: '2-digit',\n    hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false\n  }).formatToParts(utcDate);\n  const m = {};\n  for (const p of parts) m[p.type] = p.value;\n  const h = m.hour === '24' ? '00' : m.hour;\n  const asUtc = Date.UTC(+m.year, +m.month - 1, +m.day, +h, +m.minute, +m.second);\n  return Math.round((asUtc - utcDate.getTime()) / 60000);\n}\nfunction localToSlot(dateStr, totalMin, timeZone) {\n  const [y, mo, d] = dateStr.split('-').map(Number);\n  const hh = Math.floor(totalMin / 60);\n  const mm = totalMin % 60;\n  const guess = new Date(Date.UTC(y, mo - 1, d, hh, mm, 0));\n  const off1 = tzOffsetMinutes(guess, timeZone);\n  const utc = new Date(guess.getTime() - off1 * 60000);\n  const off2 = tzOffsetMinutes(utc, timeZone);\n  const finalUtc = off2 === off1 ? utc : new Date(guess.getTime() - off2 * 60000);\n  const sign = off2 >= 0 ? '+' : '-';\n  const abs = Math.abs(off2);\n  const oh = String(Math.floor(abs / 60)).padStart(2, '0');\n  const om = String(abs % 60).padStart(2, '0');\n  const pad = n => String(n).padStart(2, '0');\n  const h12 = hh % 12 === 0 ? 12 : hh % 12;\n  const ap = hh >= 12 ? 'PM' : 'AM';\n  return {\n    ms: finalUtc.getTime(),\n    iso: y + '-' + pad(mo) + '-' + pad(d) + 'T' + pad(hh) + ':' + pad(mm) + ':00' + sign + oh + ':' + om,\n    time24: pad(hh) + ':' + pad(mm),\n    time12: h12 + ':' + pad(mm) + ' ' + ap,\n    hhmm: pad(hh) + pad(mm)\n  };\n}\nfunction addDays(dateStr, days) {\n  const [y, mo, d] = dateStr.split('-').map(Number);\n  const dt = new Date(Date.UTC(y, mo - 1, d + days, 12, 0, 0));\n  return dt.toISOString().slice(0, 10);\n}\nfunction toMinutes(hhmm) {\n  const [h, m] = hhmm.split(':').map(Number);\n  return h * 60 + m;\n}\nfunction dayOfWeekKey(dateStr) {\n  const [y, mo, d] = dateStr.split('-').map(Number);\n  const dow = new Date(Date.UTC(y, mo - 1, d, 12, 0, 0)).getUTCDay();\n  return ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'][dow];\n}\n\nconst dbAppts = $('Fetch Existing Appointments').all().map(i => i.json).filter(a => a && a.id && a.status !== 'cancelled');\nconst calEvents = $('Fetch Google Calendar Events').all().map(i => i.json).filter(e => e && e.id && e.status !== 'cancelled' && e.transparency !== 'transparent');\nconst bufMs = bufferMin * 60000;\n\nconst busyByTech = {};\nfor (const t of qualifiedTechs) busyByTech[t.id] = [];\nfor (const a of dbAppts) {\n  const s = Date.parse(a.scheduled_start) - bufMs;\n  const e = Date.parse(a.scheduled_end) + bufMs;\n  if (a.technician_id && busyByTech[a.technician_id] && !isNaN(s) && !isNaN(e)) {\n    busyByTech[a.technician_id].push({ start: s, end: e });\n  }\n}\n\nconst sharedCalBusy = [];\nfor (const ev of calEvents) {\n  const sStr = ev.start && (ev.start.dateTime || ev.start.date);\n  const eStr = ev.end && (ev.end.dateTime || ev.end.date);\n  if (!sStr || !eStr) continue;\n  const s = Date.parse(sStr) - bufMs;\n  const e = Date.parse(eStr) + bufMs;\n  if (!isNaN(s) && !isNaN(e)) sharedCalBusy.push({ start: s, end: e });\n}\n\nconst nowCutoff = Date.now() + 30 * 60000;\nconst slots = [];\n\nfor (let d = 0; d < 7 && slots.length < maxOptions; d++) {\n  const dateStr = addDays(win.search_start_date, d);\n  const dayKey = dayOfWeekKey(dateStr);\n  const bizDay = (biz.operating_hours || {})[dayKey];\n  if (!bizDay || bizDay.closed || !bizDay.open || !bizDay.close) continue;\n  const openMin = toMinutes(bizDay.open);\n  const closeMin = toMinutes(bizDay.close);\n\n  for (let curMin = openMin; curMin + durationMin <= closeMin && slots.length < maxOptions; curMin += stepMin) {\n    const startObj = localToSlot(dateStr, curMin, tz);\n    const endObj = localToSlot(dateStr, curMin + durationMin, tz);\n    if (startObj.ms < nowCutoff) continue;\n\n    let calConflict = false;\n    for (const b of sharedCalBusy) {\n      if (startObj.ms < b.end && endObj.ms > b.start) { calConflict = true; break; }\n    }\n    if (calConflict) continue;\n\n    const freeTech = qualifiedTechs.find(t => {\n      const tw = (t.weekly_availability || {})[dayKey];\n      if (!tw || !tw.start || !tw.end) return false;\n      if (curMin < toMinutes(tw.start) || (curMin + durationMin) > toMinutes(tw.end)) return false;\n      const tb = busyByTech[t.id] || [];\n      return !tb.some(b => startObj.ms < b.end && endObj.ms > b.start);\n    });\n\n    if (freeTech) {\n      slots.push({\n        slot_id: dateStr + '_' + startObj.hhmm + '_' + freeTech.id.slice(0, 8),\n        date: dateStr,\n        day_of_week: dayKey,\n        start_time_24h: startObj.time24,\n        start_time_local: startObj.time12,\n        end_time_local: endObj.time12,\n        start_iso: startObj.iso,\n        end_iso: endObj.iso,\n        timezone: tz,\n        duration_minutes: durationMin,\n        technician_id: freeTech.id,\n        technician_name: freeTech.full_name,\n        calendar_id: freeTech.calendar_id || calCfg.default_calendar_id || 'primary'\n      });\n    }\n  }\n}\n\nreturn [{\n  json: {\n    ok: true,\n    eligible: true,\n    business_id: biz.id,\n    business_name: biz.name,\n    timezone: tz,\n    service_type: v.service_type,\n    customer_zip: v.customer_zip,\n    qualified_technicians_count: qualifiedTechs.length,\n    available_slots: slots,\n    no_technician_available: slots.length === 0,\n    offer_human_assistance: slots.length === 0,\n    message: slots.length > 0\n      ? ('Found ' + slots.length + ' available appointment slot(s) in ' + tz + '.')\n      : 'No open appointment slots found in the next 7 days. Offering human dispatch assistance.'\n  }\n}];"
+      }
+    },
+    {
+      "id": "91f2a358-ac6f-4302-836f-ef1ae66e40d0",
+      "name": "Respond 200 Availability",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2512,
+        128
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "ec93de5c-e95e-4a3d-ba2f-e91115709217",
+      "name": "Respond 500 Upstream Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2288,
+        592
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: \"availability_check_failed\", message: $json.error?.message ?? $json.message ?? \"Failed to check availability\" } }}",
+        "options": {
+          "responseCode": 500
+        }
+      }
+    },
+    {
+      "id": "345c91eb-6dbd-4f42-abfa-cb6c5b6cbe13",
+      "name": "Respond 200 Ineligible",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1616,
+        544
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, eligible: false, covered: $(\"Check Eligibility & Search Window\").item.json.covered, service_available: $(\"Check Eligibility & Search Window\").item.json.service_available, business_id: $(\"Fetch Business Config\").item.json.id, business_name: $(\"Fetch Business Config\").item.json.name, customer_zip: $(\"Validate & Normalize Input\").item.json.validation.customer_zip, service_type: $(\"Validate & Normalize Input\").item.json.validation.service_type, available_slots: [], message: !$(\"Check Eligibility & Search Window\").item.json.covered ? (\"ZIP code \" + $(\"Validate & Normalize Input\").item.json.validation.customer_zip + \" is outside our service area.\") : (\"Requested service is not offered by \" + $(\"Fetch Business Config\").item.json.name + \".\") } }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "e3731711-35f2-423f-b4f6-06fcebfc5efc",
+      "name": "Respond 404 Business Not Found",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1168,
+        640
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: \"business_not_found\", message: \"Active business configuration not found\", business_id: $(\"Validate & Normalize Input\").item.json.validation.business_id } }}",
+        "options": {
+          "responseCode": 404
+        }
+      }
+    },
+    {
+      "id": "ceaa509f-4a0b-4db8-9bdb-5961fbaef98d",
+      "name": "Respond 400 Bad Request",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        832,
+        192
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: \"validation_error\", message: $(\"Validate & Normalize Input\").item.json.validation.message, details: $(\"Validate & Normalize Input\").item.json.validation.details } }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "ba4caa0d-3ce2-429e-8938-2baaf4a36a5c",
+      "name": "Sticky Note 976ebacd",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        192,
+        0
+      ],
+      "parameters": {
+        "content": "### WF4: Availability Check\nPOST /webhook/hvac/check-availability\nChecks service area, operating hours (America/Chicago), technician skills/ZIPs, DB appointments, and Google Calendar conflicts; returns up to 3 real slots.",
+        "color": 4,
+        "width": 656,
+        "height": 720
+      }
+    }
+  ],
+  "nodeGroups": [
+    {
+      "id": "17b275b4-35b7-4526-a6f7-425df257c49d",
+      "name": "Check Tenant & Availability",
+      "nodeNames": [
+        "Fetch Business Config",
+        "Business Found?",
+        "Respond 404 Business Not Found",
+        "Check Eligibility & Search Window",
+        "Area & Service Eligible?",
+        "Respond 200 Ineligible",
+        "Fetch Active Technicians",
+        "Fetch Existing Appointments",
+        "Fetch Google Calendar Events",
+        "Compute Available Slots",
+        "Respond 200 Availability",
+        "Respond 500 Upstream Error"
+      ],
+      "description": "Validates eligibility, queries technicians/appointments/Google Calendar, and returns up to 3 slots"
+    }
+  ],
+  "activeVersion": {
+    "sameAsDraft": true
+  },
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}

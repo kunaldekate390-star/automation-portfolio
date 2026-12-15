@@ -1,0 +1,737 @@
+{
+  "id": "ormAUF8ntUfrxJCy",
+  "name": "HVAC – WF6 Emergency Detection",
+  "active": true,
+  "publicationStatus": {
+    "status": "published",
+    "versionId": "11eea2ce-6ac4-42a1-be21-a5ed14c44ad2",
+    "liveVersionId": "11eea2ce-6ac4-42a1-be21-a5ed14c44ad2",
+    "pendingVersionId": null,
+    "triggers": [
+      {
+        "nodeId": "305c70f9-9090-4943-8b91-2cee596e5ea6",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "3c0f8025-e757-49ff-9776-5d7464ca41a7",
+        "status": "activated",
+        "errorMessage": null
+      }
+    ],
+    "errorMessage": null
+  },
+  "isArchived": false,
+  "versionId": "11eea2ce-6ac4-42a1-be21-a5ed14c44ad2",
+  "activeVersionId": "11eea2ce-6ac4-42a1-be21-a5ed14c44ad2",
+  "triggerCount": 1,
+  "nodeCount": 15,
+  "createdAt": "2026-12-13T16:39:07.178Z",
+  "updatedAt": "2026-12-13T16:46:58.668Z",
+  "settings": {
+    "timezone": "America/Chicago",
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "errorWorkflow": "V71V7RSIhXwY1mUx"
+  },
+  "tags": [],
+  "parentFolderId": null,
+  "description": "POST /webhook/hvac/emergency â€” Detects gas leaks, CO, smoke/fire, and electrical emergencies, logs CRITICAL event, and alerts on-call contact.",
+  "scopes": [
+    "execution:delete",
+    "execution:list",
+    "execution:read",
+    "execution:reveal",
+    "workflow:create",
+    "workflow:delete",
+    "workflow:disableRedaction",
+    "workflow:enableRedaction",
+    "workflow:execute",
+    "workflow:execute-chat",
+    "workflow:export",
+    "workflow:import",
+    "workflow:list",
+    "workflow:move",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:share",
+    "workflow:unpublish",
+    "workflow:unshare",
+    "workflow:update"
+  ],
+  "canExecute": true,
+  "connections": {
+    "Webhook Emergency Alert": {
+      "main": [
+        [
+          {
+            "node": "Validate & Classify Emergency",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate & Classify Emergency": {
+      "main": [
+        [
+          {
+            "node": "Input Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Input Valid?": {
+      "main": [
+        [
+          {
+            "node": "Fetch Business Config",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 400 Bad Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Business Config": {
+      "main": [
+        [
+          {
+            "node": "Fetch On-Call Technician",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Emergency Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch On-Call Technician": {
+      "main": [
+        [
+          {
+            "node": "Record Emergency Event",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Emergency Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Emergency Event": {
+      "main": [
+        [
+          {
+            "node": "Send Emergency Email Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Emergency Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Emergency Email Alert": {
+      "main": [
+        [
+          {
+            "node": "Real SMS Enabled & From Set?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Real SMS Enabled & From Set?": {
+      "main": [
+        [
+          {
+            "node": "Send Emergency SMS (Twilio)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update Emergency Notification Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Emergency SMS (Twilio)": {
+      "main": [
+        [
+          {
+            "node": "Update Emergency Notification Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Emergency Notification Status": {
+      "main": [
+        [
+          {
+            "node": "Log Notification Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Notification Record": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 Emergency Escalated",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "305c70f9-9090-4943-8b91-2cee596e5ea6",
+      "name": "Webhook Emergency Alert",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        96
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hvac/emergency",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "5d82cc4b-5528-4bad-a515-a957bdc8bc33"
+    },
+    {
+      "id": "6b945f5e-b012-46d4-a00b-97bb0ebf4504",
+      "name": "Validate & Classify Emergency",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        96
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "val-res",
+              "name": "validation",
+              "type": "object",
+              "value": "={{ (() => {\n  const b = ($json.body && typeof $json.body === 'object') ? $json.body : $json;\n  const errors = [];\n  const businessId = typeof b.business_id === 'string' ? b.business_id.trim() : '';\n  const rawPhone = typeof b.caller_phone === 'string' ? b.caller_phone.trim() : (typeof b.customer_phone === 'string' ? b.customer_phone.trim() : '');\n  const description = typeof b.description === 'string' ? b.description.trim() : (typeof b.transcript === 'string' ? b.transcript.trim() : '');\n  const rawType = typeof b.emergency_type === 'string' ? b.emergency_type.trim().toLowerCase() : '';\n  if (!businessId || !/^[0-9a-fA-F-]{36}$/.test(businessId)) errors.push({ field: 'business_id', message: 'Valid UUID \"business_id\" is required' });\n  if (!rawPhone && !description && !rawType) errors.push({ field: 'description', message: 'Provide \"description\" or \"emergency_type\" or \"caller_phone\"' });\n  const text = (rawType + ' ' + description).toLowerCase();\n  const rules = [\n    { type: 'gas_leak', kw: ['gas leak', 'smell gas', 'smells like gas', 'natural gas', 'propane', 'gas_leak', 'hissing gas', 'olor a gas'] },\n    { type: 'carbon_monoxide', kw: ['carbon monoxide', 'co alarm', 'co detector', 'monoxido', 'carbon_monoxide'] },\n    { type: 'smoke_fire', kw: ['smoke', 'fire', 'flames', 'humo', 'fuego', 'smoke_fire'] },\n    { type: 'electrical_burning', kw: ['electrical burning', 'burning smell', 'burning wire', 'sparks', 'arcing', 'electrical_burning'] }\n  ];\n  let detectedType = 'other_critical';\n  const matchedKeywords = [];\n  for (let r = 0; r < rules.length; r++) {\n    for (let k = 0; k < rules[r].kw.length; k++) {\n      if (text.indexOf(rules[r].kw[k]) !== -1) {\n        if (detectedType === 'other_critical') detectedType = rules[r].type;\n        matchedKeywords.push(rules[r].kw[k]);\n      }\n    }\n  }\n  if (rawType && ['gas_leak', 'carbon_monoxide', 'smoke_fire', 'electrical_burning'].indexOf(rawType) !== -1) {\n    detectedType = rawType;\n  }\n  const digits = rawPhone.replace(/\\D/g, '');\n  let callerPhone = rawPhone;\n  if (digits.length === 10) callerPhone = '+1' + digits;\n  else if (digits.length === 11 && digits.startsWith('1')) callerPhone = '+' + digits;\n  else if (rawPhone.startsWith('+')) callerPhone = '+' + digits;\n  const callIdRaw = typeof b.call_id === 'string' ? b.call_id.trim() : '';\n  const callUuid = /^[0-9a-fA-F-]{36}$/.test(callIdRaw) ? callIdRaw : null;\n  const details = {};\n  for (let i = 0; i < errors.length; i++) { details[errors[i].field] = errors[i].message; }\n  return {\n    valid: errors.length === 0,\n    message: errors.length ? ('Validation failed: ' + errors.map(e => e.message).join('; ')) : null,\n    details,\n    business_id: businessId,\n    call_uuid: callUuid,\n    caller_phone: callerPhone,\n    caller_name: typeof b.caller_name === 'string' ? b.caller_name.trim() : '',\n    service_address: typeof b.service_address === 'string' ? b.service_address.trim() : (typeof b.address === 'string' ? b.address.trim() : ''),\n    zip_code: typeof b.zip_code === 'string' ? b.zip_code.trim() : '',\n    description: description || detectedType,\n    emergency_type: detectedType,\n    urgency: 'CRITICAL',\n    detected_keywords: matchedKeywords,\n    safety_instructions_given: b.safety_instructions_given !== false,\n    send_real_sms: b.send_real_sms === true,\n    twilio_from: typeof b.twilio_from === 'string' ? b.twilio_from.trim() : ''\n  };\n})() }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "14b111df-fd41-4f29-95db-f3eca14d4c03",
+      "name": "Input Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        96
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.validation.valid }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fd46bcab-f167-41f3-a7da-b43b8efcc151",
+      "name": "Fetch Business Config",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        720,
+        400
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "authentication": "secretKey",
+        "tableId": "businesses",
+        "returnAll": false,
+        "limit": 1,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate & Classify Emergency').item.json.validation.business_id }}"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "fd493038-2f80-4330-8ff2-b85b55bee752",
+      "name": "Fetch On-Call Technician",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        944,
+        320
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "authentication": "secretKey",
+        "tableId": "technicians",
+        "returnAll": false,
+        "limit": 1,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "business_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate & Classify Emergency').item.json.validation.business_id }}"
+            },
+            {
+              "keyName": "is_on_call",
+              "condition": "is",
+              "keyValue": "true"
+            },
+            {
+              "keyName": "active",
+              "condition": "is",
+              "keyValue": "true"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "1ff2baef-b3fd-41dc-b513-74e779ffb304",
+      "name": "Record Emergency Event",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1168,
+        256
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "create",
+        "authentication": "secretKey",
+        "tableId": "emergency_events",
+        "dataToSend": "defineBelow",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "business_id",
+              "fieldValue": "={{ $('Validate & Classify Emergency').item.json.validation.business_id }}"
+            },
+            {
+              "fieldId": "call_id",
+              "fieldValue": "={{ $(\"Validate & Classify Emergency\").first().json.validation.call_uuid || null }}"
+            },
+            {
+              "fieldId": "caller_phone",
+              "fieldValue": "={{ $(\"Validate & Classify Emergency\").first().json.validation.caller_phone || null }}"
+            },
+            {
+              "fieldId": "service_address",
+              "fieldValue": "={{ $(\"Validate & Classify Emergency\").first().json.validation.service_address || null }}"
+            },
+            {
+              "fieldId": "zip_code",
+              "fieldValue": "={{ $(\"Validate & Classify Emergency\").first().json.validation.zip_code || null }}"
+            },
+            {
+              "fieldId": "emergency_type",
+              "fieldValue": "={{ $('Validate & Classify Emergency').item.json.validation.emergency_type }}"
+            },
+            {
+              "fieldId": "urgency",
+              "fieldValue": "CRITICAL"
+            },
+            {
+              "fieldId": "detected_keywords",
+              "fieldValue": "={{ $(\"Validate & Classify Emergency\").first().json.validation.detected_keywords }}"
+            },
+            {
+              "fieldId": "safety_instructions_given",
+              "fieldValue": "={{ $(\"Validate & Classify Emergency\").first().json.validation.safety_instructions_given }}"
+            },
+            {
+              "fieldId": "on_call_contact_name",
+              "fieldValue": "={{ $(\"Fetch On-Call Technician\").first().json.full_name || $(\"Fetch Business Config\").first().json.owner_name || \"On-Call Dispatch\" }}"
+            },
+            {
+              "fieldId": "on_call_contact_phone",
+              "fieldValue": "={{ $(\"Fetch On-Call Technician\").first().json.phone || $(\"Fetch Business Config\").first().json.emergency_phone || $(\"Fetch Business Config\").first().json.escalation_phone }}"
+            },
+            {
+              "fieldId": "on_call_contact_email",
+              "fieldValue": "={{ $(\"Fetch Business Config\").first().json.escalation_email || $(\"Fetch Business Config\").first().json.owner_email }}"
+            },
+            {
+              "fieldId": "sms_status",
+              "fieldValue": "pending"
+            },
+            {
+              "fieldId": "email_status",
+              "fieldValue": "pending"
+            },
+            {
+              "fieldId": "status",
+              "fieldValue": "escalated"
+            },
+            {
+              "fieldId": "notes",
+              "fieldValue": "={{ $('Validate & Classify Emergency').item.json.validation.description }}"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "3c0f8025-e757-49ff-9776-5d7464ca41a7",
+      "name": "Send Emergency Email Alert",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1392,
+        208
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $(\"Fetch Business Config\").first().json.escalation_email || $(\"Fetch Business Config\").first().json.owner_email || \"dispatch-alerts@example.com\" }}",
+        "subject": "=[CRITICAL HVAC EMERGENCY - {{ $(\"Validate & Classify Emergency\").first().json.validation.emergency_type.toUpperCase() }}] {{ $(\"Fetch Business Config\").first().json.name }}",
+        "emailType": "text",
+        "message": "=CRITICAL EMERGENCY ESCALATION\\nEvent ID: {{ $(\"Record Emergency Event\").first().json.id }}\\nType: {{ $(\"Validate & Classify Emergency\").first().json.validation.emergency_type }}\\nCaller: {{ $(\"Validate & Classify Emergency\").first().json.validation.caller_name || \"Unknown\" }} ({{ $(\"Validate & Classify Emergency\").first().json.validation.caller_phone }})\\nAddress: {{ $(\"Validate & Classify Emergency\").first().json.validation.service_address || \"Not provided\" }} {{ $(\"Validate & Classify Emergency\").first().json.validation.zip_code }}\\nDetails: {{ $(\"Validate & Classify Emergency\").first().json.validation.description }}\\nOn-Call Contact: {{ $(\"Fetch On-Call Technician\").first().json.full_name || \"Dispatch\" }} ({{ $(\"Fetch On-Call Technician\").first().json.phone || $(\"Fetch Business Config\").first().json.emergency_phone }})"
+      },
+      "executeOnce": true,
+      "onError": "continueRegularOutput",
+      "webhookId": "cf951aec-d98a-499a-81b0-3b0c8ea10096"
+    },
+    {
+      "id": "81202bd5-f7f4-4ae1-bfc7-afab45cca2b5",
+      "name": "Real SMS Enabled & From Set?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1616,
+        208
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $(\"Validate & Classify Emergency\").first().json.validation.send_real_sms }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": false
+            },
+            {
+              "leftValue": "={{ $(\"Validate & Classify Emergency\").first().json.validation.twilio_from }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              },
+              "rightValue": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "f1f0f310-9433-4531-bb46-cb680259d28e",
+      "name": "Send Emergency SMS (Twilio)",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        1840,
+        128
+      ],
+      "parameters": {
+        "resource": "sms",
+        "operation": "send",
+        "from": "={{ $(\"Validate & Classify Emergency\").first().json.validation.twilio_from }}",
+        "to": "={{ $(\"Fetch On-Call Technician\").first().json.phone || $(\"Fetch Business Config\").first().json.emergency_phone }}",
+        "toWhatsapp": false,
+        "message": "=CRITICAL HVAC EMERGENCY ({{ $(\"Validate & Classify Emergency\").first().json.validation.emergency_type }}): Caller {{ $(\"Validate & Classify Emergency\").first().json.validation.caller_phone }} at {{ $(\"Validate & Classify Emergency\").first().json.validation.service_address || \"address pending\" }}. Event {{ $(\"Record Emergency Event\").first().json.id }}"
+      },
+      "executeOnce": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "3338d64a-107e-4e5e-a1a6-90dafa13118f",
+      "name": "Update Emergency Notification Status",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2064,
+        208
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "authentication": "secretKey",
+        "tableId": "emergency_events",
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $('Record Emergency Event').item.json.id }}"
+            }
+          ]
+        },
+        "dataToSend": "defineBelow",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "email_status",
+              "fieldValue": "={{ $(\"Send Emergency Email Alert\").first().json.id ? \"sent\" : \"failed\" }}"
+            },
+            {
+              "fieldId": "sms_status",
+              "fieldValue": "={{ $(\"Validate & Classify Emergency\").first().json.validation.send_real_sms && $(\"Validate & Classify Emergency\").first().json.validation.twilio_from ? ($json.sid ? \"sent\" : \"failed\") : \"skipped_dev_mode\" }}"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "b9af2e87-01e3-4da6-a912-7f03787a5d23",
+      "name": "Respond 500 Emergency Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1392,
+        448
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: \"emergency_escalation_failed\", message: $json.error?.message ?? $json.message ?? \"Emergency recording failed\" } }}",
+        "options": {
+          "responseCode": 500
+        }
+      }
+    },
+    {
+      "id": "c14f407d-d897-4541-b398-3ee6d11cb57d",
+      "name": "Respond 400 Bad Request",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        832,
+        192
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: \"validation_error\", message: $(\"Validate & Classify Emergency\").item.json.validation.message, details: $(\"Validate & Classify Emergency\").item.json.validation.details } }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "6c67166b-42de-4202-8859-0e6e1ea547b8",
+      "name": "Log Notification Record",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2288,
+        208
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "create",
+        "authentication": "secretKey",
+        "tableId": "notifications",
+        "dataToSend": "defineBelow",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "business_id",
+              "fieldValue": "={{ $('Validate & Classify Emergency').item.json.validation.business_id }}"
+            },
+            {
+              "fieldId": "call_id",
+              "fieldValue": "={{ $(\"Validate & Classify Emergency\").first().json.validation.call_uuid || null }}"
+            },
+            {
+              "fieldId": "channel",
+              "fieldValue": "email"
+            },
+            {
+              "fieldId": "notification_type",
+              "fieldValue": "emergency_alert"
+            },
+            {
+              "fieldId": "recipient",
+              "fieldValue": "={{ $(\"Fetch Business Config\").first().json.escalation_email || $(\"Fetch Business Config\").first().json.owner_email || \"dispatch-alerts@example.com\" }}"
+            },
+            {
+              "fieldId": "subject",
+              "fieldValue": "=CRITICAL HVAC EMERGENCY - {{ $(\"Validate & Classify Emergency\").first().json.validation.emergency_type }}"
+            },
+            {
+              "fieldId": "body",
+              "fieldValue": "={{ $('Validate & Classify Emergency').item.json.validation.description }}"
+            },
+            {
+              "fieldId": "status",
+              "fieldValue": "={{ $(\"Send Emergency Email Alert\").first().json.id ? \"sent\" : \"failed\" }}"
+            },
+            {
+              "fieldId": "provider",
+              "fieldValue": "gmail"
+            },
+            {
+              "fieldId": "provider_message_id",
+              "fieldValue": "={{ $(\"Send Emergency Email Alert\").first().json.id || null }}"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "5da6e960-33ba-4b5b-a1b1-0a76c01ee873",
+      "name": "Respond 200 Emergency Escalated",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2512,
+        208
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, emergency_event_id: $(\"Record Emergency Event\").first().json.id, urgency: \"CRITICAL\", emergency_type: $(\"Validate & Classify Emergency\").first().json.validation.emergency_type, detected_keywords: $(\"Validate & Classify Emergency\").first().json.validation.detected_keywords, on_call_contact: { name: $(\"Fetch On-Call Technician\").first().json.full_name || \"Dispatch\", phone: $(\"Fetch On-Call Technician\").first().json.phone || $(\"Fetch Business Config\").first().json.emergency_phone }, email_status: $(\"Send Emergency Email Alert\").first().json.id ? \"sent\" : \"failed\", sms_status: $(\"Update Emergency Notification Status\").first().json.sms_status || \"skipped_dev_mode\", emergency_services_contacted: false, safety_guidance: $(\"Validate & Classify Emergency\").first().json.validation.emergency_type === \"gas_leak\" ? \"Instruct caller to evacuate immediately, avoid operating electrical switches or appliances, and call 911 and the gas utility from a safe location.\" : \"Instruct caller to move to a safe location and call 911 if immediate danger exists.\" } }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "4e8f5897-d9e6-4492-87fd-4e5165cde7ad",
+      "name": "Sticky Note 230ae013",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        192,
+        0
+      ],
+      "parameters": {
+        "content": "### WF6: Emergency Detection & Escalation\nPOST /webhook/hvac/emergency\nClassifies gas leak / CO / smoke / electrical hazards, logs CRITICAL emergency_event, notifies on-call via Gmail (+ Twilio when enabled), never claims 911 contacted.",
+        "color": 1,
+        "width": 656,
+        "height": 528
+      }
+    }
+  ],
+  "nodeGroups": [
+    {
+      "id": "1aace329-a244-448a-a0d9-361667b110c9",
+      "name": "Emergency Escalation Pipeline",
+      "nodeNames": [
+        "Fetch Business Config",
+        "Fetch On-Call Technician",
+        "Record Emergency Event",
+        "Send Emergency Email Alert",
+        "Real SMS Enabled & From Set?",
+        "Send Emergency SMS (Twilio)",
+        "Update Emergency Notification Status",
+        "Log Notification Record",
+        "Respond 200 Emergency Escalated",
+        "Respond 500 Emergency Error"
+      ],
+      "description": "Fetches on-call contact, logs emergency event, sends Gmail/Twilio alerts, and returns actual status"
+    }
+  ],
+  "activeVersion": {
+    "sameAsDraft": true
+  },
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}

@@ -1,0 +1,1539 @@
+{
+  "id": "3wDu2h9WweyLrLPc",
+  "name": "HVAC – WF5 Book Service Appointment",
+  "active": true,
+  "publicationStatus": {
+    "status": "published",
+    "versionId": "a6968548-caa6-4e20-bf53-daab5282a435",
+    "liveVersionId": "a6968548-caa6-4e20-bf53-daab5282a435",
+    "pendingVersionId": null,
+    "triggers": [
+      {
+        "nodeId": "1555a323-a5af-4cfc-bee8-46438dbc8090",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "31d2c28f-b3fe-4ee0-8bd6-2a45e935e939",
+        "status": "activated",
+        "errorMessage": null
+      }
+    ],
+    "errorMessage": null
+  },
+  "isArchived": false,
+  "versionId": "a6968548-caa6-4e20-bf53-daab5282a435",
+  "activeVersionId": "a6968548-caa6-4e20-bf53-daab5282a435",
+  "triggerCount": 1,
+  "nodeCount": 30,
+  "createdAt": "2026-12-13T16:34:18.931Z",
+  "updatedAt": "2026-12-14T11:06:57.073Z",
+  "settings": {
+    "timezone": "America/Chicago",
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "binaryMode": "separate",
+    "errorWorkflow": "V71V7RSIhXwY1mUx"
+  },
+  "tags": [],
+  "parentFolderId": null,
+  "description": "POST /webhook/hvac/book-job â€” Idempotent booking with service-area check, technician assignment, Google Calendar creation, and pending_confirmation fallback.",
+  "scopes": [
+    "execution:delete",
+    "execution:list",
+    "execution:read",
+    "execution:reveal",
+    "workflow:create",
+    "workflow:delete",
+    "workflow:disableRedaction",
+    "workflow:enableRedaction",
+    "workflow:execute",
+    "workflow:execute-chat",
+    "workflow:export",
+    "workflow:import",
+    "workflow:list",
+    "workflow:move",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:share",
+    "workflow:unpublish",
+    "workflow:unshare",
+    "workflow:update"
+  ],
+  "canExecute": true,
+  "connections": {
+    "Webhook Book Job": {
+      "main": [
+        [
+          {
+            "node": "Validate & Normalize Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate & Normalize Input": {
+      "main": [
+        [
+          {
+            "node": "Input Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Input Valid?": {
+      "main": [
+        [
+          {
+            "node": "Check Idempotency Key",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 400 Bad Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Idempotency Key": {
+      "main": [
+        [
+          {
+            "node": "Duplicate Booking?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Booking Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Duplicate Booking?": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 Duplicate Prevented",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fetch Business Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Business Config": {
+      "main": [
+        [
+          {
+            "node": "Fetch Active Technicians",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Booking Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Active Technicians": {
+      "main": [
+        [
+          {
+            "node": "Fetch Existing Appointments",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Booking Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Existing Appointments": {
+      "main": [
+        [
+          {
+            "node": "Evaluate Slot & Assign Technician",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Booking Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluate Slot & Assign Technician": {
+      "main": [
+        [
+          {
+            "node": "Eligible & Slot Free?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Eligible & Slot Free?": {
+      "main": [
+        [
+          {
+            "node": "Lookup Customer",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Slot or Area Rejected",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lookup Customer": {
+      "main": [
+        [
+          {
+            "node": "Customer Exists?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Booking Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Customer Exists?": {
+      "main": [
+        [
+          {
+            "node": "Update Customer",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Customer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Customer": {
+      "main": [
+        [
+          {
+            "node": "Create Service Job",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Booking Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Service Job": {
+      "main": [
+        [
+          {
+            "node": "Create Google Calendar Event",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Booking Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Customer": {
+      "main": [
+        [
+          {
+            "node": "Create Service Job",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Booking Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Google Calendar Event": {
+      "main": [
+        [
+          {
+            "node": "Create Confirmed Appointment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark Job Pending Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Confirmed Appointment": {
+      "main": [
+        [
+          {
+            "node": "Mark Job Scheduled",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Booking Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Job Scheduled": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 Confirmed",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Execute CRM Sync (Confirmed)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Booking Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Job Pending Confirmation": {
+      "main": [
+        [
+          {
+            "node": "Create Pending Appointment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Pending Appointment": {
+      "main": [
+        [
+          {
+            "node": "Notify Office (Calendar Failure)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Execute CRM Sync (Pending)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify Office (Calendar Failure)": {
+      "main": [
+        [
+          {
+            "node": "Respond 202 Pending Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hvac/book-job",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "31d2c28f-b3fe-4ee0-8bd6-2a45e935e939",
+      "name": "Webhook Book Job",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        912
+      ],
+      "webhookId": "8a156962-5f29-434d-942f-2fb0fbbbabdd"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "val-res",
+              "name": "validation",
+              "type": "object",
+              "value": "={{ (() => {\n  const b = ($json.body && typeof $json.body === 'object') ? $json.body : $json;\n  const errors = [];\n  const businessId = typeof b.business_id === 'string' ? b.business_id.trim() : '';\n  const customerName = typeof b.customer_name === 'string' ? b.customer_name.trim() : '';\n  const rawPhone = typeof b.customer_phone === 'string' ? b.customer_phone.trim() : (typeof b.caller_phone === 'string' ? b.caller_phone.trim() : '');\n  const digits = rawPhone.replace(/\\D/g, '');\n  let customerPhone = rawPhone;\n  if (digits.length === 10) customerPhone = '+1' + digits;\n  else if (digits.length === 11 && digits.startsWith('1')) customerPhone = '+' + digits;\n  else if (rawPhone.startsWith('+')) customerPhone = '+' + digits;\n  const rawService = typeof b.service_type === 'string' ? b.service_type.trim() : '';\n  const serviceType = rawService.toLowerCase().replace(/[\\s-]+/g, '_');\n  const serviceAddress = typeof b.service_address === 'string' ? b.service_address.trim() : (typeof b.address === 'string' ? b.address.trim() : '');\n  const rawZip = typeof b.zip_code === 'string' ? b.zip_code.trim() : (typeof b.customer_zip === 'string' ? b.customer_zip.trim() : '');\n  const zipMatch = rawZip.match(/\\d{5}/);\n  const zipCode = zipMatch ? zipMatch[0] : '';\n  const selectedDate = typeof b.selected_date === 'string' ? b.selected_date.trim() : '';\n  const selectedTime = typeof b.selected_time === 'string' ? b.selected_time.trim() : '';\n  if (!businessId || !/^[0-9a-fA-F-]{36}$/.test(businessId)) errors.push({ field: 'business_id', message: 'Valid UUID \"business_id\" is required' });\n  if (!customerName) errors.push({ field: 'customer_name', message: 'Missing required field \"customer_name\"' });\n  if (!rawPhone || digits.length < 7) errors.push({ field: 'customer_phone', message: 'Valid \"customer_phone\" is required' });\n  if (!serviceType) errors.push({ field: 'service_type', message: 'Missing required field \"service_type\"' });\n  if (!serviceAddress) errors.push({ field: 'service_address', message: 'Missing required field \"service_address\"' });\n  if (!zipCode) errors.push({ field: 'zip_code', message: 'Valid 5-digit \"zip_code\" is required' });\n  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(selectedDate)) errors.push({ field: 'selected_date', message: 'Expected YYYY-MM-DD for \"selected_date\"' });\n  if (!selectedTime) errors.push({ field: 'selected_time', message: 'Missing required field \"selected_time\"' });\n  const idem = typeof b.idempotency_key === 'string' && b.idempotency_key.trim()\n    ? b.idempotency_key.trim()\n    : ('book_' + businessId + '_' + customerPhone + '_' + selectedDate + '_' + selectedTime.replace(/\\s+/g, ''));\n  const callIdRaw = typeof b.call_id === 'string' ? b.call_id.trim() : '';\n  const callUuid = /^[0-9a-fA-F-]{36}$/.test(callIdRaw) ? callIdRaw : null;\n  const details = {};\n  for (let i = 0; i < errors.length; i++) { details[errors[i].field] = errors[i].message; }\n  return {\n    valid: errors.length === 0,\n    message: errors.length ? ('Validation failed: ' + errors.map(e => e.message).join('; ')) : null,\n    details,\n    business_id: businessId,\n    customer_name: customerName,\n    customer_phone: customerPhone,\n    customer_email: typeof b.customer_email === 'string' ? b.customer_email.trim() : '',\n    service_type: serviceType,\n    service_description: typeof b.service_description === 'string' ? b.service_description.trim() : (typeof b.description === 'string' ? b.description.trim() : ''),\n    service_address: serviceAddress,\n    zip_code: zipCode,\n    selected_date: selectedDate,\n    selected_time: selectedTime,\n    call_id_raw: callIdRaw,\n    call_uuid: callUuid,\n    idempotency_key: idem,\n    calendar_id_override: typeof b.calendar_id_override === 'string' ? b.calendar_id_override.trim() : ''\n  };\n})() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a8e34f14-ce65-4088-a641-2db44a826da0",
+      "name": "Validate & Normalize Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        912
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.validation.valid }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "df361dba-af81-4c09-897e-dac68118d57d",
+      "name": "Input Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        912
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "appointments",
+        "limit": 1,
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "business_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate & Normalize Input').item.json.validation.business_id }}"
+            },
+            {
+              "keyName": "idempotency_key",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate & Normalize Input').item.json.validation.idempotency_key }}"
+            }
+          ]
+        }
+      },
+      "id": "ff09138d-75c0-4102-8199-8f6a52fb6aaa",
+      "name": "Check Idempotency Key",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        672,
+        816
+      ],
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $('Check Idempotency Key').item.json.id }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              },
+              "rightValue": ""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "73715145-bdd0-43fb-b9d2-20d4fc64b1d9",
+      "name": "Duplicate Booking?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        896,
+        752
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, duplicate: true, booking_status: $(\"Check Idempotency Key\").item.json.status, appointment_id: $(\"Check Idempotency Key\").item.json.id, job_id: $(\"Check Idempotency Key\").item.json.service_job_id, google_calendar_event_id: $(\"Check Idempotency Key\").item.json.google_calendar_event_id, scheduled_start: $(\"Check Idempotency Key\").item.json.scheduled_start, scheduled_end: $(\"Check Idempotency Key\").item.json.scheduled_end, idempotency_key: $(\"Validate & Normalize Input\").item.json.validation.idempotency_key, message: \"Existing booking returned for idempotency_key; duplicate prevented.\" } }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "7a3792c2-e2a0-421e-8712-25168ecc83e8",
+      "name": "Respond 200 Duplicate Prevented",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1120,
+        656
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "businesses",
+        "limit": 1,
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate & Normalize Input').item.json.validation.business_id }}"
+            },
+            {
+              "keyName": "active",
+              "condition": "is",
+              "keyValue": "true"
+            }
+          ]
+        }
+      },
+      "id": "6c287d28-8f2b-43ce-afa4-0fccc38b5ba0",
+      "name": "Fetch Business Config",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1168,
+        864
+      ],
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "technicians",
+        "returnAll": true,
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "business_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate & Normalize Input').item.json.validation.business_id }}"
+            },
+            {
+              "keyName": "active",
+              "condition": "is",
+              "keyValue": "true"
+            }
+          ]
+        }
+      },
+      "id": "cc2f6155-4f72-4987-ba02-20d052506203",
+      "name": "Fetch Active Technicians",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1344,
+        768
+      ],
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "appointments",
+        "returnAll": true,
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "business_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate & Normalize Input').item.json.validation.business_id }}"
+            }
+          ]
+        }
+      },
+      "id": "629e8fcb-ef87-4b90-b95a-c44e3941f1b8",
+      "name": "Fetch Existing Appointments",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1568,
+        704
+      ],
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const v = $('Validate & Normalize Input').first().json.validation;\nconst biz = $('Fetch Business Config').first().json;\nif (!biz || !biz.id) {\n  return [{ json: { can_proceed: false, status_code: 404, error: 'business_not_found', message: 'Active business configuration not found' } }];\n}\nconst tz = biz.timezone || 'America/Chicago';\nconst zips = Array.isArray(biz.service_area_zips) ? biz.service_area_zips : [];\nif (zips.indexOf(v.zip_code) === -1) {\n  return [{ json: { can_proceed: false, status_code: 422, error: 'outside_service_area', message: 'ZIP code ' + v.zip_code + ' is outside the ' + biz.name + ' service area.' } }];\n}\nconst services = Array.isArray(biz.services) ? biz.services : [];\nconst svc = services.find(s => (s.code && s.code.toLowerCase() === v.service_type) || (s.name && s.name.toLowerCase().replace(/[\\s-]+/g, '_') === v.service_type)) || null;\nif (!svc) {\n  return [{ json: { can_proceed: false, status_code: 422, error: 'service_not_offered', message: 'Service \"' + v.service_type + '\" is not offered by ' + biz.name + '.' } }];\n}\n\nfunction tzOffsetMinutes(utcDate, timeZone) {\n  const parts = new Intl.DateTimeFormat('en-US', {\n    timeZone, year: 'numeric', month: '2-digit', day: '2-digit',\n    hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false\n  }).formatToParts(utcDate);\n  const m = {};\n  for (const p of parts) m[p.type] = p.value;\n  const h = m.hour === '24' ? '00' : m.hour;\n  const asUtc = Date.UTC(+m.year, +m.month - 1, +m.day, +h, +m.minute, +m.second);\n  return Math.round((asUtc - utcDate.getTime()) / 60000);\n}\nfunction localToSlot(dateStr, totalMin, timeZone) {\n  const [y, mo, d] = dateStr.split('-').map(Number);\n  const hh = Math.floor(totalMin / 60);\n  const mm = totalMin % 60;\n  const guess = new Date(Date.UTC(y, mo - 1, d, hh, mm, 0));\n  const off1 = tzOffsetMinutes(guess, timeZone);\n  const utc = new Date(guess.getTime() - off1 * 60000);\n  const off2 = tzOffsetMinutes(utc, timeZone);\n  const finalUtc = off2 === off1 ? utc : new Date(guess.getTime() - off2 * 60000);\n  const sign = off2 >= 0 ? '+' : '-';\n  const abs = Math.abs(off2);\n  const oh = String(Math.floor(abs / 60)).padStart(2, '0');\n  const om = String(abs % 60).padStart(2, '0');\n  const pad = n => String(n).padStart(2, '0');\n  const h12 = hh % 12 === 0 ? 12 : hh % 12;\n  const ap = hh >= 12 ? 'PM' : 'AM';\n  return {\n    ms: finalUtc.getTime(),\n    iso: y + '-' + pad(mo) + '-' + pad(d) + 'T' + pad(hh) + ':' + pad(mm) + ':00' + sign + oh + ':' + om,\n    time12: h12 + ':' + pad(mm) + ' ' + ap\n  };\n}\nfunction toMinutes(hhmm) {\n  const [h, m] = hhmm.split(':').map(Number);\n  return h * 60 + m;\n}\nfunction dayOfWeekKey(dateStr) {\n  const [y, mo, d] = dateStr.split('-').map(Number);\n  const dow = new Date(Date.UTC(y, mo - 1, d, 12, 0, 0)).getUTCDay();\n  return ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'][dow];\n}\n\nconst calCfg = biz.calendar_config || {};\nconst durationMin = svc.duration_minutes || calCfg.default_duration_minutes || 90;\nconst bufferMin = calCfg.buffer_minutes || 15;\nconst tStr = v.selected_time.trim();\nlet startMin = null;\nconst mIso = tStr.match(/T(\\d{2}):(\\d{2})/);\nconst m12 = tStr.match(/^(\\d{1,2}):(\\d{2})\\s*(AM|PM)$/i);\nconst m24 = tStr.match(/^(\\d{1,2}):(\\d{2})$/);\nif (mIso) {\n  startMin = parseInt(mIso[1], 10) * 60 + parseInt(mIso[2], 10);\n} else if (m12) {\n  let hh = parseInt(m12[1], 10);\n  const mm = parseInt(m12[2], 10);\n  const ap = m12[3].toUpperCase();\n  if (ap === 'PM' && hh < 12) hh += 12;\n  if (ap === 'AM' && hh === 12) hh = 0;\n  startMin = hh * 60 + mm;\n} else if (m24) {\n  startMin = parseInt(m24[1], 10) * 60 + parseInt(m24[2], 10);\n}\n\nif (startMin === null || startMin < 0 || startMin >= 1440) {\n  return [{ json: { can_proceed: false, status_code: 400, error: 'invalid_time', message: 'Could not parse selected_date/selected_time: ' + v.selected_date + ' ' + v.selected_time } }];\n}\n\nconst endMin = startMin + durationMin;\nconst dayKey = dayOfWeekKey(v.selected_date);\nconst bizDay = (biz.operating_hours || {})[dayKey];\nif (!bizDay || bizDay.closed || !bizDay.open || !bizDay.close) {\n  return [{ json: { can_proceed: false, status_code: 409, error: 'outside_operating_hours', message: biz.name + ' is closed on ' + dayKey + '.' } }];\n}\nif (startMin < toMinutes(bizDay.open) || endMin > toMinutes(bizDay.close)) {\n  return [{ json: { can_proceed: false, status_code: 409, error: 'outside_operating_hours', message: 'Selected time is outside operating hours (' + bizDay.open + ' - ' + bizDay.close + ' ' + tz + ').' } }];\n}\n\nconst startObj = localToSlot(v.selected_date, startMin, tz);\nconst endObj = localToSlot(v.selected_date, endMin, tz);\nconst bufMs = bufferMin * 60000;\nconst allTechs = $('Fetch Active Technicians').all().map(i => i.json).filter(t => t && t.id);\nconst dbAppts = $('Fetch Existing Appointments').all().map(i => i.json).filter(a => a && a.id && a.status !== 'cancelled');\n\nconst freeTech = allTechs.find(t => {\n  const skills = Array.isArray(t.skills) ? t.skills : [];\n  const tzips = Array.isArray(t.service_zips) ? t.service_zips : [];\n  if (skills.indexOf(v.service_type) === -1 || tzips.indexOf(v.zip_code) === -1) return false;\n  const tw = (t.weekly_availability || {})[dayKey];\n  if (!tw || !tw.start || !tw.end) return false;\n  if (startMin < toMinutes(tw.start) || endMin > toMinutes(tw.end)) return false;\n  return !dbAppts.some(a => {\n    if (a.technician_id !== t.id) return false;\n    const as = Date.parse(a.scheduled_start) - bufMs;\n    const ae = Date.parse(a.scheduled_end) + bufMs;\n    return startObj.ms < ae && endObj.ms > as;\n  });\n});\n\nif (!freeTech) {\n  return [{ json: { can_proceed: false, status_code: 409, error: 'slot_unavailable', message: 'No qualified technician is available for ' + v.selected_date + ' at ' + startObj.time12 + '. Please pick another slot.' } }];\n}\n\nconst rawCal = v.calendar_id_override || freeTech.calendar_id || calCfg.default_calendar_id || 'alerts@example.com';\nconst targetCal = rawCal === 'primary' ? 'alerts@example.com' : rawCal;\nreturn [{\n  json: {\n    can_proceed: true,\n    timezone: tz,\n    service_name: svc.name || v.service_type,\n    estimated_revenue: svc.estimated_revenue_usd || 0,\n    scheduled_start: startObj.iso,\n    scheduled_end: endObj.iso,\n    formatted_start: v.selected_date + ' at ' + startObj.time12,\n    technician_id: freeTech.id,\n    technician_name: freeTech.full_name,\n    calendar_id: targetCal\n  }\n}];"
+      },
+      "id": "9c3cb959-6143-4681-960f-bdba020343e8",
+      "name": "Evaluate Slot & Assign Technician",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1792,
+        624
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.can_proceed }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b4f0c97c-b6a6-4e62-9de3-7f7c6cc76906",
+      "name": "Eligible & Slot Free?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2016,
+        624
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "customers",
+        "limit": 1,
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "business_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate & Normalize Input').item.json.validation.business_id }}"
+            },
+            {
+              "keyName": "phone",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate & Normalize Input').item.json.validation.customer_phone }}"
+            }
+          ]
+        }
+      },
+      "id": "217dcb48-7717-49a1-9b95-169e4f3af9c7",
+      "name": "Lookup Customer",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2240,
+        528
+      ],
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $('Lookup Customer').item.json.id }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              },
+              "rightValue": ""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "428a7b50-4fc5-44eb-b795-5cf3649b17cc",
+      "name": "Customer Exists?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2464,
+        464
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "customers",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $('Lookup Customer').item.json.id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "full_name",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.customer_name }}"
+            },
+            {
+              "fieldId": "email",
+              "fieldValue": "={{ $(\"Validate & Normalize Input\").first().json.validation.customer_email || $(\"Lookup Customer\").first().json.email || null }}"
+            },
+            {
+              "fieldId": "address",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.service_address }}"
+            },
+            {
+              "fieldId": "zip_code",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.zip_code }}"
+            }
+          ]
+        }
+      },
+      "id": "614dd117-3f93-4ea0-8a0c-99b75e548dad",
+      "name": "Update Customer",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2688,
+        368
+      ],
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "tableId": "service_jobs",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "business_id",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.business_id }}"
+            },
+            {
+              "fieldId": "customer_id",
+              "fieldValue": "={{ $json.id }}"
+            },
+            {
+              "fieldId": "technician_id",
+              "fieldValue": "={{ $('Evaluate Slot & Assign Technician').item.json.technician_id }}"
+            },
+            {
+              "fieldId": "call_id",
+              "fieldValue": "={{ $(\"Validate & Normalize Input\").first().json.validation.call_uuid || null }}"
+            },
+            {
+              "fieldId": "service_type",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.service_type }}"
+            },
+            {
+              "fieldId": "description",
+              "fieldValue": "={{ $(\"Validate & Normalize Input\").first().json.validation.service_description || \"Scheduled via AI Receptionist\" }}"
+            },
+            {
+              "fieldId": "urgency",
+              "fieldValue": "normal"
+            },
+            {
+              "fieldId": "status",
+              "fieldValue": "pending"
+            },
+            {
+              "fieldId": "service_address",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.service_address }}"
+            },
+            {
+              "fieldId": "zip_code",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.zip_code }}"
+            },
+            {
+              "fieldId": "estimated_revenue",
+              "fieldValue": "={{ $('Evaluate Slot & Assign Technician').item.json.estimated_revenue }}"
+            },
+            {
+              "fieldId": "idempotency_key",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.idempotency_key }}"
+            }
+          ]
+        }
+      },
+      "id": "3c5466f6-0860-426a-8498-9f33b604d30d",
+      "name": "Create Service Job",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2912,
+        288
+      ],
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: \"booking_error\", message: $json.error?.message ?? $json.message ?? \"Failed to create booking\" } }}",
+        "options": {
+          "responseCode": 500
+        }
+      },
+      "id": "d00ee2b4-dbad-418e-a8e3-2418c0ef1982",
+      "name": "Respond 500 Booking Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        3808,
+        864
+      ]
+    },
+    {
+      "parameters": {
+        "tableId": "customers",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "business_id",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.business_id }}"
+            },
+            {
+              "fieldId": "full_name",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.customer_name }}"
+            },
+            {
+              "fieldId": "phone",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.customer_phone }}"
+            },
+            {
+              "fieldId": "email",
+              "fieldValue": "={{ $(\"Validate & Normalize Input\").first().json.validation.customer_email || null }}"
+            },
+            {
+              "fieldId": "address",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.service_address }}"
+            },
+            {
+              "fieldId": "zip_code",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.zip_code }}"
+            }
+          ]
+        }
+      },
+      "id": "8c378f9b-0339-4b62-b16f-4f4638896e29",
+      "name": "Create Customer",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2688,
+        800
+      ],
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: $json.error, message: $json.message } }}",
+        "options": {
+          "responseCode": "={{ $json.status_code || 409 }}"
+        }
+      },
+      "id": "8c298cb8-669a-43dd-a6fb-df8ea19fc46c",
+      "name": "Respond Slot or Area Rejected",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2240,
+        1040
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: \"validation_error\", message: $(\"Validate & Normalize Input\").item.json.validation.message, details: $(\"Validate & Normalize Input\").item.json.validation.details } }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "5230d751-ce4a-49ba-b4f1-63b8d0bb1f9b",
+      "name": "Respond 400 Bad Request",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        672,
+        1008
+      ]
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Evaluate Slot & Assign Technician').item.json.calendar_id }}"
+        },
+        "start": "={{ $('Evaluate Slot & Assign Technician').item.json.scheduled_start }}",
+        "end": "={{ $('Evaluate Slot & Assign Technician').item.json.scheduled_end }}",
+        "additionalFields": {
+          "description": "={{ \"Job ID: \" + $(\"Create Service Job\").first().json.id + \"\\nCustomer: \" + $(\"Validate & Normalize Input\").first().json.validation.customer_name + \" (\" + $(\"Validate & Normalize Input\").first().json.validation.customer_phone + \")\\nTechnician: \" + $(\"Evaluate Slot & Assign Technician\").first().json.technician_name + \"\\nNotes: \" + ($(\"Validate & Normalize Input\").first().json.validation.service_description || \"N/A\") }}",
+          "location": "={{ $(\"Validate & Normalize Input\").first().json.validation.service_address }} {{ $(\"Validate & Normalize Input\").first().json.validation.zip_code }}",
+          "summary": "={{ $(\"Evaluate Slot & Assign Technician\").first().json.service_name }} - {{ $(\"Validate & Normalize Input\").first().json.validation.customer_name }}"
+        }
+      },
+      "id": "edb040a9-34d3-47e4-ad49-10f72ac942b9",
+      "name": "Create Google Calendar Event",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.4,
+      "position": [
+        3136,
+        224
+      ],
+      "executeOnce": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "tableId": "appointments",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "business_id",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.business_id }}"
+            },
+            {
+              "fieldId": "service_job_id",
+              "fieldValue": "={{ $('Create Service Job').item.json.id }}"
+            },
+            {
+              "fieldId": "customer_id",
+              "fieldValue": "={{ $('Create Service Job').item.json.customer_id }}"
+            },
+            {
+              "fieldId": "technician_id",
+              "fieldValue": "={{ $('Evaluate Slot & Assign Technician').item.json.technician_id }}"
+            },
+            {
+              "fieldId": "scheduled_start",
+              "fieldValue": "={{ $('Evaluate Slot & Assign Technician').item.json.scheduled_start }}"
+            },
+            {
+              "fieldId": "scheduled_end",
+              "fieldValue": "={{ $('Evaluate Slot & Assign Technician').item.json.scheduled_end }}"
+            },
+            {
+              "fieldId": "timezone",
+              "fieldValue": "={{ $('Evaluate Slot & Assign Technician').item.json.timezone }}"
+            },
+            {
+              "fieldId": "status",
+              "fieldValue": "confirmed"
+            },
+            {
+              "fieldId": "google_calendar_event_id",
+              "fieldValue": "={{ $json.id }}"
+            },
+            {
+              "fieldId": "google_calendar_id",
+              "fieldValue": "={{ $('Evaluate Slot & Assign Technician').item.json.calendar_id }}"
+            },
+            {
+              "fieldId": "idempotency_key",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.idempotency_key }}"
+            }
+          ]
+        }
+      },
+      "id": "22a09b16-f6db-41ac-9346-116f43928a1b",
+      "name": "Create Confirmed Appointment",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        3360,
+        128
+      ],
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "service_jobs",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $('Create Service Job').item.json.id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "status",
+              "fieldValue": "scheduled"
+            }
+          ]
+        }
+      },
+      "id": "84f93e13-2c36-4096-af4a-6f39a009c9f1",
+      "name": "Mark Job Scheduled",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        3584,
+        48
+      ],
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, duplicate: false, booking_status: \"confirmed\", job_id: $(\"Create Service Job\").first().json.id, appointment_id: $(\"Create Confirmed Appointment\").first().json.id, customer_id: $(\"Create Service Job\").first().json.customer_id, technician: { id: $(\"Evaluate Slot & Assign Technician\").first().json.technician_id, name: $(\"Evaluate Slot & Assign Technician\").first().json.technician_name }, google_calendar_event_id: $(\"Create Google Calendar Event\").first().json.id, google_calendar_link: $(\"Create Google Calendar Event\").first().json.htmlLink || null, scheduled_start: $(\"Evaluate Slot & Assign Technician\").first().json.scheduled_start, scheduled_end: $(\"Evaluate Slot & Assign Technician\").first().json.scheduled_end, timezone: $(\"Evaluate Slot & Assign Technician\").first().json.timezone, message: \"Appointment confirmed with \" + $(\"Fetch Business Config\").first().json.name + \" for \" + $(\"Evaluate Slot & Assign Technician\").first().json.formatted_start + \".\" } }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "b9e5f4ec-0b2e-4135-94e8-526cd4f7b3c2",
+      "name": "Respond 200 Confirmed",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        3808,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "service_jobs",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $('Create Service Job').item.json.id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "status",
+              "fieldValue": "pending_confirmation"
+            }
+          ]
+        }
+      },
+      "id": "f91bd2e2-a5c5-4986-9f69-196b97c1958e",
+      "name": "Mark Job Pending Confirmation",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        3360,
+        384
+      ],
+      "executeOnce": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "tableId": "appointments",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "business_id",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.business_id }}"
+            },
+            {
+              "fieldId": "service_job_id",
+              "fieldValue": "={{ $('Create Service Job').item.json.id }}"
+            },
+            {
+              "fieldId": "customer_id",
+              "fieldValue": "={{ $('Create Service Job').item.json.customer_id }}"
+            },
+            {
+              "fieldId": "technician_id",
+              "fieldValue": "={{ $('Evaluate Slot & Assign Technician').item.json.technician_id }}"
+            },
+            {
+              "fieldId": "scheduled_start",
+              "fieldValue": "={{ $('Evaluate Slot & Assign Technician').item.json.scheduled_start }}"
+            },
+            {
+              "fieldId": "scheduled_end",
+              "fieldValue": "={{ $('Evaluate Slot & Assign Technician').item.json.scheduled_end }}"
+            },
+            {
+              "fieldId": "timezone",
+              "fieldValue": "={{ $('Evaluate Slot & Assign Technician').item.json.timezone }}"
+            },
+            {
+              "fieldId": "status",
+              "fieldValue": "pending_confirmation"
+            },
+            {
+              "fieldId": "notes",
+              "fieldValue": "Google Calendar creation failed; requires office confirmation"
+            },
+            {
+              "fieldId": "idempotency_key",
+              "fieldValue": "={{ $('Validate & Normalize Input').item.json.validation.idempotency_key }}"
+            }
+          ]
+        }
+      },
+      "id": "97dbdb98-0970-4884-8b10-5d3dc0885350",
+      "name": "Create Pending Appointment",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        3584,
+        384
+      ],
+      "executeOnce": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $(\"Fetch Business Config\").first().json.owner_email || \"dispatch-alerts@example.com\" }}",
+        "subject": "=[{{ $(\"Fetch Business Config\").first().json.name }}] Pending Confirmation - Calendar Creation Failed",
+        "emailType": "text",
+        "message": "=Service request preserved as pending_confirmation.\\nJob ID: {{ $(\"Create Service Job\").first().json.id }}\\nCustomer: {{ $(\"Validate & Normalize Input\").first().json.validation.customer_name }} ({{ $(\"Validate & Normalize Input\").first().json.validation.customer_phone }})\\nRequested Slot: {{ $(\"Evaluate Slot & Assign Technician\").first().json.formatted_start }}",
+        "options": {}
+      },
+      "id": "1555a323-a5af-4cfc-bee8-46438dbc8090",
+      "name": "Notify Office (Calendar Failure)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        3808,
+        1088
+      ],
+      "executeOnce": true,
+      "webhookId": "fe87adfd-c9e5-4574-8591-fe0a1b6ee754",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, duplicate: false, booking_status: \"pending_confirmation\", calendar_created: false, job_id: $(\"Create Service Job\").first().json.id, appointment_id: $(\"Create Pending Appointment\").first().json.id || null, scheduled_start: $(\"Evaluate Slot & Assign Technician\").first().json.scheduled_start, scheduled_end: $(\"Evaluate Slot & Assign Technician\").first().json.scheduled_end, timezone: $(\"Evaluate Slot & Assign Technician\").first().json.timezone, message: \"Your service request has been saved as pending confirmation and our office has been notified.\" } }}",
+        "options": {
+          "responseCode": 202
+        }
+      },
+      "id": "d8c44bf4-611a-484a-88ee-98b3793ce81a",
+      "name": "Respond 202 Pending Confirmation",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        4032,
+        1088
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### WF5: Book Service Appointment\nPOST /webhook/hvac/book-job\nIdempotent booking: validates area/slot, upserts customer, creates job, creates Google Calendar event first, and preserves job as pending_confirmation on calendar failure.",
+        "height": 320,
+        "width": 608,
+        "color": 4
+      },
+      "id": "a4cc51be-41a4-4994-86bb-c70f5abcd8c2",
+      "name": "Sticky Note 76bc0e4f",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        176,
+        720
+      ]
+    },
+    {
+      "id": "ea12661a-819b-4788-ac52-b90cd11d7afa",
+      "name": "Execute CRM Sync (Confirmed)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        3808,
+        176
+      ],
+      "parameters": {
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": false
+        },
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "hQkjrNh4JACXHhvB"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "business_id",
+              "id": "business_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "event_type",
+              "id": "event_type",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "customer_id",
+              "id": "customer_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "service_job_id",
+              "id": "service_job_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "appointment_id",
+              "id": "appointment_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "call_id",
+              "id": "call_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "source_workflow",
+              "id": "source_workflow",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "appointment_id": "={{ $(\"Create Confirmed Appointment\").item.json.id }}",
+            "business_id": "={{ $json.business_id }}",
+            "call_id": "={{ $json.call_id || \"\" }}",
+            "customer_id": "={{ $(\"Create Confirmed Appointment\").item.json.customer_id }}",
+            "event_type": "booking_confirmed",
+            "service_job_id": "={{ $json.id }}",
+            "source_workflow": "WF5 Book Service Appointment"
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "b70ce9a1-897a-46df-a06d-689f0eff1b32",
+      "name": "Execute CRM Sync (Pending)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        3808,
+        512
+      ],
+      "parameters": {
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": false
+        },
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "hQkjrNh4JACXHhvB"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "business_id",
+              "id": "business_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "event_type",
+              "id": "event_type",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "customer_id",
+              "id": "customer_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "service_job_id",
+              "id": "service_job_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "appointment_id",
+              "id": "appointment_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "call_id",
+              "id": "call_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "source_workflow",
+              "id": "source_workflow",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "appointment_id": "={{ $json.id }}",
+            "business_id": "={{ $json.business_id }}",
+            "call_id": "={{ $(\"Validate & Normalize Input\").first().json.call_uuid || \"\" }}",
+            "customer_id": "={{ $json.customer_id }}",
+            "event_type": "booking_pending_confirmation",
+            "service_job_id": "={{ $json.service_job_id }}",
+            "source_workflow": "WF5 Book Service Appointment"
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "nodeGroups": [
+    {
+      "id": "c6a3c8de-b2da-4a2e-8e8b-45b119bfa098",
+      "name": "Booking & Calendar Transaction",
+      "nodeNames": [
+        "Check Idempotency Key",
+        "Duplicate Booking?",
+        "Respond 200 Duplicate Prevented",
+        "Fetch Business Config",
+        "Fetch Active Technicians",
+        "Fetch Existing Appointments",
+        "Evaluate Slot & Assign Technician",
+        "Eligible & Slot Free?",
+        "Respond Slot or Area Rejected",
+        "Lookup Customer",
+        "Customer Exists?",
+        "Update Customer",
+        "Create Customer",
+        "Create Service Job",
+        "Create Google Calendar Event",
+        "Create Confirmed Appointment",
+        "Mark Job Scheduled",
+        "Respond 200 Confirmed",
+        "Mark Job Pending Confirmation",
+        "Create Pending Appointment",
+        "Notify Office (Calendar Failure)",
+        "Respond 202 Pending Confirmation",
+        "Respond 500 Booking Error",
+        "Execute CRM Sync (Confirmed)",
+        "Execute CRM Sync (Pending)"
+      ],
+      "description": "Runs idempotency check, tenant/tech/slot validation, customer/job DB writes, Google Calendar event creation, and fallback handling"
+    }
+  ],
+  "activeVersion": {
+    "sameAsDraft": true
+  },
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}

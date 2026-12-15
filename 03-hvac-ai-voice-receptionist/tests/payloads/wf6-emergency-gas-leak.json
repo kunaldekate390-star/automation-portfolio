@@ -1,0 +1,11 @@
+{
+  "business_id": "11111111-1111-4111-8111-111111111101",
+  "call_id": "call_demo_emerg_001",
+  "caller_name": "Maria Gonzalez",
+  "caller_phone": "+12145550142",
+  "service_address": "1825 W Jefferson Blvd, Dallas, TX",
+  "zip_code": "75208",
+  "description": "Caller reports smell of gas near basement furnace",
+  "safety_instructions_given": true,
+  "send_real_sms": false
+}

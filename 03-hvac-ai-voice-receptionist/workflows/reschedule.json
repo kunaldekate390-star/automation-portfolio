@@ -1,0 +1,774 @@
+{
+  "id": "Vt5yOOfIr7hcYT8g",
+  "name": "HVAC – WF5B Reschedule Appointment",
+  "active": true,
+  "publicationStatus": {
+    "status": "published",
+    "versionId": "9e796289-ae73-4bb3-b702-5c9163d4fa2b",
+    "liveVersionId": "9e796289-ae73-4bb3-b702-5c9163d4fa2b",
+    "pendingVersionId": null,
+    "triggers": [
+      {
+        "nodeId": "0c19c18b-0d8d-42db-a223-75865b86fdfd",
+        "status": "activated",
+        "errorMessage": null
+      }
+    ],
+    "errorMessage": null
+  },
+  "isArchived": false,
+  "versionId": "9e796289-ae73-4bb3-b702-5c9163d4fa2b",
+  "activeVersionId": "9e796289-ae73-4bb3-b702-5c9163d4fa2b",
+  "triggerCount": 1,
+  "nodeCount": 17,
+  "createdAt": "2026-12-13T16:37:43.335Z",
+  "updatedAt": "2026-12-14T11:05:43.731Z",
+  "settings": {
+    "timezone": "America/Chicago",
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "errorWorkflow": "V71V7RSIhXwY1mUx"
+  },
+  "tags": [],
+  "parentFolderId": null,
+  "description": "POST /webhook/hvac/reschedule-job â€” Validates new slot and reschedules both Google Calendar event and Supabase appointment.",
+  "scopes": [
+    "execution:delete",
+    "execution:list",
+    "execution:read",
+    "execution:reveal",
+    "workflow:create",
+    "workflow:delete",
+    "workflow:disableRedaction",
+    "workflow:enableRedaction",
+    "workflow:execute",
+    "workflow:execute-chat",
+    "workflow:export",
+    "workflow:import",
+    "workflow:list",
+    "workflow:move",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:share",
+    "workflow:unpublish",
+    "workflow:unshare",
+    "workflow:update"
+  ],
+  "canExecute": true,
+  "connections": {
+    "Webhook Reschedule Job": {
+      "main": [
+        [
+          {
+            "node": "Validate & Normalize Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate & Normalize Input": {
+      "main": [
+        [
+          {
+            "node": "Input Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Input Valid?": {
+      "main": [
+        [
+          {
+            "node": "Fetch Business Config",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 400 Bad Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Business Config": {
+      "main": [
+        [
+          {
+            "node": "Fetch Target Appointment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Reschedule Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Target Appointment": {
+      "main": [
+        [
+          {
+            "node": "Fetch All Appointments",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Reschedule Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch All Appointments": {
+      "main": [
+        [
+          {
+            "node": "Validate New Slot",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Reschedule Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate New Slot": {
+      "main": [
+        [
+          {
+            "node": "Can Reschedule?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Can Reschedule?": {
+      "main": [
+        [
+          {
+            "node": "Has Calendar Event?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Rejected",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Calendar Event?": {
+      "main": [
+        [
+          {
+            "node": "Update Google Calendar Event",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update Appointment Slot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Google Calendar Event": {
+      "main": [
+        [
+          {
+            "node": "Update Appointment Slot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Appointment Slot": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 Rescheduled",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Execute CRM Sync (Reschedule)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Reschedule Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "0c19c18b-0d8d-42db-a223-75865b86fdfd",
+      "name": "Webhook Reschedule Job",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        96
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hvac/reschedule-job",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "11acfb7f-6267-4b4e-8f8d-21aa2c5d6a0b"
+    },
+    {
+      "id": "679eecd4-858a-4b1c-b501-ed465e52ed4c",
+      "name": "Validate & Normalize Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        96
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "val-res",
+              "name": "validation",
+              "type": "object",
+              "value": "={{ (() => {\n  const b = ($json.body && typeof $json.body === 'object') ? $json.body : $json;\n  const errors = [];\n  const businessId = typeof b.business_id === 'string' ? b.business_id.trim() : '';\n  const apptId = typeof b.appointment_id === 'string' ? b.appointment_id.trim() : '';\n  const jobId = typeof b.job_id === 'string' ? b.job_id.trim() : (typeof b.service_job_id === 'string' ? b.service_job_id.trim() : '');\n  const selectedDate = typeof b.selected_date === 'string' ? b.selected_date.trim() : '';\n  const selectedTime = typeof b.selected_time === 'string' ? b.selected_time.trim() : '';\n  if (!businessId || !/^[0-9a-fA-F-]{36}$/.test(businessId)) errors.push({ field: 'business_id', message: 'Valid UUID \"business_id\" is required' });\n  if (!apptId && !jobId) errors.push({ field: 'appointment_id', message: 'Either \"appointment_id\" or \"job_id\" is required' });\n  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(selectedDate)) errors.push({ field: 'selected_date', message: 'Expected YYYY-MM-DD for \"selected_date\"' });\n  if (!selectedTime) errors.push({ field: 'selected_time', message: 'Missing required field \"selected_time\"' });\n  const details = {};\n  for (let i = 0; i < errors.length; i++) { details[errors[i].field] = errors[i].message; }\n  return { valid: errors.length === 0, message: errors.length ? ('Validation failed: ' + errors.map(e => e.message).join('; ')) : null, details, business_id: businessId, appointment_id: apptId, job_id: jobId, selected_date: selectedDate, selected_time: selectedTime };\n})() }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "0f0d5da2-3c22-40b8-abb4-a24ad27d21fe",
+      "name": "Input Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        96
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.validation.valid }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cd3aea1f-7c76-485c-a8e0-2fff325b2f78",
+      "name": "Fetch Business Config",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        720,
+        512
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "authentication": "secretKey",
+        "tableId": "businesses",
+        "returnAll": false,
+        "limit": 1,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate & Normalize Input').item.json.validation.business_id }}"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "a74cee66-0528-4f0f-8431-d3d362cc3fb0",
+      "name": "Fetch Target Appointment",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        944,
+        448
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "authentication": "secretKey",
+        "tableId": "appointments",
+        "returnAll": false,
+        "limit": 1,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "business_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate & Normalize Input').item.json.validation.business_id }}"
+            },
+            {
+              "keyName": "={{ $(\"Validate & Normalize Input\").first().json.validation.appointment_id ? \"id\" : \"service_job_id\" }}",
+              "condition": "eq",
+              "keyValue": "={{ $(\"Validate & Normalize Input\").first().json.validation.appointment_id || $(\"Validate & Normalize Input\").first().json.validation.job_id }}"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "359fdb5f-fe08-4af3-ab5a-37d8397ac913",
+      "name": "Fetch All Appointments",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1168,
+        368
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "authentication": "secretKey",
+        "tableId": "appointments",
+        "returnAll": true,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "business_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate & Normalize Input').item.json.validation.business_id }}"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "2445c5b8-8a44-42e2-b23c-92c168b4c753",
+      "name": "Validate New Slot",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1392,
+        304
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const v = $('Validate & Normalize Input').first().json.validation;\nconst biz = $('Fetch Business Config').first().json;\nconst appt = $('Fetch Target Appointment').first().json;\nif (!appt || !appt.id) return [{ json: { can_proceed: false, status_code: 404, error: 'appointment_not_found', message: 'Appointment not found' } }];\nif (appt.status === 'cancelled') return [{ json: { can_proceed: false, status_code: 409, error: 'already_cancelled', message: 'Cannot reschedule a cancelled appointment' } }];\nconst tz = biz.timezone || 'America/Chicago';\nconst calCfg = biz.calendar_config || {};\nconst origDur = Math.round((Date.parse(appt.scheduled_end) - Date.parse(appt.scheduled_start)) / 60000);\nconst durationMin = (origDur > 0 && origDur <= 480) ? origDur : (calCfg.default_duration_minutes || 90);\nconst bufferMin = calCfg.buffer_minutes || 15;\n\nfunction tzOffsetMinutes(utcDate, timeZone) {\n  const parts = new Intl.DateTimeFormat('en-US', {\n    timeZone, year: 'numeric', month: '2-digit', day: '2-digit',\n    hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false\n  }).formatToParts(utcDate);\n  const m = {};\n  for (const p of parts) m[p.type] = p.value;\n  const h = m.hour === '24' ? '00' : m.hour;\n  const asUtc = Date.UTC(+m.year, +m.month - 1, +m.day, +h, +m.minute, +m.second);\n  return Math.round((asUtc - utcDate.getTime()) / 60000);\n}\nfunction localToSlot(dateStr, totalMin, timeZone) {\n  const [y, mo, d] = dateStr.split('-').map(Number);\n  const hh = Math.floor(totalMin / 60);\n  const mm = totalMin % 60;\n  const guess = new Date(Date.UTC(y, mo - 1, d, hh, mm, 0));\n  const off1 = tzOffsetMinutes(guess, timeZone);\n  const utc = new Date(guess.getTime() - off1 * 60000);\n  const off2 = tzOffsetMinutes(utc, timeZone);\n  const finalUtc = off2 === off1 ? utc : new Date(guess.getTime() - off2 * 60000);\n  const sign = off2 >= 0 ? '+' : '-';\n  const abs = Math.abs(off2);\n  const oh = String(Math.floor(abs / 60)).padStart(2, '0');\n  const om = String(abs % 60).padStart(2, '0');\n  const pad = n => String(n).padStart(2, '0');\n  const h12 = hh % 12 === 0 ? 12 : hh % 12;\n  const ap = hh >= 12 ? 'PM' : 'AM';\n  return { ms: finalUtc.getTime(), iso: y + '-' + pad(mo) + '-' + pad(d) + 'T' + pad(hh) + ':' + pad(mm) + ':00' + sign + oh + ':' + om, time12: h12 + ':' + pad(mm) + ' ' + ap };\n}\nfunction toMinutes(hhmm) { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; }\nfunction dayOfWeekKey(dateStr) {\n  const [y, mo, d] = dateStr.split('-').map(Number);\n  const dow = new Date(Date.UTC(y, mo - 1, d, 12, 0, 0)).getUTCDay();\n  return ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'][dow];\n}\n\nconst tStr = v.selected_time.trim();\nlet startMin = null;\nconst m12 = tStr.match(/^(\\d{1,2}):(\\d{2})\\s*(AM|PM)$/i);\nconst m24 = tStr.match(/^(\\d{1,2}):(\\d{2})$/);\nif (m12) {\n  let hh = parseInt(m12[1], 10);\n  const mm = parseInt(m12[2], 10);\n  const ap = m12[3].toUpperCase();\n  if (ap === 'PM' && hh < 12) hh += 12;\n  if (ap === 'AM' && hh === 12) hh = 0;\n  startMin = hh * 60 + mm;\n} else if (m24) {\n  startMin = parseInt(m24[1], 10) * 60 + parseInt(m24[2], 10);\n}\nif (startMin === null) return [{ json: { can_proceed: false, status_code: 400, error: 'invalid_time', message: 'Invalid selected_time' } }];\n\nconst endMin = startMin + durationMin;\nconst dayKey = dayOfWeekKey(v.selected_date);\nconst bizDay = (biz.operating_hours || {})[dayKey];\nif (!bizDay || bizDay.closed || !bizDay.open || !bizDay.close) return [{ json: { can_proceed: false, status_code: 409, error: 'outside_operating_hours', message: biz.name + ' is closed on ' + dayKey } }];\nif (startMin < toMinutes(bizDay.open) || endMin > toMinutes(bizDay.close)) return [{ json: { can_proceed: false, status_code: 409, error: 'outside_operating_hours', message: 'Outside operating hours' } }];\n\nconst startObj = localToSlot(v.selected_date, startMin, tz);\nconst endObj = localToSlot(v.selected_date, endMin, tz);\nconst bufMs = bufferMin * 60000;\nconst others = $('Fetch All Appointments').all().map(i => i.json).filter(a => a && a.id && a.id !== appt.id && a.status !== 'cancelled');\nconst conflict = others.some(a => {\n  if (appt.technician_id && a.technician_id !== appt.technician_id) return false;\n  const as = Date.parse(a.scheduled_start) - bufMs;\n  const ae = Date.parse(a.scheduled_end) + bufMs;\n  return startObj.ms < ae && endObj.ms > as;\n});\nif (conflict) return [{ json: { can_proceed: false, status_code: 409, error: 'slot_unavailable', message: 'Requested reschedule slot conflicts with an existing appointment' } }];\n\nconst rawCal = appt.google_calendar_id || calCfg.default_calendar_id || 'alerts@example.com';\nreturn [{\n  json: {\n    can_proceed: true,\n    appointment_id: appt.id,\n    service_job_id: appt.service_job_id,\n    google_calendar_event_id: appt.google_calendar_event_id || '',\n    calendar_id: rawCal === 'primary' ? 'alerts@example.com' : rawCal,\n    scheduled_start: startObj.iso,\n    scheduled_end: endObj.iso,\n    formatted_start: v.selected_date + ' at ' + startObj.time12,\n    timezone: tz\n  }\n}];"
+      }
+    },
+    {
+      "id": "f08c6dfb-07ef-4005-b07a-36f5ef8103dc",
+      "name": "Can Reschedule?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1616,
+        304
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.can_proceed }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "d30556e5-2178-4846-a8d1-58ea3f3e7a99",
+      "name": "Has Calendar Event?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1840,
+        208
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $('Validate New Slot').item.json.google_calendar_event_id }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              },
+              "rightValue": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bfd22d54-745e-4ecd-9a9e-47d791b5170f",
+      "name": "Update Google Calendar Event",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.4,
+      "position": [
+        2064,
+        128
+      ],
+      "parameters": {
+        "resource": "event",
+        "operation": "update",
+        "calendar": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Validate New Slot').item.json.calendar_id }}"
+        },
+        "eventId": "={{ $('Validate New Slot').item.json.google_calendar_event_id }}",
+        "useDefaultReminders": true,
+        "updateFields": {
+          "start": "={{ $('Validate New Slot').item.json.scheduled_start }}",
+          "end": "={{ $('Validate New Slot').item.json.scheduled_end }}"
+        }
+      },
+      "executeOnce": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "4288e3cf-0c32-4fe0-95bf-7dc65947a292",
+      "name": "Update Appointment Slot",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2288,
+        208
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "authentication": "secretKey",
+        "tableId": "appointments",
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate New Slot').item.json.appointment_id }}"
+            }
+          ]
+        },
+        "dataToSend": "defineBelow",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "scheduled_start",
+              "fieldValue": "={{ $('Validate New Slot').item.json.scheduled_start }}"
+            },
+            {
+              "fieldId": "scheduled_end",
+              "fieldValue": "={{ $('Validate New Slot').item.json.scheduled_end }}"
+            },
+            {
+              "fieldId": "status",
+              "fieldValue": "rescheduled"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "7530673a-60ad-41e2-83c0-6a3c8c430f92",
+      "name": "Respond Rejected",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1840,
+        400
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: $json.error, message: $json.message } }}",
+        "options": {
+          "responseCode": "={{ $json.status_code || 409 }}"
+        }
+      }
+    },
+    {
+      "id": "bbdb97bc-0600-4e60-8221-cf2e7271f97b",
+      "name": "Respond 500 Reschedule Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2512,
+        608
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: \"reschedule_error\", message: $json.error?.message ?? $json.message ?? \"Failed to reschedule appointment\" } }}",
+        "options": {
+          "responseCode": 500
+        }
+      }
+    },
+    {
+      "id": "bea0716a-f83d-4d73-9505-50c5a4b6d09e",
+      "name": "Respond 400 Bad Request",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        832,
+        192
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: \"validation_error\", message: $(\"Validate & Normalize Input\").item.json.validation.message, details: $(\"Validate & Normalize Input\").item.json.validation.details } }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "cbaf1bea-1f59-47c5-9d45-2c5a0a2d9a4e",
+      "name": "Respond 200 Rescheduled",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2512,
+        160
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, status: \"rescheduled\", appointment_id: $(\"Validate New Slot\").first().json.appointment_id, job_id: $(\"Validate New Slot\").first().json.service_job_id, scheduled_start: $(\"Validate New Slot\").first().json.scheduled_start, scheduled_end: $(\"Validate New Slot\").first().json.scheduled_end, timezone: $(\"Validate New Slot\").first().json.timezone, message: \"Appointment rescheduled to \" + $(\"Validate New Slot\").first().json.formatted_start + \".\" } }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "b5513e11-99b9-4e6c-a644-31f84e2c13fd",
+      "name": "Sticky Note 8b0903a5",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        192,
+        0
+      ],
+      "parameters": {
+        "content": "### WF5B: Reschedule Appointment\nPOST /webhook/hvac/reschedule-job\nValidates operating hours and conflicts, updates Google Calendar event and Supabase appointment.",
+        "color": 4,
+        "width": 656,
+        "height": 640
+      }
+    },
+    {
+      "id": "6958f0b7-6e26-4fc6-bcaa-48f3d8fef73d",
+      "name": "Execute CRM Sync (Reschedule)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        2512,
+        336
+      ],
+      "parameters": {
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": false
+        },
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "hQkjrNh4JACXHhvB"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "business_id",
+              "id": "business_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "event_type",
+              "id": "event_type",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "customer_id",
+              "id": "customer_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "service_job_id",
+              "id": "service_job_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "appointment_id",
+              "id": "appointment_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "call_id",
+              "id": "call_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "source_workflow",
+              "id": "source_workflow",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "appointment_id": "={{ $json.id }}",
+            "business_id": "={{ $json.business_id }}",
+            "call_id": "",
+            "customer_id": "={{ $json.customer_id }}",
+            "event_type": "appointment_rescheduled",
+            "service_job_id": "={{ $json.service_job_id }}",
+            "source_workflow": "WF5B Reschedule Appointment"
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "nodeGroups": [
+    {
+      "id": "08c02926-2585-4712-a896-45ae09cb371f",
+      "name": "Reschedule Transaction",
+      "nodeNames": [
+        "Fetch Business Config",
+        "Fetch Target Appointment",
+        "Fetch All Appointments",
+        "Validate New Slot",
+        "Can Reschedule?",
+        "Respond Rejected",
+        "Has Calendar Event?",
+        "Update Google Calendar Event",
+        "Update Appointment Slot",
+        "Respond 200 Rescheduled",
+        "Respond 500 Reschedule Error",
+        "Execute CRM Sync (Reschedule)"
+      ],
+      "description": "Validates new slot, updates Google Calendar event, and persists rescheduled time in Supabase"
+    }
+  ],
+  "activeVersion": {
+    "sameAsDraft": true
+  },
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}

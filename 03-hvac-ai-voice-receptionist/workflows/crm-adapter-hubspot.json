@@ -1,0 +1,928 @@
+{
+  "id": "PoyBvDfoz7TI1XC5",
+  "name": "HVAC Demo - CRM Adapter (HubSpot)",
+  "active": true,
+  "publicationStatus": {
+    "status": "published",
+    "versionId": "835db461-d868-484e-a2dd-c6fd714d77f0",
+    "liveVersionId": "835db461-d868-484e-a2dd-c6fd714d77f0",
+    "pendingVersionId": null,
+    "triggers": [
+      {
+        "nodeId": "d6eb8d44-fc7e-435b-95ae-ae00179b27e3",
+        "status": "activated",
+        "errorMessage": null
+      }
+    ],
+    "errorMessage": null
+  },
+  "isArchived": false,
+  "versionId": "835db461-d868-484e-a2dd-c6fd714d77f0",
+  "activeVersionId": "835db461-d868-484e-a2dd-c6fd714d77f0",
+  "triggerCount": 0,
+  "nodeCount": 21,
+  "createdAt": "2026-12-14T11:02:30.802Z",
+  "updatedAt": "2026-12-14T11:02:30.802Z",
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "V71V7RSIhXwY1mUx",
+    "availableInMCP": true
+  },
+  "tags": [],
+  "parentFolderId": null,
+  "scopes": [
+    "execution:delete",
+    "execution:list",
+    "execution:read",
+    "execution:reveal",
+    "workflow:create",
+    "workflow:delete",
+    "workflow:disableRedaction",
+    "workflow:enableRedaction",
+    "workflow:execute",
+    "workflow:execute-chat",
+    "workflow:export",
+    "workflow:import",
+    "workflow:list",
+    "workflow:move",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:share",
+    "workflow:unpublish",
+    "workflow:unshare",
+    "workflow:update"
+  ],
+  "canExecute": true,
+  "connections": {
+    "Execute CRM Adapter (HubSpot)": {
+      "main": [
+        [
+          {
+            "node": "Prepare HubSpot Payloads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare HubSpot Payloads": {
+      "main": [
+        [
+          {
+            "node": "Customer Has Contact Data?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Customer Has Contact Data?": {
+      "main": [
+        [
+          {
+            "node": "Known HubSpot Contact ID?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Capture HubSpot Contact ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Known HubSpot Contact ID?": {
+      "main": [
+        [
+          {
+            "node": "Update HubSpot Contact (By ID)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Search HubSpot Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update HubSpot Contact (By ID)": {
+      "main": [
+        [
+          {
+            "node": "Capture HubSpot Contact ID",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Search HubSpot Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Capture HubSpot Contact ID": {
+      "main": [
+        [
+          {
+            "node": "Sync Service Job / Deal?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search HubSpot Contact": {
+      "main": [
+        [
+          {
+            "node": "Contact Found in HubSpot?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return HubSpot Error Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contact Found in HubSpot?": {
+      "main": [
+        [
+          {
+            "node": "Update Matched HubSpot Contact",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create HubSpot Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Matched HubSpot Contact": {
+      "main": [
+        [
+          {
+            "node": "Capture HubSpot Contact ID",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return HubSpot Error Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create HubSpot Contact": {
+      "main": [
+        [
+          {
+            "node": "Capture HubSpot Contact ID",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return HubSpot Error Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sync Service Job / Deal?": {
+      "main": [
+        [
+          {
+            "node": "Known HubSpot Deal ID?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Capture HubSpot Deal ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Known HubSpot Deal ID?": {
+      "main": [
+        [
+          {
+            "node": "Update HubSpot Deal",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create HubSpot Deal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update HubSpot Deal": {
+      "main": [
+        [
+          {
+            "node": "Capture HubSpot Deal ID",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return HubSpot Error Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Capture HubSpot Deal ID": {
+      "main": [
+        [
+          {
+            "node": "Sync Appointment Meeting?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create HubSpot Deal": {
+      "main": [
+        [
+          {
+            "node": "Capture HubSpot Deal ID",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return HubSpot Error Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sync Appointment Meeting?": {
+      "main": [
+        [
+          {
+            "node": "Known HubSpot Meeting ID?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return Sync Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Known HubSpot Meeting ID?": {
+      "main": [
+        [
+          {
+            "node": "Update HubSpot Meeting",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create HubSpot Meeting",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update HubSpot Meeting": {
+      "main": [
+        [
+          {
+            "node": "Return Sync Success",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return HubSpot Error Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create HubSpot Meeting": {
+      "main": [
+        [
+          {
+            "node": "Return Sync Success",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return HubSpot Error Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "d6eb8d44-fc7e-435b-95ae-ae00179b27e3",
+      "name": "Execute CRM Adapter (HubSpot)",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "inputSource": "workflowInputs",
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "event_type",
+              "type": "string"
+            },
+            {
+              "name": "business_config",
+              "type": "object"
+            },
+            {
+              "name": "customer",
+              "type": "object"
+            },
+            {
+              "name": "service_job",
+              "type": "object"
+            },
+            {
+              "name": "appointment",
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "notes": "Modular HubSpot CRM v3 adapter: idempotent contact upsert, deal creation/update, and appointment meeting sync."
+    },
+    {
+      "id": "da0616c9-0498-432f-af89-4079d922086e",
+      "name": "Prepare HubSpot Payloads",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        272,
+        976
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const input = $input.item.json || {};\nconst biz = input.business_config || {};\nconst crmCfg = biz.crm_config || {};\nconst cust = input.customer || {};\nconst job = input.service_job || {};\nconst appt = input.appointment || {};\nconst eventType = String(input.event_type || 'manual_sync');\n\nconst clean = (v) => (v === undefined || v === null) ? '' : String(v).trim();\nconst fullName = clean(cust.full_name || appt.customer_name || 'HVAC Customer');\nconst nameParts = fullName.split(/\\s+/).filter(Boolean);\nconst firstname = nameParts[0] || 'Customer';\nconst lastname = nameParts.length > 1 ? nameParts.slice(1).join(' ') : '';\n\nconst email = clean(cust.email);\nconst phone = clean(cust.phone);\nconst address = clean(cust.address || job.service_address);\nconst city = clean(cust.city || biz.city);\nconst state = clean(cust.state || biz.state);\nconst zip = clean(cust.zip_code || job.zip_code);\n\nconst contactProperties = {\n  firstname,\n  ...(lastname ? { lastname } : {}),\n  ...(email ? { email } : {}),\n  ...(phone ? { phone } : {}),\n  ...(address ? { address } : {}),\n  ...(city ? { city } : {}),\n  ...(state ? { state } : {}),\n  ...(zip ? { zip } : {}),\n};\n\nconst filterGroups = [];\nif (email) {\n  filterGroups.push({ filters: [{ propertyName: 'email', operator: 'EQ', value: email }] });\n}\nif (phone) {\n  filterGroups.push({ filters: [{ propertyName: 'phone', operator: 'EQ', value: phone }] });\n}\n\nconst hasJob = Boolean(job && job.id);\nconst jobStatus = clean(job.status || 'pending').toLowerCase();\nconst stageMap = {\n  scheduled: clean(crmCfg.deal_stage_scheduled) || 'appointmentscheduled',\n  in_progress: clean(crmCfg.deal_stage_scheduled) || 'appointmentscheduled',\n  pending: clean(crmCfg.deal_stage_pending) || 'qualifiedtobuy',\n  pending_confirmation: clean(crmCfg.deal_stage_pending) || 'qualifiedtobuy',\n  completed: clean(crmCfg.deal_stage_completed) || 'closedwon',\n  cancelled: clean(crmCfg.deal_stage_cancelled) || 'closedlost',\n};\nconst dealstage = stageMap[jobStatus] || 'qualifiedtobuy';\nconst serviceLabel = clean(job.service_type || 'hvac_service').replace(/_/g, ' ').toUpperCase();\nconst dealProperties = {\n  dealname: (clean(biz.name) || 'HVAC') + ' - ' + serviceLabel + ' (' + fullName + ')',\n  pipeline: clean(crmCfg.deal_pipeline) || 'default',\n  dealstage,\n  amount: String(Number(job.estimated_revenue || 0)),\n  description: [\n    'Event: ' + eventType,\n    'Urgency: ' + clean(job.urgency || 'normal'),\n    'Address: ' + (address || 'N/A') + (zip ? ' ' + zip : ''),\n    'Notes: ' + clean(job.description || 'N/A'),\n    'Supabase Job ID: ' + clean(job.id),\n  ].join('\\n'),\n};\nif (appt && appt.scheduled_start) {\n  dealProperties.closedate = new Date(appt.scheduled_start).toISOString();\n}\n\nconst hasAppt = Boolean(appt && appt.id);\nconst apptStatus = clean(appt.status || 'confirmed').toLowerCase();\nconst outcomeMap = {\n  confirmed: 'SCHEDULED',\n  rescheduled: 'RESCHEDULED',\n  cancelled: 'CANCELED',\n  pending_confirmation: 'SCHEDULED',\n  completed: 'COMPLETED',\n};\nconst startMs = appt.scheduled_start ? new Date(appt.scheduled_start).getTime() : Date.now();\nconst endMs = appt.scheduled_end ? new Date(appt.scheduled_end).getTime() : (startMs + 90 * 60 * 1000);\nconst meetingProperties = {\n  hs_timestamp: String(startMs),\n  hs_meeting_title: (clean(biz.name) || 'HVAC Service') + ' - ' + serviceLabel + ' [' + apptStatus.toUpperCase() + ']',\n  hs_meeting_start_time: new Date(startMs).toISOString(),\n  hs_meeting_end_time: new Date(endMs).toISOString(),\n  hs_meeting_outcome: outcomeMap[apptStatus] || 'SCHEDULED',\n  hs_meeting_body: [\n    'Customer: ' + fullName + (phone ? ' (' + phone + ')' : ''),\n    'Address: ' + (address || 'N/A') + (zip ? ' ' + zip : ''),\n    'Timezone: ' + clean(appt.timezone || biz.timezone || 'America/Chicago'),\n    'Status: ' + apptStatus,\n    'Notes: ' + clean(appt.notes || job.description || 'Booked via HVAC AI Receptionist'),\n    'Supabase Appointment ID: ' + clean(appt.id),\n  ].join('\\n'),\n};\n\nreturn {\n  event_type: eventType,\n  has_customer: Boolean(cust && cust.id && (email || phone)),\n  existing_crm_contact_id: clean(cust.crm_contact_id),\n  can_search_contact: filterGroups.length > 0,\n  contact_properties: contactProperties,\n  contact_search_body: { filterGroups, properties: ['email', 'phone', 'firstname', 'lastname'], limit: 1 },\n  has_job: hasJob,\n  existing_crm_job_id: clean(job.crm_job_id),\n  deal_properties: dealProperties,\n  has_appt: hasAppt,\n  existing_crm_appointment_id: clean(appt.crm_appointment_id),\n  meeting_properties: meetingProperties,\n};"
+      }
+    },
+    {
+      "id": "cbd642e4-54f9-4d29-b886-0041abf469ba",
+      "name": "Customer Has Contact Data?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        496,
+        976
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "c-has-cust",
+              "leftValue": "={{ $json.has_customer }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "f60be79d-ef21-4588-a6c9-ed022b1ca25f",
+      "name": "Known HubSpot Contact ID?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        720,
+        896
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c-known-cid",
+              "leftValue": "={{ $json.existing_crm_contact_id }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "5db20f09-81f9-42bb-82b7-b0e122d3f847",
+      "name": "Update HubSpot Contact (By ID)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        944,
+        656
+      ],
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ \"https://api.hubapi.com/crm/v3/objects/contacts/\" + $json.existing_crm_contact_id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { properties: $json.contact_properties } }}",
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "3b37b3b3-add1-47ca-8eb0-9185f885035b",
+      "name": "Capture HubSpot Contact ID",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1840,
+        736
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const prep = $('Prepare HubSpot Payloads').item.json;\nconst contactId = ($json && $json.id) ? String($json.id) : (prep.existing_crm_contact_id || '');\nreturn {\n  ...prep,\n  resolved_contact_id: contactId,\n};"
+      }
+    },
+    {
+      "id": "da953486-6ca1-46fa-b940-e2d028baec2a",
+      "name": "Search HubSpot Contact",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1168,
+        1216
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/contacts/search",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $(\"Prepare HubSpot Payloads\").item.json.contact_search_body }}",
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "bb738640-8104-4889-b911-96f4b4088fa0",
+      "name": "Return HubSpot Error Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3632,
+        800
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "let state = {};\ntry { state = $('Capture HubSpot Deal ID').item.json || {}; } catch {\n  try { state = $('Capture HubSpot Contact ID').item.json || {}; } catch {\n    try { state = $('Prepare HubSpot Payloads').item.json || {}; } catch {}\n  }\n}\nconst errMsg = $json?.error?.message || $json?.message || JSON.stringify($json?.error || $json || 'HubSpot API request failed');\nreturn {\n  success: false,\n  crm_provider: 'hubspot',\n  crm_contact_id: state.resolved_contact_id || state.existing_crm_contact_id || null,\n  crm_job_id: state.resolved_deal_id || state.existing_crm_job_id || null,\n  crm_appointment_id: state.existing_crm_appointment_id || null,\n  crm_sync_status: 'failed',\n  error_message: String(errMsg).slice(0, 1000),\n};"
+      }
+    },
+    {
+      "id": "75dc4136-4dfd-4a9f-8709-379e66763af4",
+      "name": "Contact Found in HubSpot?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1392,
+        1136
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c-hs-found",
+              "leftValue": "={{ Array.isArray($json.results) && $json.results.length > 0 }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "4155c18c-3185-4831-a0f9-702e5da7b54c",
+      "name": "Update Matched HubSpot Contact",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1616,
+        992
+      ],
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ \"https://api.hubapi.com/crm/v3/objects/contacts/\" + $json.results[0].id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { properties: $(\"Prepare HubSpot Payloads\").item.json.contact_properties } }}",
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "e6cc4775-6d9b-4536-be8f-17c52771bf27",
+      "name": "Create HubSpot Contact",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1616,
+        1184
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/contacts",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { properties: $(\"Prepare HubSpot Payloads\").item.json.contact_properties } }}",
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "e220d525-85e3-4272-8ef4-a4d5bf4bba3d",
+      "name": "Sync Service Job / Deal?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2064,
+        736
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "c-has-job",
+              "leftValue": "={{ $json.has_job }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "47dcffae-512d-42ff-a021-add4a2b02aef",
+      "name": "Known HubSpot Deal ID?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2288,
+        656
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c-known-deal",
+              "leftValue": "={{ $json.existing_crm_job_id }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "3b3df514-503c-4174-baa0-993ac9fcf279",
+      "name": "Update HubSpot Deal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2512,
+        512
+      ],
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ \"https://api.hubapi.com/crm/v3/objects/deals/\" + $json.existing_crm_job_id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { properties: $json.deal_properties } }}",
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "b8ddd7cf-777e-4f89-a81f-84b3dcf78e4c",
+      "name": "Capture HubSpot Deal ID",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2736,
+        304
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const prev = $('Capture HubSpot Contact ID').item.json;\nconst dealId = ($json && $json.id) ? String($json.id) : (prev.existing_crm_job_id || '');\nreturn {\n  ...prev,\n  resolved_deal_id: dealId,\n};"
+      }
+    },
+    {
+      "id": "31ecbac0-5420-4665-bfd1-74fc95fdbc41",
+      "name": "Create HubSpot Deal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2512,
+        752
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/deals",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.resolved_contact_id ? { properties: $json.deal_properties, associations: [{ to: { id: $json.resolved_contact_id }, types: [{ associationCategory: \"HUBSPOT_DEFINED\", associationTypeId: 3 }] }] } : { properties: $json.deal_properties } }}",
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "332c940e-14e7-4442-8e46-8d6bc1b60d6a",
+      "name": "Sync Appointment Meeting?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2960,
+        304
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "c-has-appt",
+              "leftValue": "={{ $json.has_appt }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "2491feb3-7fd8-4bbd-8aa2-84f5013866aa",
+      "name": "Known HubSpot Meeting ID?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        3184,
+        224
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c-known-appt",
+              "leftValue": "={{ $json.existing_crm_appointment_id }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "b9d506ea-84bf-4528-a485-a4135cbcfdcf",
+      "name": "Update HubSpot Meeting",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        3408,
+        128
+      ],
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ \"https://api.hubapi.com/crm/v3/objects/meetings/\" + $json.existing_crm_appointment_id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { properties: $json.meeting_properties } }}",
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "4ec0835a-1328-477e-b040-feabcee61740",
+      "name": "Return Sync Success",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3632,
+        304
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const state = $('Capture HubSpot Deal ID').item.json;\nconst apptId = (state.has_appt && $json && $json.id) ? String($json.id) : (state.existing_crm_appointment_id || null);\nreturn {\n  success: true,\n  crm_provider: 'hubspot',\n  crm_contact_id: state.resolved_contact_id || null,\n  crm_job_id: state.resolved_deal_id || null,\n  crm_appointment_id: apptId,\n  crm_sync_status: 'synced',\n  error_message: null,\n};"
+      }
+    },
+    {
+      "id": "c3ae8058-67e2-42e1-8a9d-e65a53046099",
+      "name": "Create HubSpot Meeting",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        3408,
+        320
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/meetings",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ (() => { const assocs = []; if ($json.resolved_contact_id) assocs.push({ to: { id: $json.resolved_contact_id }, types: [{ associationCategory: \"HUBSPOT_DEFINED\", associationTypeId: 200 }] }); if ($json.resolved_deal_id) assocs.push({ to: { id: $json.resolved_deal_id }, types: [{ associationCategory: \"HUBSPOT_DEFINED\", associationTypeId: 212 }] }); return assocs.length ? { properties: $json.meeting_properties, associations: assocs } : { properties: $json.meeting_properties }; })() }}",
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput"
+    }
+  ],
+  "nodeGroups": [
+    {
+      "id": "0c642bd2-0983-47db-a598-8d72344d5234",
+      "name": "HubSpot Contact, Deal & Meeting Sync",
+      "nodeNames": [
+        "Prepare HubSpot Payloads",
+        "Customer Has Contact Data?",
+        "Known HubSpot Contact ID?",
+        "Update HubSpot Contact (By ID)",
+        "Search HubSpot Contact",
+        "Contact Found in HubSpot?",
+        "Update Matched HubSpot Contact",
+        "Create HubSpot Contact",
+        "Capture HubSpot Contact ID",
+        "Sync Service Job / Deal?",
+        "Known HubSpot Deal ID?",
+        "Update HubSpot Deal",
+        "Create HubSpot Deal",
+        "Capture HubSpot Deal ID",
+        "Sync Appointment Meeting?",
+        "Known HubSpot Meeting ID?",
+        "Update HubSpot Meeting",
+        "Create HubSpot Meeting",
+        "Return Sync Success",
+        "Return HubSpot Error Result"
+      ],
+      "description": "Upserts HubSpot Contact, Deal, and Meeting with retries and error capture"
+    }
+  ],
+  "activeVersion": {
+    "sameAsDraft": true
+  },
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}

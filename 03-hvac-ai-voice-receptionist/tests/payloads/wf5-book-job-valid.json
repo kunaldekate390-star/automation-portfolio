@@ -1,0 +1,14 @@
+{
+  "business_id": "11111111-1111-4111-8111-111111111101",
+  "customer_name": "John Carter",
+  "customer_phone": "+12145550141",
+  "customer_email": "john.carter@example.com",
+  "service_type": "ac_repair",
+  "service_description": "AC blowing warm air at living room vents",
+  "service_address": "4210 Oak Lawn Ave, Dallas, TX",
+  "zip_code": "75219",
+  "selected_date": "2026-12-15",
+  "selected_time": "10:00",
+  "call_id": "call_demo_booking_001",
+  "idempotency_key": "idem-demo-book-001"
+}

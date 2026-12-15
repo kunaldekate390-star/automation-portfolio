@@ -1,0 +1,8 @@
+{
+  "business_id": "11111111-1111-4111-8111-111111111101",
+  "call_id": "call_demo_aftercall_001",
+  "caller_name": "Elena Vance",
+  "caller_phone": "+12145550188",
+  "notify_owner": true,
+  "transcript": "AI: Thank you for calling Apex Heating & Cooling! Caller: Hi, my AC isn't cooling properly in 75206. Could you schedule a repair visit? Email is elena.vance@example.com. AI: We booked your AC repair appointment!"
+}

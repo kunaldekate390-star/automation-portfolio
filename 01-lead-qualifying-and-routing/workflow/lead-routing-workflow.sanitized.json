@@ -1,0 +1,1160 @@
+{
+  "name": "Lead Routing Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Real Estate Inquiry",
+        "formDescription": "Tell us what you're looking for and we'll connect you with the right agent.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Full Name",
+              "fieldName": "fullName",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "fieldName": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Phone",
+              "fieldName": "phone",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "What are you looking for?",
+              "fieldType": "textarea",
+              "fieldName": "inquiry",
+              "placeholder": "e.g., 3-bedroom house in downtown, budget $500k, need to move in 2 months",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "respondWithOptions": {
+            "values": {
+              "formSubmittedText": "Thank you! We've received your inquiry and will contact you shortly."
+            }
+          }
+        }
+      },
+      "id": "d467bcfb-fe69-481a-b744-9e8cd5848ba5",
+      "name": "n8n Form - Lead Capture",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -1568,
+        144
+      ],
+      "webhookId": "c9546156-4333-49c6-a741-8f1d4f9d8f76"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "fullName",
+              "type": "string",
+              "value": "={{ $json.fullName }}"
+            },
+            {
+              "id": "2",
+              "name": "email",
+              "type": "string",
+              "value": "={{ $json.email }}"
+            },
+            {
+              "id": "3",
+              "name": "phone",
+              "type": "string",
+              "value": "={{ $json.phone }}"
+            },
+            {
+              "id": "4",
+              "name": "inquiry",
+              "type": "string",
+              "value": "={{ $json.inquiry }}"
+            },
+            {
+              "id": "5",
+              "name": "source",
+              "type": "string",
+              "value": "n8n Form"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b6123d5b-abf2-4a54-ae55-415dcf3aeb68",
+      "name": "Normalize Form Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1344,
+        144
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "b209e448-0c15-4dbc-a098-83b26006e925",
+      "name": "Merge All Leads",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -1120,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "real-estate-lead",
+        "options": {
+          "noResponseBody": false,
+          "responseData": "={{ { \"status\": \"received\", \"message\": \"Lead captured successfully\" } }}"
+        }
+      },
+      "id": "40344f90-31b9-4869-923b-2ddaac0d548b",
+      "name": "Webhook - External Platforms",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1568,
+        336
+      ],
+      "webhookId": "ee85faa2-9459-4b65-aede-95efa18a67a1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "fullName",
+              "type": "string",
+              "value": "={{ $json.body.fullName }}"
+            },
+            {
+              "id": "2",
+              "name": "email",
+              "type": "string",
+              "value": "={{ $json.body.email }}"
+            },
+            {
+              "id": "3",
+              "name": "phone",
+              "type": "string",
+              "value": "={{ $json.body.phone }}"
+            },
+            {
+              "id": "4",
+              "name": "inquiry",
+              "type": "string",
+              "value": "={{ $json.body.inquiry }}"
+            },
+            {
+              "id": "5",
+              "name": "source",
+              "type": "string",
+              "value": "External Platform"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "88064f53-a4f6-460c-83a7-936c793ce700",
+      "name": "Normalize Webhook Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1344,
+        336
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Analyze this real estate lead inquiry:\n\nName: {{ $json.fullName }}\nEmail: {{ $json.email }}\nPhone: {{ $json.phone }}\nInquiry: {{ $json.inquiry }}\n\nExtract and analyze the following:\n1. Lead intent (buying, selling, renting, investing)\n2. Property Type (Identify if they are looking for a Plot, Flat/Apartment, Row House, Commercial Space, or Villa. If not mentioned in the inquiry, strictly return \"Not Specified\")\n3. Budget (extract any mentioned price range or budget)\n4. Timeline (when they need to move/buy/sell)\n5. Calculate a lead_score from 1-100 based on:\n   - Urgency (timeline mentioned = higher score)\n   - Budget clarity (specific budget = higher score)\n   - Intent clarity (clear purpose = higher score)\n   - Completeness of information\n6. Classify as HOT (80-100), WARM (50-79), or COLD (<50)",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=You are an expert Real Estate Lead Qualifier. Analyze incoming user inquiries and extract budget, intent, preferred location, timeline, property type and calculate a lead_score from 1 to 100 based on urgency, budget clarity, and completeness. Classify leads strictly as HOT (Score 80-100), WARM (50-79), or COLD (<50). Always return data in the exact JSON format specified by the output parser."
+        }
+      },
+      "id": "9af417d9-3f6e-4ded-99f8-ad2358fb1ec6",
+      "name": "AI Lead Qualifier",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -768,
+        80
+      ],
+      "retryOnFail": true,
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "1",
+                    "leftValue": "={{ $json.output.classification }}",
+                    "rightValue": "HOT",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "HOT"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "1",
+                    "leftValue": "={{ $json.output.classification }}",
+                    "rightValue": "WARM",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "WARM"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "1",
+                    "leftValue": "={{ $json.output.classification }}",
+                    "rightValue": "COLD",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "COLD"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8c887eb0-5dcd-4207-bb3e-5fe44aa94915",
+      "name": "Route by Lead Classification",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -352,
+        144
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "",
+          "cachedResultUrl": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "",
+          "cachedResultUrl": ""
+        }
+      },
+      "id": "b879f956-9690-4afa-8a36-2ec37c8e39e5",
+      "name": "Google Sheets - Hot Leads",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -80,
+        -48
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "",
+          "cachedResultUrl": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "",
+          "cachedResultUrl": ""
+        }
+      },
+      "id": "cea67af5-b5d2-4b06-9bb1-17f4511981c3",
+      "name": "Google Sheets - Cold Leads",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -80,
+        352
+      ]
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\"lead_intent\":\"buying\",\"budget_extracted\":\"$500,000\",\"preferred_location\":\"Toronto\",\"timeline\":\"2 months\",\"lead_score\":85,\"classification\":\"HOT\",\"property_type\": \"string (Plot, Flat, Row House, Commercial, Villa, or Not Specified)\"}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        -608,
+        288
+      ],
+      "id": "1a6bb335-41ad-471a-ab8a-89305f6196c8",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {},
+      "id": "08b311ff-dbd2-4013-9391-523f9e2cec4c",
+      "name": "On Error",
+      "type": "n8n-nodes-base.errorTrigger",
+      "position": [
+        -1504,
+        736
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "keepOnlySet": true,
+        "values": {
+          "string": [
+            {
+              "name": "message",
+              "value": "=⚠️ Workflow `{{$json[\"workflow\"][\"name\"]}}` failed to run! [execution]({{ $json.execution.url }})"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4c444dc1-115d-4063-903f-fa1d8f89baba",
+      "name": "Set message",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -1248,
+        736
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "",
+          "cachedResultUrl": ""
+        },
+        "text": "={{ $json.message }}",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.5,
+      "position": [
+        -976,
+        656
+      ],
+      "id": "66db2c82-a88d-4c08-a6cb-0b45afec3856",
+      "name": "Send a message",
+      "webhookId": "73a96a57-07c4-4d1b-a281-06c83647bd9f"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead_claimed",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -592,
+        736
+      ],
+      "id": "1eb3ddfb-5e3c-4996-b983-c4bd4da894af",
+      "name": "Webhook",
+      "webhookId": "889560f2-2cfe-439e-9f7c-ce6f3e5f728e"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('n8n Form - Lead Capture').item.json.email }}",
+        "subject": "Explore Our Latest Properties",
+        "message": "=<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n</head>\n<body style=\"font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;\">\n<div style=\"background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); padding: 30px; text-align: center; border-radius: 10px 10px 0 0;\">\n<h1 style=\"color: white; margin: 0;\">Great Properties Await!</h1>\n</div>\n<div style=\"background: #f9f9f9; padding: 30px; border-radius: 0 0 10px 10px;\">\n<p style=\"font-size: 16px;\">Hi <strong>{{ $('n8n Form - Lead Capture').item.json.fullName }}</strong>,</p>\n<p style=\"font-size: 16px;\">Thank you for your interest in real estate! We have some exciting properties that might be perfect for you.</p>\n<div style=\"background: white; padding: 20px; border-left: 4px solid #4facfe; margin: 20px 0;\">\n<p style=\"margin: 0; color: #666;\"><strong>Your Requirements:</strong></p>\n<p style=\"margin: 10px 0 0 0;\">{{ $('n8n Form - Lead Capture').item.json.inquiry }}</p>\n</div>\n<p style=\"font-size: 16px;\"><strong>{{ $json['Agent Name'] }}</strong> will be your dedicated agent and will reach out to you within 24 hours.</p>\n<div style=\"background: #e8f4fd; padding: 20px; border-radius: 8px; margin: 20px 0;\">\n<h3 style=\"margin-top: 0; color: #0066cc;\">Featured Properties:</h3>\n<ul style=\"margin: 10px 0; padding-left: 20px;\">\n<li>Modern 3BR Villa - $450,000</li>\n<li>Luxury 4BR Townhouse - $680,000</li>\n<li>Investment Plot - $250,000</li>\n</ul><div \nstyle=\"text-align: center; margin: 30px 0;\">\n<a href=\"https://calendly.com/your-handle/30min\" style=\"background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px 30px; text-decoration: none; border-radius: 5px; display: inline-block; font-weight: bold;\">📅 Schedule a Call Now</a>\n</div>\n\n</div>\n<p style=\"font-size: 14px; color: #666; margin-top: 30px;\">Best regards,<br><strong>{{ $json['Agent Name'] }}</strong><br>Real Estate Team</p>\n</div>\n</body>\n</html>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "57b6cc44-ca2c-4680-aafa-15b603b6f8aa",
+      "name": "Gmail - Warm Lead Response1",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        560,
+        160
+      ],
+      "webhookId": "1e85b703-cb93-405b-b961-2f71c071ae56"
+    },
+    {
+      "parameters": {
+        "sendTo": "alerts@example.com",
+        "subject": "Lead Assignment Workflow Failed",
+        "emailType": "text",
+        "message": "={{ $json.message }}",
+        "options": {
+          "appendAttribution": true
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -976,
+        832
+      ],
+      "id": "129a4778-5bc8-4bb5-aeea-fccfe1eae083",
+      "name": "Send a message1",
+      "webhookId": "40fad649-7945-427c-b74c-0807d31cab8b"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over all incoming items from the Webhook\nfor (const item of $input.all()) {\n  try {\n    // Access the raw stringified payload sent by Slack\n    const rawPayload = item.json.body.payload;\n    \n    // Parse the string into a readable JSON object\n    const parsedData = JSON.parse(rawPayload);\n    \n    // Extract the exact fields and inject them into the main JSON output\n    item.json.row_number = parsedData.actions[0].value;\n    item.json.agent_name = parsedData.user.name;\n    \n  } catch (error) {\n    // Prevent the workflow from crashing if an invalid payload hits the webhook\n    item.json.error = \"Failed to parse Slack payload: \" + error.message;\n  }\n}\n\n// Return the newly formatted items to the next node (Google Sheets)\nreturn $input.all();"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -368,
+        736
+      ],
+      "id": "7f1f8db1-4de5-4fe0-92e1-03b81629d4a0",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "Last Assigned"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        144,
+        160
+      ],
+      "id": "4839bb9c-1100-4fa3-838d-6a8ab348c240",
+      "name": "Sort"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        352,
+        160
+      ],
+      "id": "48404f4c-07fc-40cf-b3de-23d3949e9c9d",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "",
+          "cachedResultUrl": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "",
+          "cachedResultUrl": ""
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -80,
+        160
+      ],
+      "id": "6740b66c-0493-45fd-99a6-ee29593fe1bb",
+      "name": "Agent List"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "",
+          "cachedResultUrl": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "",
+          "cachedResultUrl": ""
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        784,
+        160
+      ],
+      "id": "46082d1b-ecf6-44d3-86d8-028cbfe7a5fd",
+      "name": "Update row in Agent_List sheet"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "",
+          "cachedResultUrl": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "",
+          "cachedResultUrl": ""
+        }
+      },
+      "id": "d2a5ce20-274b-44f6-be4b-b67ff0163f87",
+      "name": "Google Sheets - Warm Leads1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        560,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('n8n Form - Lead Capture').item.json.email }}",
+        "subject": "Let's Find Your Perfect Property!",
+        "message": "=<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n</head>\n<body style=\"font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;\">\n<div style=\"background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; text-align: center; border-radius: 10px 10px 0 0;\">\n<h1 style=\"color: white; margin: 0;\">We're Ready to Help!</h1>\n</div>\n<div style=\"background: #f9f9f9; padding: 30px; border-radius: 0 0 10px 10px;\">\n<p style=\"font-size: 16px;\">Hi <strong>{{ $('n8n Form - Lead Capture').item.json.fullName }}</strong>,</p>\n<p style=\"font-size: 16px;\">Thank you for your inquiry! Based on your requirements, we're excited to help you find the perfect property.</p>\n<div style=\"background: white; padding: 20px; border-left: 4px solid #667eea; margin: 20px 0;\">\n<p style=\"margin: 0; color: #666;\"><strong>What You're Looking For:</strong></p>\n<p style=\"margin: 10px 0 0 0;\">{{ $('n8n Form - Lead Capture').item.json.inquiry }}</p>\n</div>\n<p style=\"font-size: 16px;\">Our top agent will contact you within the next hour to discuss your needs and schedule a viewing.</p>\n<div style=\"text-align: center; margin: 30px 0;\">\n<a href=\"https://calendly.com/your-handle/30min\" style=\"background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px 30px; text-decoration: none; border-radius: 5px; display: inline-block; font-weight: bold;\">📅 Schedule a Call Now</a>\n</div>\n<p style=\"font-size: 14px; color: #666; margin-top: 30px;\">Best regards,<br><strong>Real Estate Team</strong></p>\n</div>\n</body>\n</html>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "12547f7a-1dd4-4872-a06e-cdb41d4d7265",
+      "name": "Gmail - Cold Lead Response",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        144,
+        352
+      ],
+      "webhookId": "c1c1ad7b-993c-498f-890d-50c170c8be76"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "",
+          "cachedResultUrl": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "",
+          "cachedResultUrl": ""
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        144,
+        -48
+      ],
+      "id": "c0b84e26-6fd0-486f-b796-67403318c566",
+      "name": "Read last row"
+    },
+    {
+      "parameters": {
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "row_number",
+              "order": "descending"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        352,
+        -48
+      ],
+      "id": "e4513a94-92ac-4247-b0d0-3a2ee781170b",
+      "name": "Sort1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        560,
+        -48
+      ],
+      "id": "51d3089d-0ef4-4fb6-bd09-34754ba10038",
+      "name": "Limit1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        -784,
+        304
+      ],
+      "id": "13d14b16-c30c-4d54-adca-26218f053c4b",
+      "name": "Ollama Chat Model"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "",
+          "cachedResultUrl": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "",
+          "cachedResultUrl": ""
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -144,
+        736
+      ],
+      "id": "a9345532-e585-4bc7-adb1-c265c3670008",
+      "name": "Update row in all_leads_sheet"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "Explore Our Latest Properties",
+        "message": "=<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n</head>\n<body style=\"font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;\">\n<div style=\"background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); padding: 30px; text-align: center; border-radius: 10px 10px 0 0;\">\n<h1 style=\"color: white; margin: 0;\">Great Properties Await!</h1>\n</div>\n<div style=\"background: #f9f9f9; padding: 30px; border-radius: 0 0 10px 10px;\">\n<p style=\"font-size: 16px;\">Hi <strong>{{ $json.Name }}</strong>,</p>\n<p style=\"font-size: 16px;\">Thank you for your interest in real estate! We have some exciting properties that might be perfect for you.</p>\n<div style=\"background: white; padding: 20px; border-left: 4px solid #4facfe; margin: 20px 0;\">\n<p style=\"margin: 0; color: #666;\"><strong>Your Requirements:</strong></p>\n<p style=\"margin: 10px 0 0 0;\">{{ $json['Lead Inquiry'] }}</p>\n</div>\n<p style=\"font-size: 16px;\"><strong>{{ $json.assigned_agent }}</strong> will be your dedicated agent and will reach out to you within 24 hours.</p>\n<div style=\"background: #e8f4fd; padding: 20px; border-radius: 8px; margin: 20px 0;\">\n<h3 style=\"margin-top: 0; color: #0066cc;\">Featured Properties:</h3>\n<ul style=\"margin: 10px 0; padding-left: 20px;\">\n<li>Modern 3BR Villa - $450,000</li>\n<li>Luxury 4BR Townhouse - $680,000</li>\n<li>Investment Plot - $250,000</li>\n</ul><div \nstyle=\"text-align: center; margin: 30px 0;\">\n<a href=\"https://calendly.com/your-handle/30min\" style=\"background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px 30px; text-decoration: none; border-radius: 5px; display: inline-block; font-weight: bold;\">📅 Schedule a Call Now</a>\n</div>\n\n</div>\n<p style=\"font-size: 14px; color: #666; margin-top: 30px;\">Best regards,<br><strong>{{ $json.assigned_agent }}</strong><br>Real Estate Team</p>\n</div>\n</body>\n</html>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "674e2ec5-2c2e-4ee2-8ba7-a86935ac9cad",
+      "name": "Gmail - Warm Lead Response",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        736
+      ],
+      "webhookId": "1e85b703-cb93-405b-b961-2f71c071ae56"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "",
+          "cachedResultUrl": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "",
+          "cachedResultUrl": ""
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        80,
+        736
+      ],
+      "id": "3f95d351-97cf-42e2-b835-05f29a8d034f",
+      "name": "Get row(s) in sheet"
+    },
+    {
+      "parameters": {
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "row_number",
+              "order": "descending"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        304,
+        736
+      ],
+      "id": "6a3519a9-de50-4738-b220-05e034db84d9",
+      "name": "Sort2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        512,
+        736
+      ],
+      "id": "ead1b2c4-c44a-4c4c-b0b2-47b6cc2fe5f2",
+      "name": "Limit2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://hooks.slack.com/services/",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"text\": \"🔥 NEW HOT BUYER ALERT!\",\n  \"blocks\": [\n    {\n      \"type\": \"header\",\n      \"text\": {\n        \"type\": \"plain_text\",\n        \"text\": \"🔥 HOT BUYER ALERT!\"\n      }\n    },\n    {\n      \"type\": \"section\",\n      \"fields\": [\n        {\n          \"type\": \"mrkdwn\",\n          \"text\": \"*Name:*\\n{{ $json.Name || 'N/A' }}\"\n        },\n        {\n          \"type\": \"mrkdwn\",\n          \"text\": \"*Score:*\\n{{ $json.lead_score || 'N/A' }}\"\n        },\n        {\n          \"type\": \"mrkdwn\",\n          \"text\": \"*Phone:*\\n{{ $json.Phone || $json['Phone '] || 'N/A' }}\"\n        },\n        {\n          \"type\": \"mrkdwn\",\n          \"text\": \"*Email:*\\n{{ $json.Email || 'N/A' }}\"\n        },\n        {\n          \"type\": \"mrkdwn\",\n          \"text\": \"*Budget:*\\n{{ $json.Budget || 'N/A' }}\"\n        },\n        {\n          \"type\": \"mrkdwn\",\n          \"text\": \"*Timeline:*\\n{{ $json['Timeline to buy'] || $json.Timeline || 'N/A' }}\"\n        }\n      ]\n    },\n    {\n      \"type\": \"actions\",\n      \"elements\": [\n        {\n          \"type\": \"button\",\n          \"text\": {\n            \"type\": \"plain_text\",\n            \"text\": \"✅ Claim Lead\"\n          },\n          \"style\": \"primary\",\n          \"value\": \"{{ $json.row_number ? $json.row_number.toString() : ($json.rowNumber ? $json.rowNumber.toString() : '2') }}\",\n          \"action_id\": \"claim_lead_click\"\n        },\n        {\n          \"type\": \"button\",\n          \"text\": {\n            \"type\": \"plain_text\",\n            \"text\": \"❌ Pass\"\n          },\n          \"style\": \"danger\",\n          \"value\": \"pass_lead\",\n          \"action_id\": \"pass_lead_click\"\n        }\n      ]\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        784,
+        -48
+      ],
+      "id": "c1b891f8-a9ca-49c6-8290-d3a844fb6968",
+      "name": "Slack Lead Assignment"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Agent List').item.json.Email }}",
+        "subject": "=🟡 New Lead Assigned: {{ $('n8n Form - Lead Capture').item.json.fullName }} | Action Required",
+        "message": "=<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>New Lead Assigned Alert</title>\n    <style>\n        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f9; color: #333333; margin: 0; padding: 0; }\n        .email-container { max-width: 600px; margin: 20px auto; background: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border: 1px solid #eef2f5; }\n        .header { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); padding: 30px 20px; text-align: center; color: #ffffff; }\n        .header h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: 0.5px; }\n        .header p { margin: 5px 0 0 0; opacity: 0.9; font-size: 14px; }\n        .content { padding: 30px 25px; }\n        .alert-badge { display: inline-block; background-color: #fff3cd; color: #856404; padding: 6px 12px; font-size: 12px; font-weight: bold; border-radius: 20px; margin-bottom: 20px; text-transform: uppercase; border: 1px solid #ffeeba; }\n        .section-title { font-size: 14px; font-weight: 700; color: #2a5298; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; border-bottom: 2px solid #eef2f5; padding-bottom: 5px; }\n        .info-table { width: 100%; border-collapse: collapse; margin-bottom: 25px; }\n        .info-table td { padding: 12px 0; border-bottom: 1px solid #f8f9fa; font-size: 15px; }\n        .info-table td.label { width: 35%; color: #666666; font-weight: 500; }\n        .info-table td.value { width: 65%; color: #111111; font-weight: 600; }\n        .inquiry-box { background-color: #f8fafc; border-left: 4px solid #2a5298; padding: 15px 20px; border-radius: 0 6px 6px 0; margin-bottom: 30px; }\n        .inquiry-text { font-size: 15px; line-height: 1.6; color: #444444; font-style: italic; margin: 0; }\n        .footer { background-color: #f8fafc; text-align: center; padding: 20px; font-size: 12px; color: #888888; border-top: 1px solid #eef2f5; }\n        .footer p { margin: 5px 0; }\n    </style>\n</head>\n<body>\n\n    <div class=\"email-container\">\n        <!-- Header -->\n        <div class=\"header\">\n            <h1>NEW LEAD ASSIGNED</h1>\n            <p>Real Estate Lead Routing System</p>\n        </div>\n\n        <!-- Content Body -->\n        <div class=\"content\">\n            <div class=\"alert-badge\">🟡 Warm Lead Flow</div>\n            \n            <p style=\"font-size: 16px; margin-bottom: 25px; color: #444444;\">\n                Hi <strong>{{Agent_Name}}</strong>, a new warm prospect has been automatically assigned to you via the round-robin system. Please review the details below and reach out within 2 hours.\n            </p>\n\n            <!-- Lead Details Section -->\n            <div class=\"section-title\">Lead Information</div>\n            <table class=\"info-table\">\n                <tr>\n                    <td class=\"label\">Lead Name:</td>\n                    <td class=\"value\">{{ $json.Name }}</td>\n                </tr>\n                <tr>\n                    <td class=\"label\">Phone Number:</td>\n                    <td class=\"value\"><a href=\"tel:{{ $json['Phone '] }}\" style=\"color: #2a5298; text-decoration: none;\">{{ $json['Phone '] }}</a></td>\n                </tr><tr>\n    <td class=\"label\">Email Address:</td>\n    <td class=\"value\"><a href=\"mailto:{{ $json.Email }}\" style=\"color: #2a5298; text-decoration: none;\">{{ $json.Email }}</a></td>\n</tr>\n                <tr>\n                    <td class=\"label\">Assignment Time:</td>\n                    <td class=\"value\">{{ $('Update row in Agent_List sheet').item.json['Last Assigned'] }}</td>\n                </tr>\n            </table>\n\n            <!-- Inquiry Section -->\n            <div class=\"section-title\">Inquiry Details</div>\n            <div class=\"inquiry-box\">\n                <p class=\"inquiry-text\">\"{{ $json['Lead Inquiry'] }}\"</p>\n            </div>\n\n            <p style=\"font-size: 13px; color: #666666; text-align: center; margin-top: 10px;\">\n                💡 <em>Note: This lead data has been logged into the 'All Leads' master sheet.</em>\n            </p>\n        </div>\n\n        <!-- Footer -->\n        <div class=\"footer\">\n            <p>Automated Lead Delivery System Engine</p>\n            <p>&copy; 2026 Property Sales Automation. All rights reserved.</p>\n        </div>\n    </div>\n\n</body>\n</html>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        800,
+        400
+      ],
+      "id": "b8224c27-4886-4bef-8917-931cc95a8313",
+      "name": "Send a message2",
+      "webhookId": "f1fa5ac2-8416-44d1-a460-2315039c000b"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "n8n Form - Lead Capture": {
+      "main": [
+        [
+          {
+            "node": "Normalize Form Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Form Data": {
+      "main": [
+        [
+          {
+            "node": "Merge All Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge All Leads": {
+      "main": [
+        [
+          {
+            "node": "AI Lead Qualifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook - External Platforms": {
+      "main": [
+        [
+          {
+            "node": "Normalize Webhook Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Webhook Data": {
+      "main": [
+        [
+          {
+            "node": "Merge All Leads",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "AI Lead Qualifier": {
+      "main": [
+        [
+          {
+            "node": "Route by Lead Classification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Lead Classification": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets - Hot Leads",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Agent List",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Google Sheets - Cold Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets - Hot Leads": {
+      "main": [
+        [
+          {
+            "node": "Read last row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets - Cold Leads": {
+      "main": [
+        [
+          {
+            "node": "Gmail - Cold Lead Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Lead Qualifier",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On Error": {
+      "main": [
+        [
+          {
+            "node": "Set message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set message": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail - Warm Lead Response1": {
+      "main": [
+        [
+          {
+            "node": "Update row in Agent_List sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Update row in all_leads_sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sort": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Gmail - Warm Lead Response1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent List": {
+      "main": [
+        [
+          {
+            "node": "Sort",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in Agent_List sheet": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets - Warm Leads1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets - Warm Leads1": {
+      "main": [
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read last row": {
+      "main": [
+        [
+          {
+            "node": "Sort1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sort1": {
+      "main": [
+        [
+          {
+            "node": "Limit1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit1": {
+      "main": [
+        [
+          {
+            "node": "Slack Lead Assignment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Lead Qualifier",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in all_leads_sheet": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Sort2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sort2": {
+      "main": [
+        [
+          {
+            "node": "Limit2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit2": {
+      "main": [
+        [
+          {
+            "node": "Gmail - Warm Lead Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "b739a1a9-9d08-4b4a-bcda-cf2550246bdd",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodeGroups": [],
+  "id": "MjvgEHS4i7PZ0fg5",
+  "tags": []
+}

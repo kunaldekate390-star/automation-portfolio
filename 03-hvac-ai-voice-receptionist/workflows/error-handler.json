@@ -1,0 +1,406 @@
+{
+  "id": "V71V7RSIhXwY1mUx",
+  "name": "HVAC – WF10 Centralized Error Handling",
+  "active": true,
+  "publicationStatus": {
+    "status": "published",
+    "versionId": "7c151189-ef80-4bf9-ad1f-177fa0fd9d36",
+    "liveVersionId": "7c151189-ef80-4bf9-ad1f-177fa0fd9d36",
+    "pendingVersionId": null,
+    "triggers": [
+      {
+        "nodeId": "3bdbfc71-21c1-497c-8f88-51f81d56ef5e",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "e184a422-870f-4084-826b-0d26365e4043",
+        "status": "activated",
+        "errorMessage": null
+      }
+    ],
+    "errorMessage": null
+  },
+  "isArchived": false,
+  "versionId": "7c151189-ef80-4bf9-ad1f-177fa0fd9d36",
+  "activeVersionId": "7c151189-ef80-4bf9-ad1f-177fa0fd9d36",
+  "triggerCount": 0,
+  "nodeCount": 8,
+  "createdAt": "2026-12-13T16:46:20.149Z",
+  "updatedAt": "2026-12-13T16:46:20.149Z",
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": true
+  },
+  "tags": [],
+  "parentFolderId": null,
+  "scopes": [
+    "execution:delete",
+    "execution:list",
+    "execution:read",
+    "execution:reveal",
+    "workflow:create",
+    "workflow:delete",
+    "workflow:disableRedaction",
+    "workflow:enableRedaction",
+    "workflow:execute",
+    "workflow:execute-chat",
+    "workflow:export",
+    "workflow:import",
+    "workflow:list",
+    "workflow:move",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:share",
+    "workflow:unpublish",
+    "workflow:unshare",
+    "workflow:update"
+  ],
+  "canExecute": true,
+  "connections": {
+    "On Workflow Execution Error": {
+      "main": [
+        [
+          {
+            "node": "Normalize Error Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Error Context": {
+      "main": [
+        [
+          {
+            "node": "Fetch Tenant Escalation Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Tenant Escalation Config": {
+      "main": [
+        [
+          {
+            "node": "Log Error in api_requests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Error in api_requests": {
+      "main": [
+        [
+          {
+            "node": "Owner Email Configured?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Owner Email Configured?": {
+      "main": [
+        [
+          {
+            "node": "Send Critical Failure Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Finalize Without Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Critical Failure Email": {
+      "main": [
+        [
+          {
+            "node": "Log Error Alert Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "3bdbfc71-21c1-497c-8f88-51f81d56ef5e",
+      "name": "On Workflow Execution Error",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {},
+      "notes": "Centralized HVAC error handler invoked automatically via workflow settings.errorWorkflow on production failures"
+    },
+    {
+      "id": "caf477d0-80fb-4cf7-be87-ae278647968d",
+      "name": "Normalize Error Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        272,
+        224
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const e = $input.item.json || {};\nconst exec = e.execution || {};\nconst wf = e.workflow || {};\nconst err = exec.error || e.error || {};\nconst msg = err.message || err.description || 'Unknown workflow execution error';\nconst stack = (err.stack || '').slice(0, 1800);\nconst lastNode = exec.lastNodeExecuted || 'Unknown';\nconst workflowName = wf.name || 'HVAC Workflow';\nconst workflowId = wf.id || 'unknown';\nconst executionId = exec.id || 'unknown';\n\nlet category = 'workflow_execution_error';\nconst lower = msg.toLowerCase();\nif (/supabase|postgres|pgrst|database|connection|timeout/.test(lower)) category = 'database_failure';\nelse if (/calendar|google/.test(lower)) category = 'calendar_failure';\nelse if (/twilio|sms|a2p/.test(lower)) category = 'sms_failure';\nelse if (/auth|401|403|credential|token/.test(lower)) category = 'authentication_failure';\nelse if (/duplicate|unique|idempotenc/.test(lower)) category = 'duplicate_request';\n\nreturn {\n  workflow_id: workflowId,\n  workflow_name: workflowName,\n  execution_id: String(executionId),\n  execution_url: exec.url || '',\n  execution_mode: exec.mode || 'production',\n  last_node: lastNode,\n  error_category: category,\n  error_message: msg,\n  error_stack: stack,\n  timestamp: new Date().toISOString(),\n};"
+      }
+    },
+    {
+      "id": "e2edca50-8c9d-4c01-bccd-f8f5eec62a47",
+      "name": "Fetch Tenant Escalation Config",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        496,
+        224
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "tableId": "businesses",
+        "returnAll": false,
+        "limit": 1,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "active",
+              "condition": "is",
+              "keyValue": "true"
+            }
+          ]
+        }
+      },
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "f823faa7-9479-443f-85e1-29f3c70ffcca",
+      "name": "Log Error in api_requests",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        720,
+        224
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "create",
+        "tableId": "api_requests",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "business_id",
+              "fieldValue": "={{ $json.id || null }}"
+            },
+            {
+              "fieldId": "workflow_name",
+              "fieldValue": "={{ $(\"Normalize Error Context\").item.json.workflow_name }}"
+            },
+            {
+              "fieldId": "endpoint",
+              "fieldValue": "={{ \"error-handler/\" + $(\"Normalize Error Context\").item.json.workflow_id }}"
+            },
+            {
+              "fieldId": "http_method",
+              "fieldValue": "INTERNAL"
+            },
+            {
+              "fieldId": "request_id",
+              "fieldValue": "={{ $(\"Normalize Error Context\").item.json.execution_id }}"
+            },
+            {
+              "fieldId": "status_code",
+              "fieldValue": "={{ 500 }}"
+            },
+            {
+              "fieldId": "error_message",
+              "fieldValue": "={{ \"[\" + $(\"Normalize Error Context\").item.json.error_category + \"] \" + $(\"Normalize Error Context\").item.json.error_message }}"
+            },
+            {
+              "fieldId": "request_payload",
+              "fieldValue": "={{ { workflow_id: $(\"Normalize Error Context\").item.json.workflow_id, last_node: $(\"Normalize Error Context\").item.json.last_node, execution_url: $(\"Normalize Error Context\").item.json.execution_url, category: $(\"Normalize Error Context\").item.json.error_category } }}"
+            }
+          ]
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "258b13a4-5672-4580-9470-2e2d0ec7d428",
+      "name": "Owner Email Configured?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        944,
+        224
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c-email",
+              "leftValue": "={{ $(\"Fetch Tenant Escalation Config\").item.json.owner_email || $(\"Fetch Tenant Escalation Config\").item.json.escalation_email || \"\" }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "e184a422-870f-4084-826b-0d26365e4043",
+      "name": "Send Critical Failure Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1168,
+        128
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $(\"Fetch Tenant Escalation Config\").item.json.owner_email || $(\"Fetch Tenant Escalation Config\").item.json.escalation_email }}",
+        "subject": "={{ \"[HVAC WORKFLOW FAILURE] \" + $(\"Normalize Error Context\").item.json.workflow_name + \" (\" + $(\"Normalize Error Context\").item.json.error_category + \")\" }}",
+        "emailType": "text",
+        "message": "={{ \"A production workflow error occurred and was captured by WF10 Error Handler.\\n\\nWorkflow: \" + $(\"Normalize Error Context\").item.json.workflow_name + \" (\" + $(\"Normalize Error Context\").item.json.workflow_id + \")\\nExecution ID: \" + $(\"Normalize Error Context\").item.json.execution_id + \"\\nExecution URL: \" + ($(\"Normalize Error Context\").item.json.execution_url || \"N/A\") + \"\\nLast Node Executed: \" + $(\"Normalize Error Context\").item.json.last_node + \"\\nCategory: \" + $(\"Normalize Error Context\").item.json.error_category + \"\\nTimestamp: \" + $(\"Normalize Error Context\").item.json.timestamp + \"\\n\\nError Message:\\n\" + $(\"Normalize Error Context\").item.json.error_message + \"\\n\\nStack Snippet:\\n\" + ($(\"Normalize Error Context\").item.json.error_stack || \"N/A\") }}"
+      },
+      "onError": "continueRegularOutput",
+      "webhookId": "52fcf14c-413d-4c96-a1d5-ae4036d01de5"
+    },
+    {
+      "id": "fb32cd17-2bda-48b2-9826-ce6f1e4f28fe",
+      "name": "Log Error Alert Notification",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1392,
+        128
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "create",
+        "tableId": "notifications",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "business_id",
+              "fieldValue": "={{ $(\"Fetch Tenant Escalation Config\").item.json.id }}"
+            },
+            {
+              "fieldId": "channel",
+              "fieldValue": "email"
+            },
+            {
+              "fieldId": "notification_type",
+              "fieldValue": "system_error_alert"
+            },
+            {
+              "fieldId": "recipient",
+              "fieldValue": "={{ $(\"Fetch Tenant Escalation Config\").item.json.owner_email || $(\"Fetch Tenant Escalation Config\").item.json.escalation_email }}"
+            },
+            {
+              "fieldId": "subject",
+              "fieldValue": "={{ \"[HVAC WORKFLOW FAILURE] \" + $(\"Normalize Error Context\").item.json.workflow_name }}"
+            },
+            {
+              "fieldId": "body",
+              "fieldValue": "={{ $(\"Normalize Error Context\").item.json.error_message }}"
+            },
+            {
+              "fieldId": "status",
+              "fieldValue": "={{ $json.id ? \"sent\" : \"failed\" }}"
+            },
+            {
+              "fieldId": "provider",
+              "fieldValue": "gmail"
+            },
+            {
+              "fieldId": "provider_message_id",
+              "fieldValue": "={{ $json.id || \"\" }}"
+            }
+          ]
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "1aad4b76-d7a6-464c-beb0-d966c3e8d48f",
+      "name": "Finalize Without Email",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1168,
+        320
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f-status",
+              "name": "status",
+              "value": "logged_no_owner_email",
+              "type": "string"
+            },
+            {
+              "id": "f-wf",
+              "name": "workflow_name",
+              "value": "={{ $(\"Normalize Error Context\").item.json.workflow_name }}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "nodeGroups": [
+    {
+      "id": "fa8d292c-d353-43ae-995a-544c937f5eb4",
+      "name": "Error Normalization, Audit Log & Owner Alert",
+      "nodeNames": [
+        "Normalize Error Context",
+        "Fetch Tenant Escalation Config",
+        "Log Error in api_requests",
+        "Owner Email Configured?",
+        "Send Critical Failure Email",
+        "Log Error Alert Notification",
+        "Finalize Without Email"
+      ],
+      "description": "Captures workflow errors, logs audit rows in api_requests & notifications, and alerts owner"
+    }
+  ],
+  "activeVersion": {
+    "sameAsDraft": true
+  },
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}

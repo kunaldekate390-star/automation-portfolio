@@ -1,0 +1,14 @@
+{
+  "business_id": "11111111-1111-4111-8111-111111111101",
+  "call_id": "call_demo_001",
+  "caller_phone": "+12145550141",
+  "caller_name": "John Carter",
+  "intent": "new_service",
+  "service_type": "ac_repair",
+  "description": "My AC is not cooling",
+  "urgency": "normal",
+  "address": "4210 Oak Lawn Ave",
+  "zip_code": "75219",
+  "conversation_status": "in_progress",
+  "language": "en"
+}

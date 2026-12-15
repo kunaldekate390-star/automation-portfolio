@@ -1,0 +1,1472 @@
+{
+  "id": "gZu6xYu8ylDuXczy",
+  "name": "HVAC – WF8 After-Call Processor",
+  "active": true,
+  "publicationStatus": {
+    "status": "published",
+    "versionId": "fb1c5e76-51d0-45e7-9559-1dae98cd2835",
+    "liveVersionId": "fb1c5e76-51d0-45e7-9559-1dae98cd2835",
+    "pendingVersionId": null,
+    "triggers": [
+      {
+        "nodeId": "20e168d6-a6b9-4319-958e-91182cef89d5",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "38a308f5-05da-47e3-a3f8-505ab46db7c2",
+        "status": "activated",
+        "errorMessage": null
+      }
+    ],
+    "errorMessage": null
+  },
+  "isArchived": false,
+  "versionId": "fb1c5e76-51d0-45e7-9559-1dae98cd2835",
+  "activeVersionId": "fb1c5e76-51d0-45e7-9559-1dae98cd2835",
+  "triggerCount": 1,
+  "nodeCount": 30,
+  "createdAt": "2026-12-13T16:43:51.475Z",
+  "updatedAt": "2026-12-14T11:05:45.003Z",
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": true,
+    "errorWorkflow": "V71V7RSIhXwY1mUx"
+  },
+  "tags": [],
+  "parentFolderId": null,
+  "scopes": [
+    "execution:delete",
+    "execution:list",
+    "execution:read",
+    "execution:reveal",
+    "workflow:create",
+    "workflow:delete",
+    "workflow:disableRedaction",
+    "workflow:enableRedaction",
+    "workflow:execute",
+    "workflow:execute-chat",
+    "workflow:export",
+    "workflow:import",
+    "workflow:list",
+    "workflow:move",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:share",
+    "workflow:unpublish",
+    "workflow:unshare",
+    "workflow:update"
+  ],
+  "canExecute": true,
+  "connections": {
+    "Webhook After-Call": {
+      "main": [
+        [
+          {
+            "node": "Validate & Analyze Call",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate & Analyze Call": {
+      "main": [
+        [
+          {
+            "node": "Input Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Input Valid?": {
+      "main": [
+        [
+          {
+            "node": "Fetch Business Config",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 400 Invalid Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Business Config": {
+      "main": [
+        [
+          {
+            "node": "Business Found?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Business Found?": {
+      "main": [
+        [
+          {
+            "node": "Fetch Existing Call",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 404 Business Not Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Existing Call": {
+      "main": [
+        [
+          {
+            "node": "Already Processed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Already Processed?": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 Duplicate Prevented",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Lookup Customer by Phone",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lookup Customer by Phone": {
+      "main": [
+        [
+          {
+            "node": "Prepare Customer & Call Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Customer & Call Merge": {
+      "main": [
+        [
+          {
+            "node": "Customer Exists?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Customer Exists?": {
+      "main": [
+        [
+          {
+            "node": "Update Customer Record",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create New Customer?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Customer Record": {
+      "main": [
+        [
+          {
+            "node": "Resolve Customer & Call IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resolve Customer & Call IDs": {
+      "main": [
+        [
+          {
+            "node": "Call Record Exists?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create New Customer?": {
+      "main": [
+        [
+          {
+            "node": "Create Customer Record",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Resolve Customer & Call IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Customer Record": {
+      "main": [
+        [
+          {
+            "node": "Resolve Customer & Call IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Record Exists?": {
+      "main": [
+        [
+          {
+            "node": "Update Call Record",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Call Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Call Record": {
+      "main": [
+        [
+          {
+            "node": "Find Linked Service Job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Linked Service Job": {
+      "main": [
+        [
+          {
+            "node": "Linked Job Found?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Call Record": {
+      "main": [
+        [
+          {
+            "node": "Find Linked Service Job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Linked Job Found?": {
+      "main": [
+        [
+          {
+            "node": "Update Service Job",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Owner?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Should Sync After-Call CRM?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Service Job": {
+      "main": [
+        [
+          {
+            "node": "Notify Owner?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Should Sync After-Call CRM?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify Owner?": {
+      "main": [
+        [
+          {
+            "node": "Send Owner Summary Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 200 After-Call (No Email)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Owner Summary Email": {
+      "main": [
+        [
+          {
+            "node": "Log Owner Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Owner Notification": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 After-Call Complete",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Should Sync After-Call CRM?": {
+      "main": [
+        [
+          {
+            "node": "Execute CRM Sync (After-Call)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "38a308f5-05da-47e3-a3f8-505ab46db7c2",
+      "name": "Webhook After-Call",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        96
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hvac/after-call",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "8792b66b-3b37-4eca-aa80-0e238d317302",
+      "notes": "POST /webhook/hvac/after-call - Idempotent post-call transcript storage, CRM/job sync, and owner summary email"
+    },
+    {
+      "id": "bbcfa079-b2a1-4d2b-a198-e234837dc1f4",
+      "name": "Validate & Analyze Call",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        96
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const raw = $input.item.json.body ?? $input.item.json;\nconst isUuid = (v) => typeof v === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v.trim());\nconst clean = (v) => (v === undefined || v === null) ? '' : String(v).trim();\nconst cleanPhone = (p) => {\n  const s = clean(p);\n  if (!s) return '';\n  const digits = s.replace(/[^0-9+]/g, '');\n  return digits.startsWith('+') ? digits : (digits.length === 10 ? '+1' + digits : digits);\n};\n\nconst business_id = clean(raw.business_id);\nconst call_id_raw = clean(raw.call_id);\nconst external_call_id = clean(raw.external_call_id) || (call_id_raw && !isUuid(call_id_raw) ? call_id_raw : '');\nconst call_uuid = isUuid(call_id_raw) ? call_id_raw : (isUuid(raw.call_uuid) ? clean(raw.call_uuid) : '');\nconst transcript = clean(raw.transcript);\nconst caller_phone = cleanPhone(raw.caller_phone || raw.phone);\n\nif (!isUuid(business_id)) {\n  return { validation: { valid: false, statusCode: 400, message: 'Valid business_id UUID is required' } };\n}\nif (!external_call_id && !call_uuid) {\n  return { validation: { valid: false, statusCode: 400, message: 'Either call_id (or external_call_id) or call_uuid is required' } };\n}\nif (!transcript && !clean(raw.summary)) {\n  return { validation: { valid: false, statusCode: 400, message: 'transcript or summary is required' } };\n}\n\nconst lower = (transcript + ' ' + clean(raw.summary))\n  .replace(/apex heating\\s*(&|and)\\s*cooling/gi, '')\n  .toLowerCase();\n\nlet service_type = clean(raw.service_type);\nif (!service_type) {\n  if (/gas leak|smell gas|carbon monoxide|\\bco alarm\\b|smoke|fire|burning smell/.test(lower)) service_type = 'emergency_hvac';\n  else if (/install|replace|new ac|new unit/.test(lower)) service_type = /\\b(furnace|heater)\\b/.test(lower) ? 'furnace_installation' : 'ac_installation';\n  else if (/\\b(ac|a\\/c|air condition(?:er|ing)?|cool(?:ing)?|warm air|refrigerant|condenser)\\b/.test(lower)) service_type = /maint|tune[- ]?up|inspection|filter/.test(lower) ? 'ac_maintenance' : 'ac_repair';\n  else if (/\\b(furnace|no heat|heater|boiler|heating (?:issue|broken|not working|repair|maint|tune[- ]?up))\\b/.test(lower)) service_type = /tune|maint|check/.test(lower) ? 'heating_maintenance' : 'furnace_repair';\n  else if (/maint|tune[- ]?up|inspection|filter/.test(lower)) service_type = 'ac_maintenance';\n  else service_type = clean(raw.intent) === 'wrong_number' ? 'wrong_number' : 'general_inquiry';\n}\n\nlet urgency = clean(raw.urgency).toLowerCase();\nif (!urgency) {\n  if (/gas leak|smell gas|carbon monoxide|smoke|fire|sparks|burning/.test(lower)) urgency = 'critical';\n  else if (/no heat|no cooling|elderly|infant|water leaking|flood|urgent|today|asap/.test(lower)) urgency = 'high';\n  else urgency = 'normal';\n}\n\nlet booking_outcome = clean(raw.booking_outcome);\nif (!booking_outcome) {\n  if (/wrong number|sorry wrong|didn't mean to call/.test(lower)) booking_outcome = 'wrong_number';\n  else if (/gas leak|smell gas|911|carbon monoxide|evacuate/.test(lower)) booking_outcome = 'emergency_escalated';\n  else if (/transfer|human|manager|representative/.test(lower) && !/booked|confirmed/.test(lower)) booking_outcome = 'transferred';\n  else if (/reschedul/.test(lower)) booking_outcome = 'rescheduled';\n  else if (/cancel/.test(lower)) booking_outcome = 'cancelled';\n  else if (/booked|confirmed|appointment|scheduled/.test(lower)) booking_outcome = 'booked';\n  else booking_outcome = 'inquiry_only';\n}\n\nlet language = clean(raw.language || raw.preferred_language).toLowerCase();\nif (!language) {\n  language = /(\\bhola\\b|aire acondicionado|calefacci|cita|emergencia|fuga de gas|gracias)/i.test(lower) ? 'es' : 'en';\n}\n\nconst emailMatch = transcript.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}/);\nconst zipMatch = transcript.match(/\\b(75\\d{3})\\b/);\nconst caller_email = clean(raw.caller_email || raw.email) || (emailMatch ? emailMatch[0] : '');\nconst zip_code = clean(raw.zip_code) || (zipMatch ? zipMatch[1] : '');\nconst caller_name = clean(raw.caller_name || raw.customer_name);\nconst service_address = clean(raw.service_address || raw.address);\n\nlet summary = clean(raw.summary);\nif (!summary) {\n  const snippet = transcript.replace(/\\s+/g, ' ').slice(0, 260);\n  summary = '[' + urgency.toUpperCase() + '] ' + service_type + ' (' + booking_outcome + ') via ' + language.toUpperCase() + '. Caller: ' + (caller_name || caller_phone || 'Unknown') + '. Notes: ' + snippet + (transcript.length > 260 ? '...' : '');\n}\n\nreturn {\n  validation: { valid: true, statusCode: 200, message: null },\n  business_id,\n  call_uuid,\n  external_call_id: external_call_id || call_uuid,\n  caller_phone: caller_phone || 'unknown',\n  caller_name,\n  caller_email,\n  service_address,\n  zip_code,\n  language,\n  intent: clean(raw.intent) || booking_outcome,\n  service_type,\n  urgency,\n  booking_outcome,\n  transcript,\n  summary,\n  ended_at: clean(raw.ended_at) || new Date().toISOString(),\n  service_job_id: isUuid(raw.service_job_id) ? clean(raw.service_job_id) : '',\n  notify_owner: raw.notify_owner !== false,\n};"
+      }
+    },
+    {
+      "id": "29b16f6f-ed3c-43de-a9a0-ecdaa60b4f79",
+      "name": "Input Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        96
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "c-valid",
+              "leftValue": "={{ $json.validation.valid }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "6f70f5f1-1586-4543-88f5-85c109a13f94",
+      "name": "Fetch Business Config",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        720,
+        320
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "tableId": "businesses",
+        "returnAll": false,
+        "limit": 1,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $json.business_id }}"
+            }
+          ]
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "b8b75ce8-41a1-4c79-913c-1333712e753f",
+      "name": "Business Found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        944,
+        320
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c-biz",
+              "leftValue": "={{ $json.id }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "27bd7942-d9b4-48f4-be3a-b3a161275a6e",
+      "name": "Fetch Existing Call",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1168,
+        224
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "tableId": "calls",
+        "returnAll": false,
+        "limit": 1,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "business_id",
+              "condition": "eq",
+              "keyValue": "={{ $(\"Validate & Analyze Call\").item.json.business_id }}"
+            },
+            {
+              "keyName": "external_call_id",
+              "condition": "eq",
+              "keyValue": "={{ $(\"Validate & Analyze Call\").item.json.external_call_id }}"
+            }
+          ]
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "19a2d92b-dd14-4b8d-9e6a-00c88b59ad06",
+      "name": "Already Processed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1392,
+        224
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c-done",
+              "leftValue": "={{ Boolean($json.id) && $json.after_call_processed === true }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "3558a926-0b1c-4c01-b02c-8e32199e35c6",
+      "name": "Respond 200 Duplicate Prevented",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1616,
+        128
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { success: true, already_processed: true, idempotency_skipped: true, call_record_id: $json.id, external_call_id: $json.external_call_id, booking_outcome: $json.booking_outcome, summary: $json.summary } }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "1b5bf2bc-9671-4f6e-9395-3a0153893b2a",
+      "name": "Lookup Customer by Phone",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1616,
+        320
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "tableId": "customers",
+        "returnAll": false,
+        "limit": 1,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "business_id",
+              "condition": "eq",
+              "keyValue": "={{ $(\"Validate & Analyze Call\").item.json.business_id }}"
+            },
+            {
+              "keyName": "phone",
+              "condition": "eq",
+              "keyValue": "={{ $(\"Validate & Analyze Call\").item.json.caller_phone }}"
+            }
+          ]
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "0aa25ac7-346b-4a76-89db-e41f9db7287d",
+      "name": "Prepare Customer & Call Merge",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1840,
+        320
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const input = $('Validate & Analyze Call').item.json;\nconst existingCust = ($json && $json.id) ? $json : null;\nconst existingCall = ($('Fetch Existing Call').item.json && $('Fetch Existing Call').item.json.id) ? $('Fetch Existing Call').item.json : null;\nconst biz = $('Fetch Business Config').item.json;\n\nconst isWrongNumber = input.booking_outcome === 'wrong_number';\nconst hasValidPhone = input.caller_phone && input.caller_phone !== 'unknown';\n\nreturn {\n  action_customer: existingCust ? 'update' : ((!isWrongNumber && hasValidPhone) ? 'create' : 'skip'),\n  existing_customer_id: existingCust ? existingCust.id : '',\n  merged_customer_name: input.caller_name || (existingCust ? existingCust.full_name : '') || null,\n  merged_customer_email: input.caller_email || (existingCust ? existingCust.email : '') || null,\n  merged_customer_address: input.service_address || (existingCust ? existingCust.address : '') || null,\n  merged_customer_zip: input.zip_code || (existingCust ? existingCust.zip_code : '') || null,\n  merged_language: input.language || (existingCust ? existingCust.preferred_language : 'en') || 'en',\n  existing_call_id: existingCall ? existingCall.id : (input.call_uuid || ''),\n  business_name: biz.name || 'HVAC Service',\n  owner_email: biz.owner_email || biz.escalation_email || '',\n};"
+      }
+    },
+    {
+      "id": "3b73db51-8b28-4965-83af-38e09da82336",
+      "name": "Customer Exists?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2064,
+        320
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c-cust-upd",
+              "leftValue": "={{ $json.action_customer }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "rightValue": "update"
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "c19648c0-f6ec-4bb5-96d3-2d3463442dbb",
+      "name": "Update Customer Record",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2512,
+        160
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "tableId": "customers",
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $json.existing_customer_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "full_name",
+              "fieldValue": "={{ $json.merged_customer_name }}"
+            },
+            {
+              "fieldId": "email",
+              "fieldValue": "={{ $json.merged_customer_email }}"
+            },
+            {
+              "fieldId": "address",
+              "fieldValue": "={{ $json.merged_customer_address }}"
+            },
+            {
+              "fieldId": "zip_code",
+              "fieldValue": "={{ $json.merged_customer_zip }}"
+            },
+            {
+              "fieldId": "preferred_language",
+              "fieldValue": "={{ $json.merged_language }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "a90e3267-37e8-4950-aa47-dc7e07f147f2",
+      "name": "Resolve Customer & Call IDs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2736,
+        320
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const prep = $('Prepare Customer & Call Merge').item.json;\nconst custId = ($json && $json.id) ? $json.id : (prep.existing_customer_id || null);\nreturn {\n  ...prep,\n  resolved_customer_id: custId,\n};"
+      }
+    },
+    {
+      "id": "552bb087-3aea-461a-9a8b-688d7cb6462c",
+      "name": "Create New Customer?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2288,
+        416
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c-cust-new",
+              "leftValue": "={{ $json.action_customer }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "rightValue": "create"
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "2131b7a4-0826-4e40-8a3b-1847ce894f47",
+      "name": "Create Customer Record",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2512,
+        352
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "create",
+        "tableId": "customers",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "business_id",
+              "fieldValue": "={{ $(\"Validate & Analyze Call\").item.json.business_id }}"
+            },
+            {
+              "fieldId": "full_name",
+              "fieldValue": "={{ $json.merged_customer_name }}"
+            },
+            {
+              "fieldId": "phone",
+              "fieldValue": "={{ $(\"Validate & Analyze Call\").item.json.caller_phone }}"
+            },
+            {
+              "fieldId": "email",
+              "fieldValue": "={{ $json.merged_customer_email }}"
+            },
+            {
+              "fieldId": "address",
+              "fieldValue": "={{ $json.merged_customer_address }}"
+            },
+            {
+              "fieldId": "zip_code",
+              "fieldValue": "={{ $json.merged_customer_zip }}"
+            },
+            {
+              "fieldId": "preferred_language",
+              "fieldValue": "={{ $json.merged_language }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "47e58628-4f5f-45f3-98b0-2a95df113118",
+      "name": "Respond 404 Business Not Found",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1168,
+        416
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { success: false, error: \"Business configuration not found\" } }}",
+        "options": {
+          "responseCode": 404
+        }
+      }
+    },
+    {
+      "id": "8065bb1a-0a1a-48c1-a5c7-b6eaabb3a122",
+      "name": "Respond 400 Invalid Input",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        832,
+        192
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { success: false, error: $json.validation.message || \"Invalid input\" } }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "4b67d2f4-1728-4af9-b8cd-aee32db86e79",
+      "name": "Call Record Exists?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2960,
+        320
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c-call-exists",
+              "leftValue": "={{ $json.existing_call_id }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "2acc3af7-19fe-49ce-92a2-ed16c06c8098",
+      "name": "Update Call Record",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        3184,
+        224
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "tableId": "calls",
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $json.existing_call_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "customer_id",
+              "fieldValue": "={{ $json.resolved_customer_id }}"
+            },
+            {
+              "fieldId": "caller_name",
+              "fieldValue": "={{ $json.merged_customer_name }}"
+            },
+            {
+              "fieldId": "intent",
+              "fieldValue": "={{ $(\"Validate & Analyze Call\").item.json.intent }}"
+            },
+            {
+              "fieldId": "service_type",
+              "fieldValue": "={{ $(\"Validate & Analyze Call\").item.json.service_type }}"
+            },
+            {
+              "fieldId": "urgency",
+              "fieldValue": "={{ $(\"Validate & Analyze Call\").item.json.urgency }}"
+            },
+            {
+              "fieldId": "language",
+              "fieldValue": "={{ $json.merged_language }}"
+            },
+            {
+              "fieldId": "conversation_status",
+              "fieldValue": "completed"
+            },
+            {
+              "fieldId": "booking_outcome",
+              "fieldValue": "={{ $(\"Validate & Analyze Call\").item.json.booking_outcome }}"
+            },
+            {
+              "fieldId": "transcript",
+              "fieldValue": "={{ $(\"Validate & Analyze Call\").item.json.transcript }}"
+            },
+            {
+              "fieldId": "summary",
+              "fieldValue": "={{ $(\"Validate & Analyze Call\").item.json.summary }}"
+            },
+            {
+              "fieldId": "after_call_processed",
+              "fieldValue": "={{ true }}"
+            },
+            {
+              "fieldId": "ended_at",
+              "fieldValue": "={{ $(\"Validate & Analyze Call\").item.json.ended_at }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cd51776f-0d87-46ae-b69f-9123ac0349c8",
+      "name": "Find Linked Service Job",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        3408,
+        320
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "tableId": "service_jobs",
+        "returnAll": false,
+        "limit": 1,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "business_id",
+              "condition": "eq",
+              "keyValue": "={{ $(\"Validate & Analyze Call\").item.json.business_id }}"
+            },
+            {
+              "keyName": "call_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.id || \"00000000-0000-0000-0000-000000000000\" }}"
+            }
+          ]
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "26bcefe1-14cf-4650-8e87-1b4d56e0168c",
+      "name": "Create Call Record",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        3184,
+        416
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "create",
+        "tableId": "calls",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "business_id",
+              "fieldValue": "={{ $(\"Validate & Analyze Call\").item.json.business_id }}"
+            },
+            {
+              "fieldId": "customer_id",
+              "fieldValue": "={{ $json.resolved_customer_id }}"
+            },
+            {
+              "fieldId": "external_call_id",
+              "fieldValue": "={{ $(\"Validate & Analyze Call\").item.json.external_call_id }}"
+            },
+            {
+              "fieldId": "caller_phone",
+              "fieldValue": "={{ $(\"Validate & Analyze Call\").item.json.caller_phone }}"
+            },
+            {
+              "fieldId": "caller_name",
+              "fieldValue": "={{ $json.merged_customer_name }}"
+            },
+            {
+              "fieldId": "intent",
+              "fieldValue": "={{ $(\"Validate & Analyze Call\").item.json.intent }}"
+            },
+            {
+              "fieldId": "service_type",
+              "fieldValue": "={{ $(\"Validate & Analyze Call\").item.json.service_type }}"
+            },
+            {
+              "fieldId": "urgency",
+              "fieldValue": "={{ $(\"Validate & Analyze Call\").item.json.urgency }}"
+            },
+            {
+              "fieldId": "language",
+              "fieldValue": "={{ $json.merged_language }}"
+            },
+            {
+              "fieldId": "conversation_status",
+              "fieldValue": "completed"
+            },
+            {
+              "fieldId": "booking_outcome",
+              "fieldValue": "={{ $(\"Validate & Analyze Call\").item.json.booking_outcome }}"
+            },
+            {
+              "fieldId": "transcript",
+              "fieldValue": "={{ $(\"Validate & Analyze Call\").item.json.transcript }}"
+            },
+            {
+              "fieldId": "summary",
+              "fieldValue": "={{ $(\"Validate & Analyze Call\").item.json.summary }}"
+            },
+            {
+              "fieldId": "after_call_processed",
+              "fieldValue": "={{ true }}"
+            },
+            {
+              "fieldId": "ended_at",
+              "fieldValue": "={{ $(\"Validate & Analyze Call\").item.json.ended_at }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "c1bebb13-bfdd-4ac5-859b-75125b307427",
+      "name": "Linked Job Found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        3632,
+        320
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c-job",
+              "leftValue": "={{ $json.id }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "bcb765b3-2394-41c5-af47-fc9b292933d9",
+      "name": "Update Service Job",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        3856,
+        256
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "tableId": "service_jobs",
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $json.id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "urgency",
+              "fieldValue": "={{ $(\"Validate & Analyze Call\").item.json.urgency }}"
+            },
+            {
+              "fieldId": "description",
+              "fieldValue": "={{ $json.description || $(\"Validate & Analyze Call\").item.json.summary }}"
+            },
+            {
+              "fieldId": "customer_id",
+              "fieldValue": "={{ $json.customer_id || $(\"Resolve Customer & Call IDs\").item.json.resolved_customer_id }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "af78c2f2-6fc3-4425-98ad-be53e399c0b4",
+      "name": "Notify Owner?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        4080,
+        320
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c-notify",
+              "leftValue": "={{ $(\"Validate & Analyze Call\").item.json.notify_owner && Boolean($(\"Prepare Customer & Call Merge\").item.json.owner_email) }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "20e168d6-a6b9-4319-958e-91182cef89d5",
+      "name": "Send Owner Summary Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        4304,
+        224
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $(\"Prepare Customer & Call Merge\").item.json.owner_email }}",
+        "subject": "={{ \"[Call Summary - \" + $(\"Validate & Analyze Call\").item.json.urgency.toUpperCase() + \"] \" + $(\"Prepare Customer & Call Merge\").item.json.business_name + \" (\" + $(\"Validate & Analyze Call\").item.json.booking_outcome + \")\" }}",
+        "emailType": "text",
+        "message": "={{ (() => { const callRow = $(\"Update Call Record\").isExecuted ? $(\"Update Call Record\").item.json : $(\"Create Call Record\").item.json; return \"Business: \" + $(\"Prepare Customer & Call Merge\").item.json.business_name + \"\\nCall ID: \" + callRow.external_call_id + \"\\nCaller: \" + (callRow.caller_name || \"Unknown\") + \" (\" + callRow.caller_phone + \")\\nLanguage: \" + callRow.language + \"\\nService Type: \" + callRow.service_type + \"\\nUrgency: \" + callRow.urgency + \"\\nOutcome: \" + callRow.booking_outcome + \"\\n\\nSummary:\\n\" + callRow.summary + \"\\n\\nTranscript:\\n\" + (callRow.transcript || \"N/A\"); })() }}"
+      },
+      "webhookId": "1d8286b7-4256-4de7-b72d-777644b2591f"
+    },
+    {
+      "id": "8fadeb2f-1c7b-4d44-8af6-aaa0d5c66bce",
+      "name": "Log Owner Notification",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        4528,
+        224
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "create",
+        "tableId": "notifications",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "business_id",
+              "fieldValue": "={{ $(\"Validate & Analyze Call\").item.json.business_id }}"
+            },
+            {
+              "fieldId": "customer_id",
+              "fieldValue": "={{ $(\"Resolve Customer & Call IDs\").item.json.resolved_customer_id }}"
+            },
+            {
+              "fieldId": "call_id",
+              "fieldValue": "={{ $(\"Update Call Record\").isExecuted ? $(\"Update Call Record\").item.json.id : $(\"Create Call Record\").item.json.id }}"
+            },
+            {
+              "fieldId": "channel",
+              "fieldValue": "email"
+            },
+            {
+              "fieldId": "notification_type",
+              "fieldValue": "after_call_summary"
+            },
+            {
+              "fieldId": "recipient",
+              "fieldValue": "={{ $(\"Prepare Customer & Call Merge\").item.json.owner_email }}"
+            },
+            {
+              "fieldId": "subject",
+              "fieldValue": "={{ \"[Call Summary] \" + $(\"Validate & Analyze Call\").item.json.booking_outcome }}"
+            },
+            {
+              "fieldId": "body",
+              "fieldValue": "={{ $(\"Validate & Analyze Call\").item.json.summary }}"
+            },
+            {
+              "fieldId": "status",
+              "fieldValue": "sent"
+            },
+            {
+              "fieldId": "provider",
+              "fieldValue": "gmail"
+            },
+            {
+              "fieldId": "provider_message_id",
+              "fieldValue": "={{ $json.id || \"\" }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "a5e1d059-3e33-4fef-b889-a5b60ee7bab1",
+      "name": "Respond 200 After-Call Complete",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        4752,
+        224
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ (() => { const callRow = $(\"Update Call Record\").isExecuted ? $(\"Update Call Record\").item.json : $(\"Create Call Record\").item.json; const jobUpdated = $(\"Update Service Job\").isExecuted ? $(\"Update Service Job\").item.json.id : null; return { success: true, already_processed: false, call_record_id: callRow.id, external_call_id: callRow.external_call_id, customer_id: $(\"Resolve Customer & Call IDs\").item.json.resolved_customer_id, service_job_id: jobUpdated, service_type: callRow.service_type, urgency: callRow.urgency, booking_outcome: callRow.booking_outcome, language: callRow.language, summary: callRow.summary, owner_notified: true, notification_id: $json.id }; })() }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "fa838012-0bc7-4612-b6cd-adb288ebc66d",
+      "name": "Respond 200 After-Call (No Email)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        4304,
+        416
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ (() => { const callRow = $(\"Update Call Record\").isExecuted ? $(\"Update Call Record\").item.json : $(\"Create Call Record\").item.json; const jobUpdated = $(\"Update Service Job\").isExecuted ? $(\"Update Service Job\").item.json.id : null; return { success: true, already_processed: false, call_record_id: callRow.id, external_call_id: callRow.external_call_id, customer_id: $(\"Resolve Customer & Call IDs\").item.json.resolved_customer_id, service_job_id: jobUpdated, service_type: callRow.service_type, urgency: callRow.urgency, booking_outcome: callRow.booking_outcome, language: callRow.language, summary: callRow.summary, owner_notified: false, notification_id: null }; })() }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "6f3b7030-fa65-4041-b8cb-8a1fe9983e12",
+      "name": "Should Sync After-Call CRM?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        4080,
+        520
+      ],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c-crm-sync",
+              "leftValue": "={{ $(\"Validate & Analyze Call\").item.json.booking_outcome !== \"wrong_number\" && Boolean($(\"Resolve Customer & Call IDs\").item.json.resolved_customer_id) }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              }
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          }
+        }
+      }
+    },
+    {
+      "id": "9df8938e-cfa6-45c8-b3a7-39713b4ddb05",
+      "name": "Execute CRM Sync (After-Call)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        4304,
+        520
+      ],
+      "parameters": {
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": false
+        },
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "hQkjrNh4JACXHhvB"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "business_id",
+              "id": "business_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "event_type",
+              "id": "event_type",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "customer_id",
+              "id": "customer_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "service_job_id",
+              "id": "service_job_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "appointment_id",
+              "id": "appointment_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "call_id",
+              "id": "call_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "source_workflow",
+              "id": "source_workflow",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "appointment_id": "",
+            "business_id": "={{ $(\"Validate & Analyze Call\").item.json.business_id }}",
+            "call_id": "={{ $(\"Validate & Analyze Call\").item.json.external_call_id }}",
+            "customer_id": "={{ $(\"Resolve Customer & Call IDs\").item.json.resolved_customer_id }}",
+            "event_type": "after_call_synced",
+            "service_job_id": "={{ $(\"Update Service Job\").isExecuted ? $(\"Update Service Job\").item.json.id : ($(\"Find Linked Service Job\").item.json.id || \"\") }}",
+            "source_workflow": "WF8 After-Call Processor"
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "nodeGroups": [
+    {
+      "id": "df77844b-f003-4bec-a0c6-e37e4d08d926",
+      "name": "After-Call CRM Sync & Owner Summary",
+      "nodeNames": [
+        "Fetch Business Config",
+        "Business Found?",
+        "Respond 404 Business Not Found",
+        "Fetch Existing Call",
+        "Already Processed?",
+        "Respond 200 Duplicate Prevented",
+        "Lookup Customer by Phone",
+        "Prepare Customer & Call Merge",
+        "Customer Exists?",
+        "Update Customer Record",
+        "Create New Customer?",
+        "Create Customer Record",
+        "Resolve Customer & Call IDs",
+        "Call Record Exists?",
+        "Update Call Record",
+        "Create Call Record",
+        "Find Linked Service Job",
+        "Linked Job Found?",
+        "Update Service Job",
+        "Notify Owner?",
+        "Send Owner Summary Email",
+        "Log Owner Notification",
+        "Respond 200 After-Call Complete",
+        "Respond 200 After-Call (No Email)",
+        "Should Sync After-Call CRM?",
+        "Execute CRM Sync (After-Call)"
+      ],
+      "description": "Idempotently saves call transcript/summary, syncs customer & job records, and emails owner"
+    }
+  ],
+  "activeVersion": {
+    "sameAsDraft": true
+  },
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}

@@ -1,0 +1,348 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "description": "Provider-agnostic Voice AI function declarations (Gemini Live, Deepgram, Vapi, Retell) backed by Trellano n8n webhooks.",
+  "tools": [
+    {
+      "name": "lookup_customer",
+      "webhookPath": "/hvac/customer-lookup",
+      "description": "Look up an existing HVAC customer by phone number and return profile, service history, and open appointments. Never creates a customer.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "caller_phone"
+        ],
+        "properties": {
+          "business_id": {
+            "type": "string",
+            "description": "Tenant UUID (defaults to configured business)"
+          },
+          "caller_phone": {
+            "type": "string",
+            "description": "Caller phone number in E.164 or 10-digit US format"
+          }
+        }
+      }
+    },
+    {
+      "name": "check_service_area",
+      "webhookPath": "/hvac/check-service-area",
+      "description": "Verify whether a 5-digit ZIP code and requested HVAC service type are covered by the business.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "customer_zip"
+        ],
+        "properties": {
+          "business_id": {
+            "type": "string"
+          },
+          "customer_zip": {
+            "type": "string",
+            "description": "5-digit US ZIP code"
+          },
+          "service_type": {
+            "type": "string",
+            "description": "Service code e.g. ac_repair, furnace_repair, ac_installation, ac_maintenance"
+          }
+        }
+      }
+    },
+    {
+      "name": "check_availability",
+      "webhookPath": "/hvac/check-availability",
+      "description": "Check live technician skills, database appointments, and Google Calendar conflicts to return up to 3 real appointment slots in America/Chicago.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "service_type",
+          "customer_zip",
+          "preferred_date"
+        ],
+        "properties": {
+          "business_id": {
+            "type": "string"
+          },
+          "service_type": {
+            "type": "string"
+          },
+          "customer_zip": {
+            "type": "string"
+          },
+          "preferred_date": {
+            "type": "string",
+            "description": "YYYY-MM-DD"
+          },
+          "urgency": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "high",
+              "emergency",
+              "critical"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "book_job",
+      "webhookPath": "/hvac/book-job",
+      "description": "Create customer if new, assign qualified technician, create Google Calendar event, and save service_job and appointment with idempotency.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "customer_name",
+          "customer_phone",
+          "service_type",
+          "service_address",
+          "zip_code",
+          "selected_date",
+          "selected_time"
+        ],
+        "properties": {
+          "business_id": {
+            "type": "string"
+          },
+          "customer_name": {
+            "type": "string"
+          },
+          "customer_phone": {
+            "type": "string"
+          },
+          "customer_email": {
+            "type": "string"
+          },
+          "service_type": {
+            "type": "string"
+          },
+          "service_description": {
+            "type": "string"
+          },
+          "service_address": {
+            "type": "string"
+          },
+          "zip_code": {
+            "type": "string"
+          },
+          "selected_date": {
+            "type": "string",
+            "description": "YYYY-MM-DD"
+          },
+          "selected_time": {
+            "type": "string",
+            "description": "HH:MM 24h in business timezone, e.g. 10:00"
+          },
+          "call_id": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "reschedule_job",
+      "webhookPath": "/hvac/reschedule-job",
+      "description": "Move an existing appointment and its Google Calendar event to a new date and time after verifying availability.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "appointment_id",
+          "selected_date",
+          "selected_time"
+        ],
+        "properties": {
+          "business_id": {
+            "type": "string"
+          },
+          "appointment_id": {
+            "type": "string"
+          },
+          "selected_date": {
+            "type": "string",
+            "description": "YYYY-MM-DD"
+          },
+          "selected_time": {
+            "type": "string",
+            "description": "HH:MM 24h"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "cancel_job",
+      "webhookPath": "/hvac/cancel-job",
+      "description": "Cancel an appointment, delete its Google Calendar event, and mark the linked service job as cancelled.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "appointment_id"
+        ],
+        "properties": {
+          "business_id": {
+            "type": "string"
+          },
+          "appointment_id": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "flag_emergency",
+      "webhookPath": "/hvac/emergency",
+      "description": "Record a critical safety emergency (gas leak, CO alarm, smoke/fire, burning electrical smell) and dispatch immediate supervisor alerts.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "caller_phone",
+          "description"
+        ],
+        "properties": {
+          "business_id": {
+            "type": "string"
+          },
+          "call_id": {
+            "type": "string"
+          },
+          "caller_name": {
+            "type": "string"
+          },
+          "caller_phone": {
+            "type": "string"
+          },
+          "service_address": {
+            "type": "string"
+          },
+          "zip_code": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "safety_instructions_given": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "name": "transfer_call",
+      "webhookPath": "/hvac/handoff",
+      "description": "Create a human handoff record, notify office dispatch if urgent/failed, and return the configured transfer phone number for the telephony layer.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "caller_phone",
+          "reason"
+        ],
+        "properties": {
+          "business_id": {
+            "type": "string"
+          },
+          "call_id": {
+            "type": "string"
+          },
+          "caller_phone": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "conversation_summary": {
+            "type": "string"
+          },
+          "urgency": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "high",
+              "critical"
+            ]
+          },
+          "transfer_status": {
+            "type": "string",
+            "enum": [
+              "initiated",
+              "completed",
+              "failed"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "send_customer_sms",
+      "webhookPath": "/hvac/send-sms",
+      "description": "Send or audit-log a localized EN/ES SMS confirmation, reminder, reschedule, cancellation, or follow-up message.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "customer_phone",
+          "notification_type"
+        ],
+        "properties": {
+          "business_id": {
+            "type": "string"
+          },
+          "customer_id": {
+            "type": "string"
+          },
+          "appointment_id": {
+            "type": "string"
+          },
+          "customer_name": {
+            "type": "string"
+          },
+          "customer_phone": {
+            "type": "string"
+          },
+          "service_type": {
+            "type": "string"
+          },
+          "date_label": {
+            "type": "string"
+          },
+          "time_label": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "es"
+            ]
+          },
+          "notification_type": {
+            "type": "string",
+            "enum": [
+              "booking_confirmation",
+              "reminder",
+              "reschedule",
+              "cancellation",
+              "follow_up"
+            ]
+          },
+          "idempotency_key": {
+            "type": "string"
+          },
+          "send_real_sms": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  ],
+  "lifecycleHooks": {
+    "inboundCall": "/hvac/inbound",
+    "afterCall": "/hvac/after-call"
+  }
+}

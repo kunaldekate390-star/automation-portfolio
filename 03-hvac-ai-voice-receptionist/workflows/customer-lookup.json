@@ -1,0 +1,636 @@
+{
+  "id": "InKMqWDtxD0Q2xKS",
+  "name": "HVAC – WF2 Customer Lookup",
+  "active": true,
+  "publicationStatus": {
+    "status": "published",
+    "versionId": "5bf8b63b-bf93-4eeb-83ab-0ab0b2e518ae",
+    "liveVersionId": "5bf8b63b-bf93-4eeb-83ab-0ab0b2e518ae",
+    "pendingVersionId": null,
+    "triggers": [
+      {
+        "nodeId": "067adbcc-bae7-4009-b39a-00b145429de7",
+        "status": "activated",
+        "errorMessage": null
+      }
+    ],
+    "errorMessage": null
+  },
+  "isArchived": false,
+  "versionId": "5bf8b63b-bf93-4eeb-83ab-0ab0b2e518ae",
+  "activeVersionId": "5bf8b63b-bf93-4eeb-83ab-0ab0b2e518ae",
+  "triggerCount": 1,
+  "nodeCount": 15,
+  "createdAt": "2026-12-13T15:41:39.788Z",
+  "updatedAt": "2026-12-13T16:46:43.631Z",
+  "settings": {
+    "timezone": "America/Chicago",
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "errorWorkflow": "V71V7RSIhXwY1mUx"
+  },
+  "tags": [],
+  "parentFolderId": null,
+  "description": "POST /webhook/hvac/customer-lookup â€” Looks up customer profile, previous jobs, and existing appointments in Supabase without creating records on miss.",
+  "scopes": [
+    "execution:delete",
+    "execution:list",
+    "execution:read",
+    "execution:reveal",
+    "workflow:create",
+    "workflow:delete",
+    "workflow:disableRedaction",
+    "workflow:enableRedaction",
+    "workflow:execute",
+    "workflow:execute-chat",
+    "workflow:export",
+    "workflow:import",
+    "workflow:list",
+    "workflow:move",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:share",
+    "workflow:unpublish",
+    "workflow:unshare",
+    "workflow:update"
+  ],
+  "canExecute": true,
+  "connections": {
+    "Webhook Customer Lookup": {
+      "main": [
+        [
+          {
+            "node": "Validate & Normalize Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate & Normalize Input": {
+      "main": [
+        [
+          {
+            "node": "Input Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Input Valid?": {
+      "main": [
+        [
+          {
+            "node": "Fetch Business Config",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 400 Bad Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Business Config": {
+      "main": [
+        [
+          {
+            "node": "Business Found?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Database Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Business Found?": {
+      "main": [
+        [
+          {
+            "node": "Lookup Customer by Phone",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 404 Business Not Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lookup Customer by Phone": {
+      "main": [
+        [
+          {
+            "node": "Customer Found?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Database Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Customer Found?": {
+      "main": [
+        [
+          {
+            "node": "Fetch Previous Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 200 Not Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Previous Jobs": {
+      "main": [
+        [
+          {
+            "node": "Fetch Existing Appointments",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Database Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Existing Appointments": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 Customer Found",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Database Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "067adbcc-bae7-4009-b39a-00b145429de7",
+      "name": "Webhook Customer Lookup",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        560
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hvac/customer-lookup",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "784e452c-c0d4-4731-b699-39c3a121a406"
+    },
+    {
+      "id": "79701ed5-9ba6-4821-aec0-d1301e8ee28a",
+      "name": "Validate & Normalize Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        560
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "val-res",
+              "name": "validation",
+              "type": "object",
+              "value": "={{ (() => {\n  const b = ($json.body && typeof $json.body === 'object') ? $json.body : $json;\n  const errors = [];\n  const businessId = typeof b.business_id === 'string' ? b.business_id.trim() : '';\n  const rawPhone = typeof b.caller_phone === 'string' ? b.caller_phone.trim() : (typeof b.phone === 'string' ? b.phone.trim() : '');\n  if (!businessId) errors.push({ field: 'business_id', message: 'Missing required field \"business_id\"' });\n  else if (!/^[0-9a-fA-F-]{36}$/.test(businessId)) errors.push({ field: 'business_id', message: 'Expected UUID string for \"business_id\"' });\n  if (!rawPhone) errors.push({ field: 'caller_phone', message: 'Missing required field \"caller_phone\"' });\n  const digits = rawPhone.replace(/\\D/g, '');\n  let normalizedPhone = rawPhone;\n  if (digits.length === 10) normalizedPhone = '+1' + digits;\n  else if (digits.length === 11 && digits.startsWith('1')) normalizedPhone = '+' + digits;\n  else if (rawPhone.startsWith('+')) normalizedPhone = '+' + digits;\n  if (rawPhone && digits.length < 7) errors.push({ field: 'caller_phone', message: 'Phone number appears invalid' });\n  const details = {};\n  for (let i = 0; i < errors.length; i++) { details[errors[i].field] = errors[i].message; }\n  return {\n    valid: errors.length === 0,\n    message: errors.length ? ('Validation failed: ' + errors.map(e => e.message).join('; ')) : null,\n    details,\n    business_id: businessId,\n    caller_phone: normalizedPhone,\n    raw_phone: rawPhone\n  };\n})() }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1e5b6e13-d6b2-4162-8dd0-a029133641ea",
+      "name": "Input Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        560
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.validation.valid }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "b12492cc-c953-4d10-8de9-d94812160c8c",
+      "name": "Fetch Business Config",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        672,
+        464
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "authentication": "secretKey",
+        "tableId": "businesses",
+        "returnAll": false,
+        "limit": 1,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate & Normalize Input').item.json.validation.business_id }}"
+            },
+            {
+              "keyName": "active",
+              "condition": "is",
+              "keyValue": "true"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "08f0469c-64d5-46fd-b36f-13d64d128e8c",
+      "name": "Business Found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        896,
+        384
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.id }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              },
+              "rightValue": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "a296ba2f-a059-4908-bd35-bf89e72c6774",
+      "name": "Lookup Customer by Phone",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        288
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "authentication": "secretKey",
+        "tableId": "customers",
+        "returnAll": false,
+        "limit": 1,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "business_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate & Normalize Input').item.json.validation.business_id }}"
+            },
+            {
+              "keyName": "phone",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate & Normalize Input').item.json.validation.caller_phone }}"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "f6e6b6ab-db01-49fd-bdaa-259c37130fbf",
+      "name": "Customer Found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1344,
+        224
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.id }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              },
+              "rightValue": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "b77dbd0e-1571-4fb5-9dba-56e4b582624d",
+      "name": "Fetch Previous Jobs",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1568,
+        128
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "authentication": "secretKey",
+        "tableId": "service_jobs",
+        "returnAll": false,
+        "limit": 10,
+        "orderBy": "created_at.desc",
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "business_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate & Normalize Input').item.json.validation.business_id }}"
+            },
+            {
+              "keyName": "customer_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Lookup Customer by Phone').item.json.id }}"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "c7d9a0f9-53fe-425b-b37b-350e474dc613",
+      "name": "Fetch Existing Appointments",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1792,
+        48
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "authentication": "secretKey",
+        "tableId": "appointments",
+        "returnAll": false,
+        "limit": 10,
+        "orderBy": "scheduled_start.desc",
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "business_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate & Normalize Input').item.json.validation.business_id }}"
+            },
+            {
+              "keyName": "customer_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Lookup Customer by Phone').item.json.id }}"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "68766d95-a414-42a9-bc0b-aa835c313981",
+      "name": "Respond 200 Customer Found",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2016,
+        0
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ (() => {\n  const c = $(\"Lookup Customer by Phone\").first().json;\n  const jobs = $(\"Fetch Previous Jobs\").all().map(i => i.json).filter(j => j && j.id);\n  const appts = $(\"Fetch Existing Appointments\").all().map(i => i.json).filter(a => a && a.id);\n  return {\n    ok: true,\n    found: true,\n    business_id: $(\"Validate & Normalize Input\").first().json.validation.business_id,\n    business_name: $(\"Fetch Business Config\").first().json.name,\n    customer: {\n      id: c.id,\n      full_name: c.full_name,\n      phone: c.phone,\n      email: c.email,\n      address: c.address,\n      city: c.city,\n      state: c.state,\n      zip_code: c.zip_code,\n      preferred_language: c.preferred_language || 'en',\n      notes: c.notes\n    },\n    previous_jobs: jobs,\n    existing_appointments: appts,\n    previous_service_history: jobs.map(j => ({\n      job_id: j.id,\n      service_type: j.service_type,\n      status: j.status,\n      description: j.description,\n      created_at: j.created_at\n    }))\n  };\n})() }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "8bdc5b5a-5131-475d-a027-089d1e5064bd",
+      "name": "Respond 500 Database Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2016,
+        560
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: \"database_error\", message: $json.error?.message ?? $json.message ?? \"Supabase lookup failed\" } }}",
+        "options": {
+          "responseCode": 500
+        }
+      }
+    },
+    {
+      "id": "00d96e9d-04ed-447f-b375-741b175ba4fd",
+      "name": "Respond 200 Not Found",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1568,
+        320
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, found: false, business_id: $(\"Validate & Normalize Input\").item.json.validation.business_id, business_name: $(\"Fetch Business Config\").item.json.name, caller_phone: $(\"Validate & Normalize Input\").item.json.validation.caller_phone, customer: null, previous_jobs: [], existing_appointments: [], previous_service_history: [] } }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "767c5d71-7494-4d6c-9a20-d0f24d6ee412",
+      "name": "Respond 404 Business Not Found",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1120,
+        528
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: \"business_not_found\", message: \"Active business configuration not found for business_id\", business_id: $(\"Validate & Normalize Input\").item.json.validation.business_id } }}",
+        "options": {
+          "responseCode": 404
+        }
+      }
+    },
+    {
+      "id": "6d3a7ea2-f70b-4731-8b04-d4f060797f15",
+      "name": "Respond 400 Bad Request",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        672,
+        656
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: \"validation_error\", message: $(\"Validate & Normalize Input\").item.json.validation.message, details: $(\"Validate & Normalize Input\").item.json.validation.details } }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "f21b31ba-9588-4c35-bbea-7f03376cdcf6",
+      "name": "Sticky Note 62f100c6",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        192,
+        192
+      ],
+      "parameters": {
+        "content": "### WF2: Customer Lookup\nPOST /webhook/hvac/customer-lookup\nRead-only lookup by (business_id, caller_phone). Never creates a customer on lookup miss.",
+        "color": 4,
+        "width": 1056,
+        "height": 496
+      }
+    }
+  ],
+  "nodeGroups": [
+    {
+      "id": "47fc91ee-024b-4094-a92f-e96b71841dd2",
+      "name": "Supabase Lookup & Response",
+      "nodeNames": [
+        "Fetch Business Config",
+        "Business Found?",
+        "Respond 404 Business Not Found",
+        "Lookup Customer by Phone",
+        "Customer Found?",
+        "Respond 200 Not Found",
+        "Fetch Previous Jobs",
+        "Fetch Existing Appointments",
+        "Respond 200 Customer Found",
+        "Respond 500 Database Error"
+      ],
+      "description": "Loads tenant config, looks up customer without creating rows, and fetches job/appointment history"
+    }
+  ],
+  "activeVersion": {
+    "sameAsDraft": true
+  },
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}

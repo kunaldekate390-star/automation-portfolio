@@ -1,0 +1,1600 @@
+{
+  "id": "hQkjrNh4JACXHhvB",
+  "name": "HVAC Demo - CRM Synchronization Engine",
+  "active": true,
+  "publicationStatus": {
+    "status": "published",
+    "versionId": "3d83bbea-c032-470a-9493-bfbf94e853a2",
+    "liveVersionId": "3d83bbea-c032-470a-9493-bfbf94e853a2",
+    "pendingVersionId": null,
+    "triggers": [
+      {
+        "nodeId": "362f7896-7305-4bfa-b56a-5ca762d19f1c",
+        "status": "activated",
+        "errorMessage": null
+      },
+      {
+        "nodeId": "c2037325-1a44-4bd1-8e30-29974cd0899d",
+        "status": "activated",
+        "errorMessage": null
+      }
+    ],
+    "errorMessage": null
+  },
+  "isArchived": false,
+  "versionId": "3d83bbea-c032-470a-9493-bfbf94e853a2",
+  "activeVersionId": "3d83bbea-c032-470a-9493-bfbf94e853a2",
+  "triggerCount": 1,
+  "nodeCount": 32,
+  "createdAt": "2026-12-14T11:04:07.458Z",
+  "updatedAt": "2026-12-14T11:09:22.473Z",
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "V71V7RSIhXwY1mUx",
+    "availableInMCP": true
+  },
+  "tags": [],
+  "parentFolderId": null,
+  "description": "Central reusable CRM synchronization engine (Execute Workflow + POST /webhook/hvac/crm-sync) routing by businesses.crm_provider and saving CRM IDs & sync status in Supabase.",
+  "scopes": [
+    "execution:delete",
+    "execution:list",
+    "execution:read",
+    "execution:reveal",
+    "workflow:create",
+    "workflow:delete",
+    "workflow:disableRedaction",
+    "workflow:enableRedaction",
+    "workflow:execute",
+    "workflow:execute-chat",
+    "workflow:export",
+    "workflow:import",
+    "workflow:list",
+    "workflow:move",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:share",
+    "workflow:unpublish",
+    "workflow:unshare",
+    "workflow:update"
+  ],
+  "canExecute": true,
+  "connections": {
+    "Webhook CRM Sync": {
+      "main": [
+        [
+          {
+            "node": "Normalize Sync Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Sync Request": {
+      "main": [
+        [
+          {
+            "node": "Input Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute CRM Sync Engine": {
+      "main": [
+        [
+          {
+            "node": "Normalize Sync Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Input Valid?": {
+      "main": [
+        [
+          {
+            "node": "Fetch Business & CRM Provider",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Webhook Request? (Error)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Business & CRM Provider": {
+      "main": [
+        [
+          {
+            "node": "Business & CRM Enabled?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Business & CRM Enabled?": {
+      "main": [
+        [
+          {
+            "node": "Fetch Customer Record",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Skipped Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Customer Record": {
+      "main": [
+        [
+          {
+            "node": "Fetch Service Job Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Service Job Record": {
+      "main": [
+        [
+          {
+            "node": "Fetch Appointment Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Appointment Record": {
+      "main": [
+        [
+          {
+            "node": "Prepare Adapter Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Adapter Payload": {
+      "main": [
+        [
+          {
+            "node": "Route CRM Provider",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route CRM Provider": {
+      "main": [
+        [
+          {
+            "node": "Execute HubSpot Adapter",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Jobber Adapter Slot (Phase 2)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Housecall Pro Slot (Phase 2)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Unsupported CRM Provider",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute HubSpot Adapter": {
+      "main": [
+        [
+          {
+            "node": "Normalize CRM Sync Result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Capture Adapter Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize CRM Sync Result": {
+      "main": [
+        [
+          {
+            "node": "Update Customer CRM Fields?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Capture Adapter Failure": {
+      "main": [
+        [
+          {
+            "node": "Normalize CRM Sync Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Jobber Adapter Slot (Phase 2)": {
+      "main": [
+        [
+          {
+            "node": "Normalize CRM Sync Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Housecall Pro Slot (Phase 2)": {
+      "main": [
+        [
+          {
+            "node": "Normalize CRM Sync Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unsupported CRM Provider": {
+      "main": [
+        [
+          {
+            "node": "Normalize CRM Sync Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Skipped Result": {
+      "main": [
+        [
+          {
+            "node": "Log CRM Sync Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log CRM Sync Audit": {
+      "main": [
+        [
+          {
+            "node": "Shape Sync Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook Request? (Error)": {
+      "main": [
+        [
+          {
+            "node": "Respond 400 Invalid Sync Input",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return Validation Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Customer CRM Fields?": {
+      "main": [
+        [
+          {
+            "node": "Update Customer Sync Status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update Job CRM Fields?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Customer Sync Status": {
+      "main": [
+        [
+          {
+            "node": "Update Job CRM Fields?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Job CRM Fields?": {
+      "main": [
+        [
+          {
+            "node": "Update Job Sync Status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update Appointment CRM Fields?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Job Sync Status": {
+      "main": [
+        [
+          {
+            "node": "Update Appointment CRM Fields?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Appointment CRM Fields?": {
+      "main": [
+        [
+          {
+            "node": "Update Appointment Sync Status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log CRM Sync Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Appointment Sync Status": {
+      "main": [
+        [
+          {
+            "node": "Log CRM Sync Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Shape Sync Response": {
+      "main": [
+        [
+          {
+            "node": "Webhook Request?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook Request?": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 CRM Sync",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return Sync Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "362f7896-7305-4bfa-b56a-5ca762d19f1c",
+      "name": "Webhook CRM Sync",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hvac/crm-sync",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "84ea6e69-27ce-45be-8cf3-cad9e37e9da3",
+      "notes": "POST /webhook/hvac/crm-sync - Manual/retry external CRM synchronization endpoint"
+    },
+    {
+      "id": "7c9a47de-f518-4961-9f04-4892adfec484",
+      "name": "Normalize Sync Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        96
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const raw = $input.item.json.body ?? $input.item.json ?? {};\nconst clean = (v) => (v === undefined || v === null) ? '' : String(v).trim();\nconst isUuid = (v) => typeof v === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v.trim());\nconst ZERO_UUID = '00000000-0000-0000-0000-000000000000';\n\nlet is_webhook = false;\ntry { is_webhook = Boolean($('Webhook CRM Sync').isExecuted); } catch {}\n\nconst business_id = clean(raw.business_id);\nconst customer_id = isUuid(clean(raw.customer_id)) ? clean(raw.customer_id) : '';\nconst service_job_id = isUuid(clean(raw.service_job_id)) ? clean(raw.service_job_id) : '';\nconst appointment_id = isUuid(clean(raw.appointment_id)) ? clean(raw.appointment_id) : '';\nconst call_id = clean(raw.call_id);\nconst event_type = clean(raw.event_type) || 'manual_sync';\nconst source_workflow = clean(raw.source_workflow) || (is_webhook ? 'webhook' : 'subworkflow');\n\nif (!isUuid(business_id)) {\n  return { valid: false, error: 'Valid business_id UUID is required', is_webhook };\n}\nif (!customer_id && !service_job_id && !appointment_id) {\n  return { valid: false, error: 'At least one of customer_id, service_job_id, or appointment_id UUID is required', is_webhook };\n}\n\nreturn {\n  valid: true,\n  error: null,\n  is_webhook,\n  business_id,\n  event_type,\n  source_workflow,\n  call_id,\n  customer_id,\n  customer_query_id: customer_id || ZERO_UUID,\n  service_job_id,\n  job_query_id: service_job_id || ZERO_UUID,\n  appointment_id,\n  appointment_query_id: appointment_id || ZERO_UUID,\n};"
+      }
+    },
+    {
+      "id": "c2037325-1a44-4bd1-8e30-29974cd0899d",
+      "name": "Execute CRM Sync Engine",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        192
+      ],
+      "parameters": {
+        "inputSource": "workflowInputs",
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "business_id",
+              "type": "string"
+            },
+            {
+              "name": "event_type",
+              "type": "string"
+            },
+            {
+              "name": "customer_id",
+              "type": "string"
+            },
+            {
+              "name": "service_job_id",
+              "type": "string"
+            },
+            {
+              "name": "appointment_id",
+              "type": "string"
+            },
+            {
+              "name": "call_id",
+              "type": "string"
+            },
+            {
+              "name": "source_workflow",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "notes": "Called asynchronously by WF5, WF5B, WF5C, WF6, and WF8 when customer/job/appointment records change in Supabase."
+    },
+    {
+      "id": "bb28942e-ec6c-4ba6-87e0-427a3d1e66db",
+      "name": "Input Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        96
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "c-valid",
+              "leftValue": "={{ $json.valid }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "a93b56cb-7aa0-4e82-8c12-2d647caa9db1",
+      "name": "Fetch Business & CRM Provider",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        720,
+        672
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "tableId": "businesses",
+        "returnAll": false,
+        "limit": 1,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $json.business_id }}"
+            }
+          ]
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "51368878-f384-4205-8ffd-b1f76785e2b2",
+      "name": "Business & CRM Enabled?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        944,
+        672
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c-crm-on",
+              "leftValue": "={{ Boolean($json.id) && Boolean($json.crm_provider) && $json.crm_provider !== \"none\" }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "3f5161c1-4f93-491b-837e-c79ca5b46774",
+      "name": "Fetch Customer Record",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1168,
+        512
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "tableId": "customers",
+        "returnAll": false,
+        "limit": 1,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $(\"Normalize Sync Request\").item.json.customer_query_id }}"
+            }
+          ]
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "da9829bc-e426-46d9-8c56-0b8e96db2e60",
+      "name": "Fetch Service Job Record",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1392,
+        512
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "tableId": "service_jobs",
+        "returnAll": false,
+        "limit": 1,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $(\"Normalize Sync Request\").item.json.job_query_id }}"
+            }
+          ]
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "efb3c4d1-9706-486f-a0e1-1baa6c9a6b7c",
+      "name": "Fetch Appointment Record",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1616,
+        512
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "tableId": "appointments",
+        "returnAll": false,
+        "limit": 1,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $(\"Normalize Sync Request\").item.json.appointment_query_id }}"
+            }
+          ]
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "6375a2f8-2e3b-44ae-a00a-386a28fb9603",
+      "name": "Prepare Adapter Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1840,
+        512
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const req = $('Normalize Sync Request').item.json;\nconst biz = $('Fetch Business & CRM Provider').item.json || {};\nconst custRaw = $('Fetch Customer Record').item.json || {};\nconst jobRaw = $('Fetch Service Job Record').item.json || {};\nconst apptRaw = $('Fetch Appointment Record').item.json || {};\n\nconst customer = custRaw && custRaw.id ? custRaw : {};\nconst service_job = jobRaw && jobRaw.id ? jobRaw : {};\nconst appointment = apptRaw && apptRaw.id ? apptRaw : {};\n\nreturn {\n  event_type: req.event_type,\n  crm_provider: biz.crm_provider || 'none',\n  business_config: {\n    id: biz.id,\n    name: biz.name,\n    city: biz.city,\n    state: biz.state,\n    timezone: biz.timezone,\n    crm_provider: biz.crm_provider,\n    crm_config: biz.crm_config || {},\n  },\n  customer,\n  service_job,\n  appointment,\n  resolved_customer_id: customer.id || '',\n  resolved_job_id: service_job.id || '',\n  resolved_appointment_id: appointment.id || '',\n};"
+      }
+    },
+    {
+      "id": "c270daae-d35a-4925-aa7f-27175303cc5b",
+      "name": "Route CRM Provider",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        2064,
+        480
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "hubspot",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "r-hs",
+                    "leftValue": "={{ $json.crm_provider }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "hubspot"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "jobber",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "r-jobber",
+                    "leftValue": "={{ $json.crm_provider }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "jobber"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "housecall_pro",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "r-hcp",
+                    "leftValue": "={{ $json.crm_provider }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "housecall_pro"
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Unsupported"
+        }
+      }
+    },
+    {
+      "id": "a66cb2f1-5d82-48a3-b15d-75e5bacfbe0b",
+      "name": "Execute HubSpot Adapter",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        2288,
+        128
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "PoyBvDfoz7TI1XC5"
+        },
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "event_type": "={{ $json.event_type }}",
+            "business_config": "={{ $json.business_config }}",
+            "customer": "={{ $json.customer }}",
+            "service_job": "={{ $json.service_job }}",
+            "appointment": "={{ $json.appointment }}"
+          },
+          "schema": [
+            {
+              "id": "event_type",
+              "displayName": "event_type",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "business_config",
+              "displayName": "business_config",
+              "type": "object",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "customer",
+              "displayName": "customer",
+              "type": "object",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "service_job",
+              "displayName": "service_job",
+              "type": "object",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "appointment",
+              "displayName": "appointment",
+              "type": "object",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true
+            }
+          ]
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "dfbc0b67-4f3e-4fc9-9ea1-e0636d3f7305",
+      "name": "Normalize CRM Sync Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2736,
+        400
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const req = $('Normalize Sync Request').item.json;\nconst prep = $('Prepare Adapter Payload').item.json;\nconst res = $json || {};\nconst nowIso = new Date().toISOString();\n\nreturn {\n  success: Boolean(res.success),\n  crm_provider: res.crm_provider || prep.crm_provider,\n  crm_sync_status: res.crm_sync_status || (res.success ? 'synced' : 'failed'),\n  crm_contact_id: res.crm_contact_id || prep.customer?.crm_contact_id || null,\n  crm_job_id: res.crm_job_id || prep.service_job?.crm_job_id || null,\n  crm_appointment_id: res.crm_appointment_id || prep.appointment?.crm_appointment_id || null,\n  crm_last_synced_at: nowIso,\n  error_message: res.error_message || null,\n  customer_id: prep.resolved_customer_id,\n  service_job_id: prep.resolved_job_id,\n  appointment_id: prep.resolved_appointment_id,\n  is_webhook: req.is_webhook,\n  business_id: req.business_id,\n  event_type: req.event_type,\n};"
+      }
+    },
+    {
+      "id": "7f8e266d-1487-44ad-a21a-8dca7f616d28",
+      "name": "Capture Adapter Failure",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2512,
+        224
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e-ok",
+              "name": "success",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "e-prov",
+              "name": "crm_provider",
+              "value": "={{ $(\"Prepare Adapter Payload\").item.json.crm_provider }}",
+              "type": "string"
+            },
+            {
+              "id": "e-st",
+              "name": "crm_sync_status",
+              "value": "failed",
+              "type": "string"
+            },
+            {
+              "id": "e-err",
+              "name": "error_message",
+              "value": "={{ $json.error?.message || $json.message || \"CRM adapter execution failed\" }}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "986d58fa-de9d-4cad-a8a6-744091bd9418",
+      "name": "Jobber Adapter Slot (Phase 2)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2512,
+        416
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "j-ok",
+              "name": "success",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "j-prov",
+              "name": "crm_provider",
+              "value": "jobber",
+              "type": "string"
+            },
+            {
+              "id": "j-st",
+              "name": "crm_sync_status",
+              "value": "failed",
+              "type": "string"
+            },
+            {
+              "id": "j-err",
+              "name": "error_message",
+              "value": "Jobber modular adapter slot ready â€” add Jobber OAuth2 credential and sub-workflow to activate.",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "140e9f1f-2700-477d-b5f2-ade34f181cca",
+      "name": "Housecall Pro Slot (Phase 2)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2512,
+        608
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "h-ok",
+              "name": "success",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "h-prov",
+              "name": "crm_provider",
+              "value": "housecall_pro",
+              "type": "string"
+            },
+            {
+              "id": "h-st",
+              "name": "crm_sync_status",
+              "value": "failed",
+              "type": "string"
+            },
+            {
+              "id": "h-err",
+              "name": "error_message",
+              "value": "Housecall Pro modular adapter slot ready â€” add Housecall Pro credential and sub-workflow to activate.",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "56717579-8ae4-430d-ac14-1abb421a5b0d",
+      "name": "Unsupported CRM Provider",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2512,
+        800
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "u-ok",
+              "name": "success",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "u-prov",
+              "name": "crm_provider",
+              "value": "={{ $json.crm_provider || \"unknown\" }}",
+              "type": "string"
+            },
+            {
+              "id": "u-st",
+              "name": "crm_sync_status",
+              "value": "failed",
+              "type": "string"
+            },
+            {
+              "id": "u-err",
+              "name": "error_message",
+              "value": "={{ \"Unsupported crm_provider: \" + ($json.crm_provider || \"none\") }}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "87022eab-fe94-4270-9723-10454e08ac9b",
+      "name": "Prepare Skipped Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4080,
+        944
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const req = $('Normalize Sync Request').item.json;\nreturn {\n  success: true,\n  crm_provider: $json.crm_provider || 'none',\n  crm_sync_status: 'skipped',\n  crm_contact_id: null,\n  crm_job_id: null,\n  crm_appointment_id: null,\n  error_message: $json.id ? 'CRM integration disabled (crm_provider=none)' : 'Business not found',\n  customer_id: '',\n  service_job_id: '',\n  appointment_id: '',\n  is_webhook: req.is_webhook,\n  business_id: $json.id ? req.business_id : null,\n  event_type: req.event_type,\n};"
+      }
+    },
+    {
+      "id": "09102cfa-7d2c-495b-a12f-4d7bb6ae1013",
+      "name": "Log CRM Sync Audit",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        4304,
+        464
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "create",
+        "tableId": "api_requests",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "business_id",
+              "fieldValue": "={{ $(\"Normalize CRM Sync Result\").isExecuted ? $(\"Normalize CRM Sync Result\").item.json.business_id : $(\"Prepare Skipped Result\").item.json.business_id }}"
+            },
+            {
+              "fieldId": "workflow_name",
+              "fieldValue": "HVAC Demo - CRM Synchronization Engine"
+            },
+            {
+              "fieldId": "endpoint",
+              "fieldValue": "={{ \"crm-sync/\" + ($(\"Normalize CRM Sync Result\").isExecuted ? $(\"Normalize CRM Sync Result\").item.json.crm_provider : $(\"Prepare Skipped Result\").item.json.crm_provider) }}"
+            },
+            {
+              "fieldId": "http_method",
+              "fieldValue": "={{ $(\"Normalize Sync Request\").item.json.is_webhook ? \"POST\" : \"SUBWORKFLOW\" }}"
+            },
+            {
+              "fieldId": "status_code",
+              "fieldValue": "={{ ($(\"Normalize CRM Sync Result\").isExecuted ? $(\"Normalize CRM Sync Result\").item.json.success : $(\"Prepare Skipped Result\").item.json.success) ? 200 : 502 }}"
+            },
+            {
+              "fieldId": "request_payload",
+              "fieldValue": "={{ { event_type: $(\"Normalize Sync Request\").item.json.event_type, customer_id: $(\"Normalize Sync Request\").item.json.customer_id || null, service_job_id: $(\"Normalize Sync Request\").item.json.service_job_id || null, appointment_id: $(\"Normalize Sync Request\").item.json.appointment_id || null } }}"
+            },
+            {
+              "fieldId": "response_payload",
+              "fieldValue": "={{ $(\"Normalize CRM Sync Result\").isExecuted ? { crm_sync_status: $(\"Normalize CRM Sync Result\").item.json.crm_sync_status, crm_contact_id: $(\"Normalize CRM Sync Result\").item.json.crm_contact_id, crm_job_id: $(\"Normalize CRM Sync Result\").item.json.crm_job_id, crm_appointment_id: $(\"Normalize CRM Sync Result\").item.json.crm_appointment_id } : { crm_sync_status: \"skipped\" } }}"
+            },
+            {
+              "fieldId": "error_message",
+              "fieldValue": "={{ $(\"Normalize CRM Sync Result\").isExecuted ? $(\"Normalize CRM Sync Result\").item.json.error_message : $(\"Prepare Skipped Result\").item.json.error_message }}"
+            }
+          ]
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "2ccf19b6-5a52-4cc3-b95e-0f4940d9c458",
+      "name": "Webhook Request? (Error)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        832,
+        192
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "c-wh-err",
+              "leftValue": "={{ $json.is_webhook }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "123971d0-82af-40c5-9764-f0a86fb4bd3c",
+      "name": "Respond 400 Invalid Sync Input",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1200,
+        96
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { success: false, error: $json.error || \"Invalid sync request\" } }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "367a26a4-6987-46aa-96e6-61351a8b9bac",
+      "name": "Return Validation Error",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1200,
+        288
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "r-ok",
+              "name": "success",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "r-st",
+              "name": "crm_sync_status",
+              "value": "failed",
+              "type": "string"
+            },
+            {
+              "id": "r-err",
+              "name": "error_message",
+              "value": "={{ $json.error || \"Invalid input\" }}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "87c3cf6e-31e7-45b2-baa6-c71263ff3e68",
+      "name": "Update Customer CRM Fields?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2960,
+        400
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c-upd-cust",
+              "leftValue": "={{ $json.customer_id }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "d9dc611d-ddac-407d-a1ac-afd3607d0a7a",
+      "name": "Update Customer Sync Status",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        3184,
+        320
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "tableId": "customers",
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $(\"Normalize CRM Sync Result\").item.json.customer_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "crm_provider",
+              "fieldValue": "={{ $(\"Normalize CRM Sync Result\").item.json.crm_provider }}"
+            },
+            {
+              "fieldId": "crm_contact_id",
+              "fieldValue": "={{ $(\"Normalize CRM Sync Result\").item.json.crm_contact_id }}"
+            },
+            {
+              "fieldId": "crm_sync_status",
+              "fieldValue": "={{ $(\"Normalize CRM Sync Result\").item.json.crm_sync_status }}"
+            },
+            {
+              "fieldId": "crm_last_synced_at",
+              "fieldValue": "={{ $(\"Normalize CRM Sync Result\").item.json.crm_last_synced_at }}"
+            },
+            {
+              "fieldId": "crm_sync_error",
+              "fieldValue": "={{ $(\"Normalize CRM Sync Result\").item.json.error_message }}"
+            }
+          ]
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "67c396a4-8f8b-41d8-a19f-8111fa72b9b2",
+      "name": "Update Job CRM Fields?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        3408,
+        400
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c-upd-job",
+              "leftValue": "={{ $(\"Normalize CRM Sync Result\").item.json.service_job_id }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "b32578a3-7165-403f-9b2f-5b78a383544a",
+      "name": "Update Job Sync Status",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        3632,
+        320
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "tableId": "service_jobs",
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $(\"Normalize CRM Sync Result\").item.json.service_job_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "crm_provider",
+              "fieldValue": "={{ $(\"Normalize CRM Sync Result\").item.json.crm_provider }}"
+            },
+            {
+              "fieldId": "crm_job_id",
+              "fieldValue": "={{ $(\"Normalize CRM Sync Result\").item.json.crm_job_id }}"
+            },
+            {
+              "fieldId": "crm_sync_status",
+              "fieldValue": "={{ $(\"Normalize CRM Sync Result\").item.json.crm_sync_status }}"
+            },
+            {
+              "fieldId": "crm_last_synced_at",
+              "fieldValue": "={{ $(\"Normalize CRM Sync Result\").item.json.crm_last_synced_at }}"
+            },
+            {
+              "fieldId": "crm_sync_error",
+              "fieldValue": "={{ $(\"Normalize CRM Sync Result\").item.json.error_message }}"
+            }
+          ]
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "9ebf65a2-a862-4ae5-8dd2-e51de183897a",
+      "name": "Update Appointment CRM Fields?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        3856,
+        400
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c-upd-appt",
+              "leftValue": "={{ $(\"Normalize CRM Sync Result\").item.json.appointment_id }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "68dfd77c-b381-4bbc-aecc-188288fe45a9",
+      "name": "Update Appointment Sync Status",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        4080,
+        320
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "tableId": "appointments",
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $(\"Normalize CRM Sync Result\").item.json.appointment_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "crm_provider",
+              "fieldValue": "={{ $(\"Normalize CRM Sync Result\").item.json.crm_provider }}"
+            },
+            {
+              "fieldId": "crm_appointment_id",
+              "fieldValue": "={{ $(\"Normalize CRM Sync Result\").item.json.crm_appointment_id }}"
+            },
+            {
+              "fieldId": "crm_sync_status",
+              "fieldValue": "={{ $(\"Normalize CRM Sync Result\").item.json.crm_sync_status }}"
+            },
+            {
+              "fieldId": "crm_last_synced_at",
+              "fieldValue": "={{ $(\"Normalize CRM Sync Result\").item.json.crm_last_synced_at }}"
+            },
+            {
+              "fieldId": "crm_sync_error",
+              "fieldValue": "={{ $(\"Normalize CRM Sync Result\").item.json.error_message }}"
+            }
+          ]
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "bbe324d0-1d69-4e8a-991d-a85baeba554d",
+      "name": "Shape Sync Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4528,
+        464
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const state = $('Normalize CRM Sync Result').isExecuted\n  ? $('Normalize CRM Sync Result').item.json\n  : $('Prepare Skipped Result').item.json;\nreturn {\n  success: state.success,\n  business_id: state.business_id,\n  event_type: state.event_type,\n  crm_provider: state.crm_provider,\n  crm_sync_status: state.crm_sync_status,\n  crm_contact_id: state.crm_contact_id,\n  crm_job_id: state.crm_job_id,\n  crm_appointment_id: state.crm_appointment_id,\n  crm_last_synced_at: state.crm_last_synced_at || null,\n  error_message: state.error_message || null,\n  is_webhook: state.is_webhook,\n};"
+      }
+    },
+    {
+      "id": "ce3ac541-b20f-4697-b9cb-32b3d88f4504",
+      "name": "Webhook Request?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        4752,
+        464
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "c-wh-ok",
+              "leftValue": "={{ $json.is_webhook }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "e79dace8-380c-4308-a8a8-f5e7f03df06a",
+      "name": "Respond 200 CRM Sync",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        4976,
+        368
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { success: $json.success, business_id: $json.business_id, event_type: $json.event_type, crm_provider: $json.crm_provider, crm_sync_status: $json.crm_sync_status, crm_contact_id: $json.crm_contact_id, crm_job_id: $json.crm_job_id, crm_appointment_id: $json.crm_appointment_id, crm_last_synced_at: $json.crm_last_synced_at, error_message: $json.error_message } }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "6c28c001-bd3c-43ea-87a9-13540f2a6278",
+      "name": "Return Sync Result",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4976,
+        560
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": []
+        }
+      }
+    }
+  ],
+  "nodeGroups": [
+    {
+      "id": "4101843d-3ac5-49ef-8d07-c89813e12ce5",
+      "name": "CRM Routing, Execution & Supabase Sync State",
+      "nodeNames": [
+        "Fetch Business & CRM Provider",
+        "Business & CRM Enabled?",
+        "Prepare Skipped Result",
+        "Fetch Customer Record",
+        "Fetch Service Job Record",
+        "Fetch Appointment Record",
+        "Prepare Adapter Payload",
+        "Route CRM Provider",
+        "Execute HubSpot Adapter",
+        "Capture Adapter Failure",
+        "Jobber Adapter Slot (Phase 2)",
+        "Housecall Pro Slot (Phase 2)",
+        "Unsupported CRM Provider",
+        "Normalize CRM Sync Result",
+        "Update Customer CRM Fields?",
+        "Update Customer Sync Status",
+        "Update Job CRM Fields?",
+        "Update Job Sync Status",
+        "Update Appointment CRM Fields?",
+        "Update Appointment Sync Status",
+        "Log CRM Sync Audit",
+        "Shape Sync Response",
+        "Webhook Request?",
+        "Respond 200 CRM Sync",
+        "Return Sync Result"
+      ],
+      "description": "Loads business CRM config, routes to modular adapter, and persists CRM IDs & sync status"
+    },
+    {
+      "id": "9df7240c-db8f-4002-a9eb-0d2a4872a99d",
+      "name": "Validation Error Response",
+      "nodeNames": [
+        "Webhook Request? (Error)",
+        "Respond 400 Invalid Sync Input",
+        "Return Validation Error"
+      ],
+      "description": "Routes invalid sync inputs to Webhook 400 or sub-workflow error object"
+    }
+  ],
+  "activeVersion": {
+    "sameAsDraft": true
+  },
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}

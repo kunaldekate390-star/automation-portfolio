@@ -1,0 +1,349 @@
+{
+  "id": "k7mQLSdIHiEW6xUg",
+  "name": "HVAC Demo - Vapi Server Event Bridge",
+  "active": true,
+  "publicationStatus": {
+    "status": "published",
+    "versionId": "f1cd2c9f-d181-4c50-a54e-d4fc9b2fa562",
+    "liveVersionId": "f1cd2c9f-d181-4c50-a54e-d4fc9b2fa562",
+    "pendingVersionId": null,
+    "triggers": [
+      {
+        "nodeId": "59232474-7421-40ab-a419-d1105894cbf6",
+        "status": "activated",
+        "errorMessage": null
+      }
+    ],
+    "errorMessage": null
+  },
+  "isArchived": false,
+  "versionId": "f1cd2c9f-d181-4c50-a54e-d4fc9b2fa562",
+  "activeVersionId": "f1cd2c9f-d181-4c50-a54e-d4fc9b2fa562",
+  "triggerCount": 1,
+  "nodeCount": 8,
+  "createdAt": "2026-12-14T13:22:29.282Z",
+  "updatedAt": "2026-12-14T13:22:54.920Z",
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "V71V7RSIhXwY1mUx",
+    "availableInMCP": true
+  },
+  "tags": [],
+  "parentFolderId": null,
+  "description": "Translates Vapi server webhooks (status-update, end-of-call-report) into WF1 inbound and WF8 after-call payloads without modifying existing core workflows.",
+  "scopes": [
+    "execution:delete",
+    "execution:list",
+    "execution:read",
+    "execution:reveal",
+    "workflow:create",
+    "workflow:delete",
+    "workflow:disableRedaction",
+    "workflow:enableRedaction",
+    "workflow:execute",
+    "workflow:execute-chat",
+    "workflow:export",
+    "workflow:import",
+    "workflow:list",
+    "workflow:move",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:share",
+    "workflow:unpublish",
+    "workflow:unshare",
+    "workflow:update"
+  ],
+  "canExecute": true,
+  "connections": {
+    "Webhook Vapi Server Events": {
+      "main": [
+        [
+          {
+            "node": "Parse Vapi Server Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Vapi Server Event": {
+      "main": [
+        [
+          {
+            "node": "Route Vapi Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Vapi Event": {
+      "main": [
+        [
+          {
+            "node": "Call WF1 Inbound Processor",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Call WF8 After-Call Processor",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 200 Ignored Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call WF1 Inbound Processor": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 Inbound OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call WF8 After-Call Processor": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 After-Call OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "59232474-7421-40ab-a419-d1105894cbf6",
+      "name": "Webhook Vapi Server Events",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hvac/vapi-events",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "9d39faf4-1345-458b-8ae0-00043cf7eb44"
+    },
+    {
+      "id": "e57e40b4-8028-42eb-8160-ca655b4f3911",
+      "name": "Parse Vapi Server Event",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        272,
+        320
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const raw = $input.item.json.body ?? $input.item.json ?? {};\nconst msg = (raw.message && typeof raw.message === 'object') ? raw.message : raw;\nconst clean = (v) => (v === undefined || v === null) ? '' : String(v).trim();\nconst isUuid = (v) => typeof v === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v.trim());\n\nconst eventType = clean(msg.type) || 'unknown';\nconst callObj = (msg.call && typeof msg.call === 'object') ? msg.call : {};\nconst vapiCallId = clean(callObj.id);\nconst callStatus = clean(msg.status || callObj.status).toLowerCase();\nconst rawPhone = clean(msg.customer?.number || callObj.customer?.number);\nconst callerPhone = rawPhone || 'web-caller';\n\nconst varBiz = clean(callObj.assistantOverrides?.variableValues?.business_id || msg.assistant?.metadata?.business_id);\nconst businessId = isUuid(varBiz) ? varBiz : '11111111-1111-4111-8111-111111111101';\n\nconst artifact = (msg.artifact && typeof msg.artifact === 'object') ? msg.artifact : {};\nconst analysis = (msg.analysis && typeof msg.analysis === 'object') ? msg.analysis : {};\nconst structured = (analysis.structuredData && typeof analysis.structuredData === 'object') ? analysis.structuredData : {};\n\nlet transcript = clean(artifact.transcript || msg.transcript);\nif (!transcript && Array.isArray(artifact.messages)) {\n  transcript = artifact.messages\n    .map((m) => {\n      const role = clean(m.role || 'speaker');\n      const text = clean(m.message || m.content);\n      return text ? (role + ': ' + text) : '';\n    })\n    .filter(Boolean)\n    .join('\\n');\n}\n\nconst summary = clean(analysis.summary || msg.summary);\n\nlet route = 'ignore';\nif (eventType === 'status-update' && callStatus === 'in-progress' && vapiCallId) {\n  route = 'inbound';\n} else if (eventType === 'end-of-call-report' && vapiCallId && (transcript || summary)) {\n  route = 'after_call';\n}\n\nreturn {\n  route,\n  event_type: eventType,\n  call_status: callStatus,\n  business_id: businessId,\n  external_call_id: vapiCallId,\n  caller_phone: callerPhone,\n  transcript,\n  summary,\n  caller_name: clean(structured.customer_name || msg.customer?.name || callObj.customer?.name),\n  caller_email: clean(structured.customer_email),\n  service_address: clean(structured.service_address),\n  zip_code: clean(structured.zip_code),\n  service_type: clean(structured.service_type),\n  urgency: clean(structured.urgency),\n  language: clean(structured.language),\n  booking_outcome: clean(structured.booking_outcome),\n  ended_at: clean(msg.endedAt || callObj.endedAt) || new Date().toISOString(),\n  ended_reason: clean(msg.endedReason || callObj.endedReason),\n};"
+      }
+    },
+    {
+      "id": "476654af-19d5-4450-a67c-dfc498399724",
+      "name": "Route Vapi Event",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        496,
+        304
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "inbound",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c-in",
+                    "leftValue": "={{ $json.route }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "inbound"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "after_call",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c-ac",
+                    "leftValue": "={{ $json.route }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "after_call"
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Ignore"
+        }
+      }
+    },
+    {
+      "id": "f1f1e3b0-9743-44b1-824e-df1850d72cc4",
+      "name": "Call WF1 Inbound Processor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        720,
+        128
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://your-n8n-instance.example.com/webhook/hvac/inbound",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { business_id: $json.business_id, call_id: $json.external_call_id, caller_phone: $json.caller_phone, caller_name: $json.caller_name, conversation_status: \"in_progress\" } }}",
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "e3eb6bc6-f648-4bd0-8b1d-d5a3e453d486",
+      "name": "Respond 200 Inbound OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        944,
+        128
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { received: true, routed: \"inbound\" } }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "dcb71750-d0c4-4bdb-a698-8c811fa46999",
+      "name": "Call WF8 After-Call Processor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        720,
+        320
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://your-n8n-instance.example.com/webhook/hvac/after-call",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { business_id: $json.business_id, external_call_id: $json.external_call_id, caller_phone: $json.caller_phone, caller_name: $json.caller_name, caller_email: $json.caller_email, service_address: $json.service_address, zip_code: $json.zip_code, service_type: $json.service_type, urgency: $json.urgency, language: $json.language, booking_outcome: $json.booking_outcome, transcript: $json.transcript, summary: $json.summary, ended_at: $json.ended_at } }}",
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "b91b18d4-6f48-495c-b967-b28df4ea00e2",
+      "name": "Respond 200 After-Call OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        944,
+        320
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { received: true, routed: \"after_call\" } }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "497607eb-4063-44bc-886e-70dbfdd6d561",
+      "name": "Respond 200 Ignored Event",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        720,
+        512
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { received: true, routed: \"ignored\" } }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    }
+  ],
+  "nodeGroups": [
+    {
+      "id": "c24210b5-2d13-414d-9f74-2f82badfbcfb",
+      "name": "Vapi Event Parsing & Dispatch",
+      "nodeNames": [
+        "Parse Vapi Server Event",
+        "Route Vapi Event",
+        "Call WF1 Inbound Processor",
+        "Call WF8 After-Call Processor",
+        "Respond 200 Inbound OK",
+        "Respond 200 After-Call OK",
+        "Respond 200 Ignored Event"
+      ],
+      "description": "Normalizes Vapi status-update & end-of-call-report events and routes them to WF1/WF8"
+    }
+  ],
+  "activeVersion": {
+    "sameAsDraft": true
+  },
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}

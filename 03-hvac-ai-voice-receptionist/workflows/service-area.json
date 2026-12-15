@@ -1,0 +1,388 @@
+{
+  "id": "dlEJOjVPasd6Iv5D",
+  "name": "HVAC – WF3 Service Area Validation",
+  "active": true,
+  "publicationStatus": {
+    "status": "published",
+    "versionId": "ec1fa14d-5653-4c7e-a000-2206756200a3",
+    "liveVersionId": "ec1fa14d-5653-4c7e-a000-2206756200a3",
+    "pendingVersionId": null,
+    "triggers": [
+      {
+        "nodeId": "addb4d1f-8c18-4de7-b1c7-c86d5d4dfde3",
+        "status": "activated",
+        "errorMessage": null
+      }
+    ],
+    "errorMessage": null
+  },
+  "isArchived": false,
+  "versionId": "ec1fa14d-5653-4c7e-a000-2206756200a3",
+  "activeVersionId": "ec1fa14d-5653-4c7e-a000-2206756200a3",
+  "triggerCount": 1,
+  "nodeCount": 10,
+  "createdAt": "2026-12-13T15:42:49.133Z",
+  "updatedAt": "2026-12-13T16:46:44.270Z",
+  "settings": {
+    "timezone": "America/Chicago",
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "errorWorkflow": "V71V7RSIhXwY1mUx"
+  },
+  "tags": [],
+  "parentFolderId": null,
+  "description": "POST /webhook/hvac/check-service-area â€” Validates ZIP code and service availability against the tenant businesses table in Supabase.",
+  "scopes": [
+    "execution:delete",
+    "execution:list",
+    "execution:read",
+    "execution:reveal",
+    "workflow:create",
+    "workflow:delete",
+    "workflow:disableRedaction",
+    "workflow:enableRedaction",
+    "workflow:execute",
+    "workflow:execute-chat",
+    "workflow:export",
+    "workflow:import",
+    "workflow:list",
+    "workflow:move",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:share",
+    "workflow:unpublish",
+    "workflow:unshare",
+    "workflow:update"
+  ],
+  "canExecute": true,
+  "connections": {
+    "Webhook Check Service Area": {
+      "main": [
+        [
+          {
+            "node": "Validate & Normalize Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate & Normalize Input": {
+      "main": [
+        [
+          {
+            "node": "Input Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Input Valid?": {
+      "main": [
+        [
+          {
+            "node": "Fetch Business Config",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 400 Bad Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Business Config": {
+      "main": [
+        [
+          {
+            "node": "Business Found?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 500 Database Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Business Found?": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 Service Area",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 404 Business Not Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "addb4d1f-8c18-4de7-b1c7-c86d5d4dfde3",
+      "name": "Webhook Check Service Area",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        96
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hvac/check-service-area",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "1c533d2e-b5cf-4338-95d2-4f979a51b92d"
+    },
+    {
+      "id": "52846d6c-5fcd-4b84-9416-7c48c9e59893",
+      "name": "Validate & Normalize Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        96
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "val-res",
+              "name": "validation",
+              "type": "object",
+              "value": "={{ (() => {\n  const b = ($json.body && typeof $json.body === 'object') ? $json.body : $json;\n  const errors = [];\n  const businessId = typeof b.business_id === 'string' ? b.business_id.trim() : '';\n  const rawZip = typeof b.customer_zip === 'string' ? b.customer_zip.trim() : (typeof b.zip_code === 'string' ? b.zip_code.trim() : '');\n  const zipMatch = rawZip.match(/\\d{5}/);\n  const normalizedZip = zipMatch ? zipMatch[0] : '';\n  const rawService = typeof b.service_type === 'string' ? b.service_type.trim() : '';\n  const normalizedService = rawService.toLowerCase().replace(/[\\s-]+/g, '_');\n  if (!businessId) errors.push({ field: 'business_id', message: 'Missing required field \"business_id\"' });\n  else if (!/^[0-9a-fA-F-]{36}$/.test(businessId)) errors.push({ field: 'business_id', message: 'Expected UUID string for \"business_id\"' });\n  if (!rawZip) errors.push({ field: 'customer_zip', message: 'Missing required field \"customer_zip\"' });\n  else if (!normalizedZip) errors.push({ field: 'customer_zip', message: 'Expected a 5-digit US ZIP code for \"customer_zip\"' });\n  const details = {};\n  for (let i = 0; i < errors.length; i++) { details[errors[i].field] = errors[i].message; }\n  return {\n    valid: errors.length === 0,\n    message: errors.length ? ('Validation failed: ' + errors.map(e => e.message).join('; ')) : null,\n    details,\n    business_id: businessId,\n    customer_zip: normalizedZip,\n    service_type: normalizedService\n  };\n})() }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "f2bc8952-e50d-4709-b966-d853eda7f3c8",
+      "name": "Input Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        96
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.validation.valid }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "24e1301c-b747-461c-accb-a55847b3bf5d",
+      "name": "Fetch Business Config",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        720,
+        320
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "authentication": "secretKey",
+        "tableId": "businesses",
+        "returnAll": false,
+        "limit": 1,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $('Validate & Normalize Input').item.json.validation.business_id }}"
+            },
+            {
+              "keyName": "active",
+              "condition": "is",
+              "keyValue": "true"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "83b8a657-74a4-42e5-8cf8-58b753ce767c",
+      "name": "Business Found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        944,
+        224
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.id }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              },
+              "rightValue": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "a137ae2a-e4ac-481d-950d-f9fb538b8719",
+      "name": "Respond 200 Service Area",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1168,
+        128
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ (() => {\n  const v = $(\"Validate & Normalize Input\").first().json.validation;\n  const biz = $(\"Fetch Business Config\").first().json;\n  const zips = Array.isArray(biz.service_area_zips) ? biz.service_area_zips : [];\n  const covered = zips.indexOf(v.customer_zip) !== -1;\n  const services = Array.isArray(biz.services) ? biz.services : [];\n  let matchedService = null;\n  if (v.service_type) {\n    matchedService = services.find(s =>\n      (s.code && s.code.toLowerCase() === v.service_type) ||\n      (s.name && s.name.toLowerCase().replace(/[\\s-]+/g, '_') === v.service_type)\n    ) || null;\n  }\n  const serviceAvailable = v.service_type ? Boolean(matchedService) : true;\n  const eligible = covered && serviceAvailable;\n  let message = '';\n  if (!covered) {\n    message = 'ZIP code ' + v.customer_zip + ' is outside the ' + biz.name + ' service area.';\n  } else if (v.service_type && !matchedService) {\n    message = 'ZIP code ' + v.customer_zip + ' is covered, but service \"' + v.service_type + '\" is not offered by ' + biz.name + '.';\n  } else {\n    message = 'ZIP code ' + v.customer_zip + ' is within the ' + biz.name + ' service area.';\n  }\n  return {\n    ok: true,\n    business_id: biz.id,\n    business_name: biz.name,\n    timezone: biz.timezone,\n    customer_zip: v.customer_zip,\n    covered,\n    service_type: v.service_type || null,\n    service_available: serviceAvailable,\n    eligible,\n    service_details: matchedService,\n    available_services: services.map(s => s.code),\n    message\n  };\n})() }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "95fd5f27-8e8a-4d1a-a57b-011b43cd1af1",
+      "name": "Respond 404 Business Not Found",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1168,
+        320
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: \"business_not_found\", message: \"Active business configuration not found for business_id\", business_id: $(\"Validate & Normalize Input\").item.json.validation.business_id } }}",
+        "options": {
+          "responseCode": 404
+        }
+      }
+    },
+    {
+      "id": "4139f545-b5a9-4d17-a3b6-2d6976ee3e4c",
+      "name": "Respond 500 Database Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        944,
+        416
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: \"database_error\", message: $json.error?.message ?? $json.message ?? \"Supabase service-area lookup failed\" } }}",
+        "options": {
+          "responseCode": 500
+        }
+      }
+    },
+    {
+      "id": "fc1d4a2f-a19e-46c2-864a-82dd57e64ad1",
+      "name": "Respond 400 Bad Request",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        832,
+        192
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: \"validation_error\", message: $(\"Validate & Normalize Input\").item.json.validation.message, details: $(\"Validate & Normalize Input\").item.json.validation.details } }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "8ab081c2-294c-4e2d-8bf9-6b10e1fd6b6c",
+      "name": "Sticky Note 35e63306",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        192,
+        0
+      ],
+      "parameters": {
+        "content": "### WF3: Service Area Validation\nPOST /webhook/hvac/check-service-area\nChecks ZIP eligibility and service availability from Supabase businesses table.",
+        "color": 4,
+        "width": 656,
+        "height": 448
+      }
+    }
+  ],
+  "nodeGroups": [
+    {
+      "id": "d82bd70a-acc9-4121-9556-b529b797155c",
+      "name": "Evaluate Eligibility",
+      "nodeNames": [
+        "Fetch Business Config",
+        "Business Found?",
+        "Respond 404 Business Not Found",
+        "Respond 200 Service Area",
+        "Respond 500 Database Error"
+      ],
+      "description": "Loads tenant ZIPs and services from Supabase and returns eligibility JSON"
+    }
+  ],
+  "activeVersion": {
+    "sameAsDraft": true
+  },
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}

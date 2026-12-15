@@ -1,0 +1,6 @@
+{
+  "business_id": "99999999-9999-4999-8999-999999999999",
+  "customer_id": "b5e7bed6-d334-4eec-81bf-e36977c6670f",
+  "event_type": "manual_sync_unknown_business",
+  "source_workflow": "test-suite"
+}
