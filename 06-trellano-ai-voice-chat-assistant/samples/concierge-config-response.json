@@ -1,0 +1,28 @@
+{
+  "configured": true,
+  "textModel": "gemini-4-hydrogen",
+  "fallbackModels": [
+    "gemini-3.1-flash-lite",
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite"
+  ],
+  "voiceMode": "deepgram_voice_agent",
+  "voiceConfigured": true,
+  "voiceWsPath": "/api/concierge/voice/ws",
+  "voiceLlmModel": "gemini-2.5-flash",
+  "streamingSupported": false,
+  "booking": {
+    "bookingMode": "production",
+    "bookingEnabled": true,
+    "productionBookingEnabled": true,
+    "availabilityConfigured": true,
+    "availabilitySource": "google_calendar",
+    "consultationDurationMinutes": 30,
+    "businessTimezone": "Google Calendar (auto)",
+    "minimumNoticeHours": 4,
+    "maxBookingHorizonDays": 21,
+    "bufferMinutes": 15
+  },
+  "assistantName": "Trellano AI Assistant",
+  "brandName": "TRELLANO AI SOLUTIONS"
+}

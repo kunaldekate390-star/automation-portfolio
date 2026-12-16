@@ -1,0 +1,60 @@
+{
+  "faqs": [
+    {
+      "id": "what-does-trellano-do",
+      "category": "Overview",
+      "question": "What does TRELLANO AI SOLUTIONS do?",
+      "answer": "Trellano designs and builds custom AI-powered workflows specifically for HVAC, plumbing, and home-service contractors. Our systems answer inbound phone calls, triage emergencies, book appointments into dispatch software, respond to new web leads in seconds, and re-engage dormant unbooked estimates without adding office overhead.",
+      "keywords": ["overview", "about", "what do you do", "services", "hvac", "plumbing"]
+    },
+    {
+      "id": "target-businesses",
+      "category": "Overview",
+      "question": "Which businesses are these solutions designed for?",
+      "answer": "Our systems are built primarily for US residential and commercial HVAC companies, plumbing contractors, electrical service providers, and roofing or restoration businesses—especially operators running 2 to 25+ service trucks where office teams get swamped during morning rushes, extreme weather, or after 5:00 PM.",
+      "keywords": ["who", "businesses", "trucks", "fleet", "hvac", "plumbing", "electrical"]
+    },
+    {
+      "id": "after-hours-calls",
+      "category": "Receptionist",
+      "question": "Can the AI receptionist handle calls after business hours and weekends?",
+      "answer": "Yes. After-hours and weekend call handling is one of our core deployments. Instead of sending callers to unmonitored voicemail or expensive note-taking call centers, the AI answers immediately, triages emergencies like burst pipes or no-heat situations, quotes approved emergency rates, and alerts your on-call technician.",
+      "keywords": ["after-hours", "weekend", "night", "emergency", "voicemail", "24/7", "receptionist"]
+    },
+    {
+      "id": "human-transfer",
+      "category": "Receptionist",
+      "question": "Can it transfer a caller to a human?",
+      "answer": "Yes. You define the exact escalation triggers. Whenever a caller asks for an owner or manager, mentions billing or legal urgency, or requests a human operator, the system initiates a live transfer to your designated supervisor or office phone number.",
+      "keywords": ["transfer", "human", "manager", "escalate", "live staff"]
+    },
+    {
+      "id": "lead-reactivation-how",
+      "category": "Reactivation",
+      "question": "How does lead reactivation work?",
+      "answer": "Lead reactivation scans past CRM quotes and unbooked estimates (typically 14 to 90 days old) and sends personalized, TCPA-compliant daytime outreach referencing the proposed job. Interested replies are qualified and moved directly toward booking.",
+      "keywords": ["reactivation", "old quotes", "estimates", "dormant", "tcpa", "sms", "follow-up"]
+    },
+    {
+      "id": "speed-to-lead-how",
+      "category": "Speed-to-Lead",
+      "question": "What does speed-to-lead mean?",
+      "answer": "Speed-to-lead measures how fast your team responds after a homeowner submits a web form, Google Local Services Ad, or quote directory inquiry. Trellano initiates outreach within 45 seconds so you engage homeowners before competitors call back.",
+      "keywords": ["speed-to-lead", "web leads", "ads", "lsa", "45 seconds", "response time"]
+    },
+    {
+      "id": "crm-integrations",
+      "category": "Integrations",
+      "question": "Can these workflows work with our existing CRM, calendar, and phone number?",
+      "answer": "Yes. Workflows integrate with ServiceTitan, Housecall Pro, Jobber, FieldEdge, Google Calendar, and Outlook, and connect via carrier forwarding or Ring-2 overflow so homeowners keep calling your existing business phone number.",
+      "keywords": ["servicetitan", "housecall pro", "jobber", "fieldedge", "crm", "google calendar", "outlook", "phone number"]
+    },
+    {
+      "id": "implementation-timeline",
+      "category": "Implementation",
+      "question": "How long does implementation take and how are edge cases handled?",
+      "answer": "Typical implementation takes 1 to 3 weeks depending on phone lines, rules, and CRM integration depth, with sandbox testing before going live. If a caller presents an ambiguous or commercial tender outside your rules, the AI captures callback details and alerts your staff rather than guessing.",
+      "keywords": ["timeline", "weeks", "implementation", "onboarding", "sandbox", "fallback", "commercial"]
+    }
+  ]
+}

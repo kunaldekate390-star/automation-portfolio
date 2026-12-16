@@ -1,0 +1,47 @@
+{
+  "qualificationFields": [
+    {
+      "key": "trade",
+      "label": "Trade / Industry",
+      "promptGuidance": "Ask whether they operate HVAC, plumbing, both, or another home-service trade.",
+      "allowedValues": ["hvac", "plumbing", "both", "electrical", "other"]
+    },
+    {
+      "key": "truckCount",
+      "label": "Fleet Size (Trucks / Vans)",
+      "promptGuidance": "Ask roughly how many active service trucks or vans they run (e.g., 2-4, 5-12, 12-20, 20+)."
+    },
+    {
+      "key": "primaryBottleneck",
+      "label": "Primary Operational Bottleneck",
+      "promptGuidance": "Identify whether their top priority is missed/after-hours calls, slow web lead response, or dormant unbooked estimates."
+    },
+    {
+      "key": "crmSystem",
+      "label": "Current Field Software / CRM",
+      "promptGuidance": "Ask which dispatch software or calendar they currently use (ServiceTitan, Housecall Pro, Jobber, FieldEdge, Google Calendar, Outlook, or other)."
+    },
+    {
+      "key": "urgency",
+      "label": "Implementation Timeframe",
+      "promptGuidance": "Clarify whether they want to explore an immediate pilot, launch in 2-4 weeks, or are researching options."
+    }
+  ],
+  "recommendedNextSteps": {
+    "discoveryCall": {
+      "label": "Book a 20-Minute Discovery Call",
+      "description": "Best when the operator wants to review their call flow, CRM stack, and custom scope directly on the calendar.",
+      "route": "/contact#discovery-call"
+    },
+    "pilotApplication": {
+      "label": "Apply for Founding Partner Pilot",
+      "description": "Best for active US operators with 2+ service trucks looking to test one focused priority bottleneck with white-glove engineering support.",
+      "action": "open_pilot_modal"
+    },
+    "writtenEnquiry": {
+      "label": "Send Written Enquiry",
+      "description": "Best when the visitor wants to leave contact details for a written reply.",
+      "route": "/contact#enquiry-form"
+    }
+  }
+}

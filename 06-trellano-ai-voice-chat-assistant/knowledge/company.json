@@ -1,0 +1,44 @@
+{
+  "brandName": "TRELLANO AI SOLUTIONS",
+  "shortName": "Trellano",
+  "positioning": "AI automation consultancy serving US residential and commercial HVAC, plumbing, and home-service contractors.",
+  "targetCustomers": {
+    "industries": ["HVAC", "Plumbing", "Electrical", "Roofing & Restoration"],
+    "region": "United States",
+    "idealFleetSize": "2 to 25+ service trucks where office dispatchers get overwhelmed during morning rushes, seasonal peaks, heatwaves, freezes, or after 5:00 PM."
+  },
+  "operatingPrinciples": [
+    {
+      "title": "Designed Specifically for Field Service Constraints",
+      "summary": "Built for contractors whose technicians cannot answer phones safely from roofs, attics, or crawlspaces."
+    },
+    {
+      "title": "Configured Around Business Rules",
+      "summary": "Every workflow follows approved diagnostic fees, weekend emergency surcharges, ZIP service territories, arrival windows, and dispatch software fields rather than rigid templates."
+    },
+    {
+      "title": "Supports Existing Office Staff",
+      "summary": "Acts as a 24/7 buffer during call spikes and after-hours emergencies, with instant live human transfers whenever callers ask for staff or a supervisor."
+    },
+    {
+      "title": "Compliance & Data Confidentiality",
+      "summary": "Follows daytime TCPA quiet-hours scheduling, honors STOP/unsubscribe requests immediately, and keeps call recordings, transcripts, and enquiry data dedicated strictly to the client workflow."
+    }
+  ],
+  "rollout": {
+    "typicalTimeline": "1 to 3 weeks depending on scope, number of phone lines, and CRM integration depth.",
+    "phoneNumberPolicy": "No change to the contractor's main business phone number; connects via carrier call forwarding or Ring-2 overflow rules.",
+    "testingPolicy": "Every deployment runs through sandbox scenario testing before going live on primary customer lines.",
+    "fallbackPolicy": "Out-of-scope inquiries or complex commercial tenders are never guessed; the AI collects caller callback details and routes a priority alert to office staff."
+  },
+  "pricingPolicy": {
+    "model": "Custom-scoped",
+    "summary": "Trellano does not publish flat one-size-fits-all pricing because each deployment is configured around phone line count, call volume, workflow selection, and CRM depth. Scope and investment are reviewed together on a 20-minute Discovery Call."
+  },
+  "consultation": {
+    "callTitle": "20-Minute Discovery Call",
+    "calendlyUrl": "https://calendly.com/kunal-trellano/trellano-ai-solutions-20-minute-discovery-call",
+    "contactEmail": "kunal.trellano@gmail.com",
+    "websiteUrl": "https://www.trellano.com"
+  }
+}

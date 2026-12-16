@@ -1,0 +1,85 @@
+{
+  "services": [
+    {
+      "id": "ai-inbound-receptionist",
+      "name": "AI Inbound Receptionist",
+      "category": "24/7 Voice Coverage",
+      "tagline": "Never leave another caller wondering who will answer.",
+      "summary": "A voice-enabled receptionist trained on HVAC and plumbing terminology that answers incoming calls 24/7, triages emergencies, quotes authorized diagnostic rates, schedules appointments, and transfers callers to humans when configured.",
+      "capabilities": [
+        "Daytime overflow (Ring-2 triage) and 24/7 after-hours/weekend emergency call handling",
+        "Custom diagnostic rate and emergency surcharge quoting strictly within approved rules",
+        "Address, equipment issue, and urgency qualification (e.g., burst pipes, no-heat freezes, 94-degree AC failure)",
+        "Direct dispatch scheduling and warm live transfers to office managers or on-call technicians"
+      ],
+      "stages": ["Incoming Call", "AI Qualification", "Appointment Booking", "Team Notification"],
+      "routePath": "/solutions/ai-inbound-receptionist"
+    },
+    {
+      "id": "lead-reactivation",
+      "name": "Lead Reactivation",
+      "category": "Pipeline Recovery",
+      "tagline": "Turn yesterday's enquiries into new conversations.",
+      "summary": "Scans dormant unbooked estimates and past quotes (typically 14 to 90 days old) in your CRM and sends personalized, TCPA-compliant follow-ups to convert stalled opportunities into booked jobs.",
+      "capabilities": [
+        "Targets unbooked estimates without adding ad spend",
+        "References specific proposed equipment or work (such as heat pumps, tankless heaters, or whole-home repipes)",
+        "Strictly enforces TCPA daytime quiet hours and immediate STOP/unsubscribe compliance",
+        "Hands interested homeowner replies straight into booking or advisor notification"
+      ],
+      "stages": ["Estimate Backlog Audit", "Compliant Outreach", "Two-Way Qualification", "Job Booked"],
+      "routePath": "/solutions/lead-reactivation"
+    },
+    {
+      "id": "speed-to-lead",
+      "name": "Speed-to-Lead",
+      "category": "Rapid Response",
+      "tagline": "Respond while their interest is still high.",
+      "summary": "Connects to website forms, Google Local Services Ads, and quote directories to initiate instant two-way follow-up within 45 seconds before competitors call back.",
+      "capabilities": [
+        "Sub-45-second outreach target after web form or ad enquiry submission",
+        "Instant two-way scope, ZIP code, and urgency qualification",
+        "Direct booking handoff into dispatch calendar or immediate staff notification",
+        "Eliminates lead drop-off during peak field shifts"
+      ],
+      "stages": ["Web or Ad Enquiry", "Sub-45s AI Follow-Up", "Scope Qualification", "Booked Dispatch"],
+      "routePath": "/solutions/speed-to-lead"
+    }
+  ],
+  "integrations": {
+    "fieldServiceCrms": ["ServiceTitan", "Housecall Pro", "Jobber", "FieldEdge"],
+    "calendars": ["Google Calendar", "Microsoft Outlook"],
+    "phoneSystems": ["Existing business carrier call forwarding", "Ring-2 overflow routing"]
+  },
+  "pilotProgram": {
+    "name": "Founding Partner Pilot Program",
+    "eligibility": "Active US HVAC and plumbing operators running 2+ service vehicles who want to test one high-impact bottleneck with white-glove engineering support.",
+    "steps": [
+      {
+        "step": "01",
+        "name": "Operational Discovery",
+        "outcome": "Bottleneck Assessment"
+      },
+      {
+        "step": "02",
+        "name": "Scope Agreement",
+        "outcome": "Single Priority Scope"
+      },
+      {
+        "step": "03",
+        "name": "Sandbox Setup & Testing",
+        "outcome": "Verified Sandbox Protocol"
+      },
+      {
+        "step": "04",
+        "name": "Live Operational Review",
+        "outcome": "Weekly Performance Review"
+      },
+      {
+        "step": "05",
+        "name": "Collaborative Decision",
+        "outcome": "Expansion Roadmap"
+      }
+    ]
+  }
+}

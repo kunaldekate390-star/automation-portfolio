@@ -1,0 +1,14 @@
+{
+  "reply": "Trellano AI Solutions provides three primary automation services specifically designed for residential and commercial HVAC and plumbing contractors. Our goal is to handle the communication work so your team can focus on the technical work.\n\nHere is a breakdown of what we offer:\n\n1.  **AI Inbound Receptionist:** This acts as a 24/7 digital receptionist that answers your incoming calls. It handles call triage, qualifies emergencies (like \"no-heat\" or \"burst pipe\" situations), quotes authorized diagnostic rates, and can even schedule directly into your dispatch calendar or perform warm transfers to your team.\n2.  **Lead Reactivation:** We scan your existing CRM for dormant, unbooked estimates (typically 14 to 90 days old) and initiate personalized, TCPA-compliant follow-ups. It is a great way to turn stalled opportunities into booked jobs without spending more on marketing.\n3.  **Speed-to-Lead:** This service focuses on responding to web and ad enquiries within 45 seconds. By instantly qualifying the lead—checking their ZIP code, scope of work, and urgency—we help you secure the job before competitors can even call them back.\n\nWe integrate with common industry tools like **ServiceTitan, Housecall Pro, Jobber, and FieldEdge**, as well as standard calendars like Google and Outlook.\n\nAre you looking to solve a specific bottleneck in your current workflow, or were you just curious about the scope of our services?",
+  "visitorContext": {
+    "sessionId": "portfolio-verify-01"
+  },
+  "actions": [],
+  "toolEvents": [
+    {
+      "name": "get_services",
+      "status": "completed",
+      "summary": "Retrieved 3 Trellano service overview(s)"
+    }
+  ]
+}

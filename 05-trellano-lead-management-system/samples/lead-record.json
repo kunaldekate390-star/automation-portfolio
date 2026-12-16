@@ -1,0 +1,19 @@
+{
+  "lead_id": "lead_example_001",
+  "lead_type": "Pilot Application",
+  "full_name": "Jordan Taylor",
+  "email": "jordan.taylor@example.com",
+  "phone": "+1-555-0148",
+  "company_name": "Northstar Heating & Air",
+  "company_website": "https://northstarhvac.example.com",
+  "service_interest": "Trade: HVAC | Fleet: 6-15 trucks | Need: After-hours AI receptionist",
+  "message": "Looking to automate missed after-hours calls and book directly into Google Calendar.",
+  "booking_event_id": "",
+  "booking_date": "",
+  "booking_time": "",
+  "booking_timezone": "",
+  "lead_source": "Website Pilot Form",
+  "booking_status": "N/A",
+  "email_status": "Sent",
+  "follow_up_status": "New"
+}
