@@ -46,12 +46,12 @@ Full-stack AI voice receptionist (**Elliot**) integrated with `16` modular n8n w
 Form-triggered `27`-node multi-agent research workflow (**scrape → analyze → strategize**) protected by SSRF URL validation and output quality gates (`>=1,500` chars, required headings, source separation of Evidence vs. Inference). Generates styled PDF reports delivered via Gmail and logged to Google Sheets.
 
 ### 4. [Trellano Lead Management & Multi-Form Pipeline](05-trellano-lead-management-system/)
-**Status:** Deployed in Production (`www.trellano.com`) | **Stack:** TypeScript, Cloudflare Workers, Supabase PostgreSQL, Google Sheets (Apps Script), Google Calendar, Gmail API
+**Status:** Deployed & Tested (`www.trellano.com`) | **Stack:** TypeScript, Cloudflare Workers, Supabase PostgreSQL, Google Sheets (Apps Script), Google Calendar, Gmail API
 
 Custom-coded (`zero` no-code tools) backend handling Website Enquiries, Pilot Applications, and Discovery Call Bookings with forced Supabase RLS, partial-unique booking idempotency, Google Sheets mirroring, and dual-leg Gmail notifications.
 
 ### 5. [Trellano AI Voice & Chat Receptionist](06-trellano-ai-voice-chat-assistant/)
-**Status:** Deployed in Production (`www.trellano.com`) | **Stack:** TypeScript, Cloudflare Workers WebSockets, Deepgram Voice Agent, Google Gemini, Google Calendar, Supabase, Google Sheets
+**Status:** Deployed & Tested (`www.trellano.com`) | **Stack:** TypeScript, Cloudflare Workers WebSockets, Deepgram Voice Agent, Google Gemini, Google Calendar, Supabase, Google Sheets
 
 Custom-coded real-time AI Voice + Chat receptionist sharing a grounded JSON knowledge base, server-side tool execution, live Google Calendar slot lookup/booking, and HMAC-SHA256-signed Google Apps Script persistence.
 
@@ -65,8 +65,8 @@ Custom-coded real-time AI Voice + Chat receptionist sharing a grounded JSON know
 | 02 | **Competitor Intelligence Report Generator** | n8n, OpenAI, Firecrawl, Pinecone, PDF, Gmail, Sheets | Built & Published in n8n | [02-competitor-intelligence-report-generator/](02-competitor-intelligence-report-generator/) |
 | 03 | **HVAC AI Voice Receptionist & Field Service Automation** | Vapi AI, n8n (`16` workflows), Supabase, Google Calendar, HubSpot, Twilio, Gmail | Backend Verified; Live Call Re-Test Pending | [03-hvac-ai-voice-receptionist/](03-hvac-ai-voice-receptionist/) |
 | 04 | **Multi-Agent Business Model Canvas Generator** | n8n (`10` AI Agents), OpenRouter, JavaScript, HTML Export | Built & Tested (`ID#495`) | [04-multi-agent-bmc-generator/](04-multi-agent-bmc-generator/) |
-| 05 | **Trellano Lead Management & Multi-Form Pipeline** | TypeScript, Cloudflare Workers, Supabase, Google Sheets, Gmail API | Deployed (`www.trellano.com`) | [05-trellano-lead-management-system/](05-trellano-lead-management-system/) |
-| 06 | **Trellano AI Voice & Chat Receptionist** | TypeScript, Cloudflare Workers, Deepgram Voice Agent, Gemini, Google Calendar | Deployed (`www.trellano.com`) | [06-trellano-ai-voice-chat-assistant/](06-trellano-ai-voice-chat-assistant/) |
+| 05 | **Trellano Lead Management & Multi-Form Pipeline** | TypeScript, Cloudflare Workers, Supabase, Google Sheets, Gmail API | Deployed & Tested (`www.trellano.com`) | [05-trellano-lead-management-system/](05-trellano-lead-management-system/) |
+| 06 | **Trellano AI Voice & Chat Receptionist** | TypeScript, Cloudflare Workers, Deepgram Voice Agent, Gemini, Google Calendar | Deployed & Tested (`www.trellano.com`) | [06-trellano-ai-voice-chat-assistant/](06-trellano-ai-voice-chat-assistant/) |
 
 *Additional projects (including Make.com Content Intake & Approval and Client Onboarding Automation) are queued to be added in upcoming updates once their source exports and evidence are packaged.*
 

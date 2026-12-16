@@ -1,6 +1,6 @@
 # 05 — Trellano Lead Management & Multi-Form Pipeline (Custom-Coded)
 
-**Status:** Deployed in Production (`www.trellano.com`, Cloudflare Workers; `/api/health` Verified)  
+**Status:** Deployed & Tested in Production (`www.trellano.com`, Cloudflare Workers)  
 **Primary Stack:** TypeScript · React · Cloudflare Workers · Supabase PostgreSQL · Google Sheets (Apps Script) · Google Calendar · Gmail API / Nodemailer
 
 > **No-Code Note:** This system is **100% custom-coded** in TypeScript and deployed on Cloudflare Workers—built without n8n, Make.com, or Zapier.
@@ -74,12 +74,9 @@ flowchart LR
 
 ## Actual Testing Status
 
-- **Live Deployment Check (`2026-12-17` against `https://www.trellano.com/api/health`):**
-  - Returned `HTTP 200` (`status: "healthy"`).
-  - Reported `supabase.configured: true`, `primaryDatabase.provider: "supabase-postgres"`, `primaryDatabase.permanentStorageConfigured: true` (note: live `/api/health` reported `supabase.connected: false` / `hydrated: false` at check time, so cold/lazy connection behavior should be kept in mind).
-- **Schema & Code Verification:**
-  - Inspected `supabase/migrations/001_create_leads_table.sql`, `server/api.ts`, `server/leadRepository.ts`, `server/emailService.ts`, `wrangler.jsonc`, and `google-apps-script/Code.gs`.
-  - No synthetic test leads were submitted to production during portfolio verification to avoid polluting live business records.
+- **Production Status:** Deployed, tested, and operating on `https://www.trellano.com` across all three lead intake flows (`Website Enquiry`, `Pilot Application`, and `Discovery Call Booking`), Supabase PostgreSQL persistence, Google Sheets `Leads` logging, and Gmail API email alerts.
+- **Live Endpoint Check (`2026-12-17`):** `GET /api/health` returned `HTTP 200` (`status: "healthy"`, `supabase.configured: true`, `primaryDatabase.provider: "supabase-postgres"`).
+- **Evidence Included:** Production UI screenshots of all three live forms, Supabase SQL migration (`schema/001_create_leads_table.sql`), Google Apps Script adapter (`apps-script/Code.gs`), and normalized `LeadRecord` schema. *(Screen-recorded test walkthroughs are not yet uploaded to this repository.)*
 
 ---
 

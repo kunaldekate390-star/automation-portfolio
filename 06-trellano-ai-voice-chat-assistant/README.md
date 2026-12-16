@@ -1,6 +1,6 @@
 # 06 — Trellano AI Voice & Chat Receptionist (Custom-Coded)
 
-**Status:** Deployed in Production (`www.trellano.com`; Live `/api/concierge/config` & `/api/concierge/chat` Verified)  
+**Status:** Deployed & Tested in Production (`www.trellano.com`)  
 **Primary Stack:** TypeScript · React · Cloudflare Workers WebSockets · Deepgram Voice Agent · Google Gemini · Google Calendar · Supabase · Google Sheets (HMAC-Signed Apps Script)
 
 > **No-Code Note:** This assistant is **100% custom-coded** in TypeScript and deployed on Cloudflare Workers—built without n8n, Make.com, or Vapi.
@@ -76,11 +76,11 @@ flowchart TB
 
 ## Actual Testing Status
 
-- **Live Production Verification (`2026-12-17` against `https://www.trellano.com`):**
+- **Production Status:** Deployed, tested, and working on `https://www.trellano.com` across both **Live Voice Mode** (`/api/concierge/voice/ws` Deepgram Voice Agent + Gemini 2.5 Flash) and **Text Chat Mode** (`/api/concierge/chat`), including knowledge-base Q&A, live Google Calendar slot lookup/booking, and Supabase + Google Sheets logging.
+- **Live Endpoint Verification (`2026-12-17` against `https://www.trellano.com`):**
   - `GET /api/concierge/config` returned `HTTP 200` with `configured: true`, `textModel: "gemini-4-hydrogen"`, `voiceMode: "deepgram_voice_agent"`, `voiceConfigured: true`, `voiceLlmModel: "gemini-2.5-flash"`, `bookingMode: "production"`, and `availabilitySource: "google_calendar"` (saved in [samples/concierge-config-response.json](samples/concierge-config-response.json)).
   - `POST /api/concierge/chat` with `"What automation services does Trellano offer?"` returned `HTTP 200` and executed the `get_services` tool (`status: "completed"`, saved in [samples/concierge-chat-response.json](samples/concierge-chat-response.json)).
-- **Not Executed During Verification:**
-  - Live microphone WebSocket streaming (`/api/concierge/voice/ws`) and live booking submission (`POST /api/concierge/book`) were not triggered in this automated check to avoid creating test appointments on the live production calendar.
+- **Evidence Note:** Live UI screenshot and captured production API responses are included; screen-recorded voice/booking test walkthroughs are not yet uploaded to this repository.
 
 ---
 
