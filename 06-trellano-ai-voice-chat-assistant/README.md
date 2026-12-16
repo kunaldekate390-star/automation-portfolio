@@ -84,6 +84,13 @@ flowchart TB
 
 ---
 
+## Screenshots
+
+### Live AI Voice & Chat Concierge Widget (`www.trellano.com`)
+![Trellano AI Voice and Chat Concierge](screenshots/concierge-voice-chat-ui.jpg)
+
+---
+
 ## Included Artifacts & Setup
 
 - [apps-script/ConciergeBooking.gs](apps-script/ConciergeBooking.gs) — HMAC-SHA256-authenticated Google Apps Script adapter for Google Calendar `Freebusy`/events and 20-column Google Sheets logging.

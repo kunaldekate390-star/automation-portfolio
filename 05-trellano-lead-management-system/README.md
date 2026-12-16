@@ -85,11 +85,17 @@ flowchart LR
 
 ## Screenshots
 
-### Trellano AI Solutions — Deployed Landing View
-![Trellano Landing Page](screenshots/trellano-landing.png)
+### Deployed Landing Page (`www.trellano.com`)
+![Trellano Landing Page](screenshots/trellano-hero.jpg)
 
-### Solutions & Lead Capture Workflows
-![Trellano Solutions Section](screenshots/trellano-solutions.png)
+### Form 1 — Discovery Call Booking
+![Discovery Call Booking Form](screenshots/discovery-call-booking-form.jpg)
+
+### Form 2 — Founding Partner Pilot Application
+![Founding Partner Pilot Application Form](screenshots/pilot-application-form.jpg)
+
+### Form 3 — Operational Enquiry Form
+![Operational Enquiry Form](screenshots/operational-enquiry-form.jpg)
 
 ---
 
