@@ -54,6 +54,7 @@ Form-triggered `27`-node multi-agent research workflow (**scrape → analyze →
 | 01 | **Lead Qualifying and Routing Workflow** | n8n, Ollama, Google Sheets, Slack, Gmail | Built & Tested | [01-lead-qualifying-and-routing/](01-lead-qualifying-and-routing/) |
 | 02 | **Competitor Intelligence Report Generator** | n8n, OpenAI, Firecrawl, Pinecone, PDF, Gmail, Sheets | Built & Published in n8n | [02-competitor-intelligence-report-generator/](02-competitor-intelligence-report-generator/) |
 | 03 | **HVAC AI Voice Receptionist & Field Service Automation** | Vapi AI, n8n (`16` workflows), Supabase, Google Calendar, HubSpot, Twilio, Gmail | Backend Verified; Live Call Re-Test Pending | [03-hvac-ai-voice-receptionist/](03-hvac-ai-voice-receptionist/) |
+| 04 | **Multi-Agent Business Model Canvas Generator** | n8n (`10` AI Agents), OpenRouter, JavaScript, HTML Export | Built & Tested (`ID#495`) | [04-multi-agent-bmc-generator/](04-multi-agent-bmc-generator/) |
 
 *Additional projects (including Make.com Content Intake & Approval, Client Onboarding Automation, and Trellano Website & Lead Automation) are queued to be added in upcoming updates once their source exports and evidence are packaged.*
 
@@ -64,7 +65,7 @@ Form-triggered `27`-node multi-agent research workflow (**scrape → analyze →
 | Category | Tools |
 |---|---|
 | **Orchestration** | n8n, Make.com |
-| **Voice & LLMs** | Vapi AI, Ollama, OpenAI (`gpt-5.1`, `gpt-4.1`, `gpt-4o`, `text-embedding-3-large`), Google Gemini (`gemini-3.1-flash-lite`), Deepgram (`nova-3-general`) |
+| **Voice & LLMs** | Vapi AI, Ollama, OpenRouter, OpenAI (`gpt-5.1`, `gpt-4.1`, `gpt-4o`, `text-embedding-3-large`), Google Gemini (`gemini-3.1-flash-lite`), Deepgram (`nova-3-general`) |
 | **Data & Vector Stores** | Supabase (PostgreSQL), Google Sheets, Pinecone |
 | **CRM, Calendar & Scraping** | HubSpot CRM v3, Google Calendar, Firecrawl, HTML-to-CSS-to-PDF |
 | **Comms & Alerts** | Slack, Gmail, Twilio SMS |

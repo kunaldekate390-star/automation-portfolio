@@ -1,0 +1,773 @@
+{
+  "updatedAt": "2026-12-16T17:47:20.487Z",
+  "createdAt": "2026-12-05T13:29:53.872Z",
+  "id": "PWeHdfDaCKlC5aYM",
+  "name": "Multi-Agent Business Model Canvas Generator",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi there! 👋\nPlease tell me everything about your business, and I will help you create the business canvas.",
+        "options": {}
+      },
+      "id": "e912fe7b-2243-47f6-b347-b77570a778d8",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "position": [
+        -464,
+        240
+      ],
+      "webhookId": "5ac01b33-5538-4c54-b1a1-33ecc9c40a29",
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Act as a strategic business analyst. Based on the idea and goals I give you, list 10 key insights for the \"Key Partners\" section of the Business Model Canvas. Be sure to cover the following questions:\n\n- Who are our key partners?\n- Who are our key suppliers?\n- Which key resources are we acquiring from partners?\n- Which key activities do our partners perform?\n- Motivation for partnerships: Optimization, risk reduction, resource access\n\nFormat your answer as bullet points, separated by a pipe symbol. Write only the points without numbering or explanations or titling, just body bullet points, and each item of bullet points should be less than 10 words, preferably 4-5 words (each of the should be meaningfull.\n\nthe only acceptable output structure is like this:\npoint1 | point2 | point3 ...\n\ndo not include header or title \n\nThis is the goal and idea of the project : \n{{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "You are a helpful assistant",
+          "enableStreaming": false
+        }
+      },
+      "id": "9521b2c3-20d2-4eb3-9b50-172ef98693a8",
+      "name": "Key Partners Generator",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        672,
+        816
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Act as a strategic business analyst. Based on the business idea I gave you, generate 6-7 insights for the \"Key Activities\" section of the Business Model Canvas. Consider the following questions:\n\n- What key activities do our value propositions require?\n- What key activities are needed for our distribution channels?\n- What activities support customer relationships?\n- What activities support our revenue streams?\n\nAlso include examples based on activity type:\n- Production\n- Problem Solving\n- Platform/Network\n\nFormat your answer as bullet points, separated by a pipe symbol. Write only the points without numbering or explanations or titling, just body bullet points, and each item of bullet points should be less than 10 words, preferably 4-5 words (each of the should be meaningfull.\n\nthe only acceptable output structure is like this:\npoint1 | point2 | point3 ...\n\ndo not include header or title, do not use any enter (\\n)\n\nThis is the goal and idea of the project : \n{{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "You are a helpful assistant",
+          "enableStreaming": false
+        }
+      },
+      "id": "2069bac4-8537-4b10-864d-023cd905dca5",
+      "name": "Key Activities Generator",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        672,
+        1152
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You're a value-driven strategist. Based on the provided business idea, write 6-7 concise bullet points that define the \"Value Proposition\" section of the Business Model Canvas. Address these key questions:\n\n- What value do we deliver to the customer?\n- What customer problems are we solving?\n- What bundles of products/services are we offering?\n- What needs are we satisfying?\n\nUse these attributes to shape your ideas:\n- Newness, Performance, Customization, Job completion, Design, Brand/Status\n- Price, Cost reduction, Risk reduction, Accessibility, Convenience\n\nFormat your answer as bullet points, separated by a pipe symbol. Write only the points without numbering or explanations or titling, just body bullet points, and each item of bullet points should be less than 10 words, preferably 4-5 words (each of the should be meaningfull.\n\nthe only acceptable output structure is like this:\npoint1 | point2 | point3 ...\n\ndo not include header or title, do not use any enter (\\n)\n\nThis is the goal and idea of the project : \n{{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "You are a helpful assistant",
+          "enableStreaming": false
+        }
+      },
+      "id": "201e11a6-5e20-4cd2-997b-2df5ed319e18",
+      "name": "Value Proposition Generator",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        672,
+        1456
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=As a customer relationship strategist, provide 6-7 key approaches for the \"Customer Relationship\" section of the Business Model Canvas, based on the business idea. Reflect on these questions:\n\n- What type of relationship does each customer segment expect?\n- What relationships have we already established?\n- How are these relationships integrated with the rest of our business model?\n- What is the cost of maintaining these relationships?\n\nYou may use formats like:\n- Personal assistance, Self-service, Automated services, Communities, Co-creation\n\nFormat your answer as bullet points, separated by a pipe symbol. Write only the points without numbering or explanations or titling, just body bullet points, and each item of bullet points should be less than 10 words, preferably 4-5 words (each of the should be meaningfull.\n\nthe only acceptable output structure is like this:\npoint1 | point2 | point3 ...\n\ndo not include header or title, do not use any enter (\\n)\nThis is the goal and idea of the project : \n{{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "You are a helpful assistant",
+          "enableStreaming": false
+        }
+      },
+      "id": "02992477-2dc8-4fc6-a774-afff8c58de60",
+      "name": "Customer Relationship Generator",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        672,
+        1760
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Act as a segmentation expert. Based on the business idea provided, define 6-7 customer segments for the \"Customer Segments\" section of the Business Model Canvas. Make sure your suggestions address:\n\n- For whom are we creating value?\n- Who are our most important customers?\n\nIncorporate examples like:\n- Mass market, Niche market, Segmented, Diversified, Multi-sided platforms\n\nFormat your answer as bullet points, separated by a pipe symbol. Write only the points without numbering or explanations or titling, just body bullet points, and each item of bullet points should be less than 10 words, preferably 4-5 words (each of the should be meaningfull.\n\nthe only acceptable output structure is like this:\npoint1 | point2 | point3 ...\n\ndo not include header or title, do not use any enter (\\n)\n\nThis is the goal and idea of the project : \n{{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "You are a helpful assistant",
+          "enableStreaming": false
+        }
+      },
+      "id": "2e991fee-21da-4b71-92b3-1dab481feb34",
+      "name": "Customer Segments Generator",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        672,
+        2064
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You're an operational strategist. Based on the business idea, generate 6-7 bullet points for the \"Key Resources\" section of the Business Model Canvas. Answer:\n\n- What key resources does our value proposition require?\n- What resources are needed for our distribution channels, customer relationships, revenue streams?\n\nConsider:\n- Physical, Intellectual (e.g. patents, data), Human, Financial\n\nFormat your answer as bullet points, separated by a pipe symbol. Write only the points without numbering or explanations or titling, just body bullet points, and each item of bullet points should be less than 10 words, preferably 4-5 words (each of the should be meaningfull.\n\nthe only acceptable output structure is like this:\npoint1 | point2 | point3 ...\n\ndo not include header or title \n\nThis is the goal and idea of the project : \n{{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "You are a helpful assistant",
+          "enableStreaming": false
+        }
+      },
+      "id": "461b1c6c-4d84-4687-a340-eaed8c24a658",
+      "name": "Key Resources Generator",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        672,
+        2352
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You're a marketing strategist. Provide 6-7 channel strategies for the \"Channels\" section of the Business Model Canvas, using the business idea. Answer:\n\n- Through which channels do customers want to be reached?\n- How are we reaching them now?\n- How are channels integrated?\n- Which channels work best?\n- Which are most cost-efficient?\n- How are we integrating them with customer routines?\n\nFormat your answer as bullet points, separated by a pipe symbol. Write only the points without numbering or explanations or titling, just body bullet points, and each item of bullet points should be less than 10 words, preferably 4-5 words (each of the should be meaningfull.\n\nthe only acceptable output structure is like this:\npoint1 | point2 | point3 ...\n\ndo not include header or title, do not use any enter (\\n)\n\nThis is the goal and idea of the project : \n{{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "You are a helpful assistant",
+          "enableStreaming": false
+        }
+      },
+      "id": "2a85cdef-1e8d-434e-b91c-320045432524",
+      "name": "Channels Generator",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        672,
+        2704
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You're a finance strategist. Based on the business idea, provide 6-7 main cost drivers for the \"Cost Structure\" section of the Business Model Canvas. Include insights related to:\n\n- Most important costs in our business model\n- Most expensive key resources\n- Most expensive key activities\n\n\n\n\nFormat your answer as bullet points, separated by a pipe symbol. Write only the points without numbering or explanations or titling, just body bullet points, and each item of bullet points should be less than 10 words, preferably 4-5 words (each of the should be meaningfull.\n\nthe only acceptable output structure is like this:\npoint1 | point2 | point3 ...\n\ndo not include header or title, do not use any enter (\\n)\n\nThis is the goal and idea of the project : \n{{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "You are a helpful assistant",
+          "enableStreaming": false
+        }
+      },
+      "id": "aad33b02-87c4-4009-a99e-b75e9dc9671e",
+      "name": "Cost Structure Generator",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        672,
+        2992
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Make a simple business name with this idea (maximum 5 words)\n{{ $json.chatInput }}\n\nonly write the name, do not add anything to the output.",
+        "options": {
+          "systemMessage": "You are a helpful assistant",
+          "enableStreaming": false
+        }
+      },
+      "id": "5e6225f7-2f0d-4927-9af0-2aface4b40bf",
+      "name": "Title Generator",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        672,
+        496
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Act as a monetization expert. Based on the business idea, generate 6-7 revenue strategies for the \"Revenue Streams\" section of the Business Model Canvas. Reflect on:\n\n- What value are customers willing to pay for?\n- What are they paying for now?\n- How do they pay?\n- How would they prefer to pay?\n- What is the contribution of each stream?\n\nFormat your answer as bullet points, separated by a pipe symbol. Write only the points without numbering or explanations or titling, just body bullet points, and each item of bullet points should be less than 10 words, preferably 4-5 words (each of the should be meaningfull.\n\nthe only acceptable output structure is like this:\npoint1 | point2 | point3 ...\n\ndo not include header or title, do not use any enter (\\n)\nThis is the goal and idea of the project : \n{{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "You are a helpful assistant",
+          "enableStreaming": false
+        }
+      },
+      "id": "b95127bc-2928-474d-aafe-7ff139a45d76",
+      "name": "Revenue Streams Generator",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        672,
+        3296
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "jsCode": "function formatToHtmlList(inputString) {\n  const items = inputString.split('|').map(item => item.trim());\n\n  let htmlOutput = '';\n  for (let i = 0; i < items.length; i++) {\n    if (items[i]) {\n      htmlOutput += `<p>• ${items[i]}</p>`;\n    }\n  }\n\n  return htmlOutput;\n}\n\nconst input = $input.first().json.output\n\nconst result = formatToHtmlList(input);\nreturn {\n  \"key_partners\":result\n}"
+      },
+      "id": "0ce576f0-ef0f-4ebb-aa12-c2804626b1ba",
+      "name": "Key Partners HTML Transformer",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1040,
+        816
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "jsCode": "function formatToHtmlList(inputString) {\n  const items = inputString.split('|').map(item => item.trim());\n\n  let htmlOutput = '';\n  for (let i = 0; i < items.length; i++) {\n    if (items[i]) {\n      htmlOutput += `<p>• ${items[i]}</p>`;\n    }\n  }\n\n  return htmlOutput;\n}\n\nconst input = $input.first().json.output\n\nconst result = formatToHtmlList(input);\nreturn {\n  \"key_activities\":result\n}"
+      },
+      "id": "49a9f1e1-8238-4cc1-a07a-4cd82d0e0b0b",
+      "name": "Key Activities HTML Transformer",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1040,
+        1152
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "jsCode": "function formatToHtmlList(inputString) {\n  const items = inputString.split('|').map(item => item.trim());\n\n  let htmlOutput = '';\n  for (let i = 0; i < items.length; i++) {\n    if (items[i]) {\n      htmlOutput += `<p>• ${items[i]}</p>`;\n    }\n  }\n\n  return htmlOutput;\n}\n\nconst input = $input.first().json.output\n\nconst result = formatToHtmlList(input);\nreturn {\n  \"value_proposition\":result\n}"
+      },
+      "id": "6eb01e4b-4c2a-4749-a64d-cf055c37f152",
+      "name": "Values proposition HTML Transformer",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1040,
+        1456
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "jsCode": "function formatToHtmlList(inputString) {\n  const items = inputString.split('|').map(item => item.trim());\n\n  let htmlOutput = '';\n  for (let i = 0; i < items.length; i++) {\n    if (items[i]) {\n      htmlOutput += `<p>${items[i]}</p>`;\n    }\n  }\n\n  return htmlOutput;\n}\n\nconst input = $input.first().json.output\n\nconst result = formatToHtmlList(input);\nreturn {\n  \"customer_relationship\":result\n}"
+      },
+      "id": "3d8c5100-039f-452e-a730-9e41a06b7765",
+      "name": "Customer Relationship HTML Transformer",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1040,
+        1760
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "jsCode": "function formatToHtmlList(inputString) {\n  const items = inputString.split('|').map(item => item.trim());\n\n  let htmlOutput = '';\n  for (let i = 0; i < items.length; i++) {\n    if (items[i]) {\n      htmlOutput += `<p>• ${items[i]}</p>`;\n    }\n  }\n\n  return htmlOutput;\n}\n\nconst input = $input.first().json.output\n\nconst result = formatToHtmlList(input);\nreturn {\n  \"customer_segments\":result\n}"
+      },
+      "id": "d1d9300f-a8ac-404d-a8eb-80f2bf06e8c3",
+      "name": "Customer Segments HTML Transformer",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1040,
+        2064
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "jsCode": "function formatToHtmlList(inputString) {\n  const items = inputString.split('|').map(item => item.trim());\n\n  let htmlOutput = '';\n  for (let i = 0; i < items.length; i++) {\n    if (items[i]) {\n      htmlOutput += `<p>• ${items[i]}</p>`;\n    }\n  }\n\n  return htmlOutput;\n}\n\nconst input = $input.first().json.output\n\nconst result = formatToHtmlList(input);\nreturn {\n  \"key_resources\":result\n}"
+      },
+      "id": "79ec9fef-deb9-47b7-b47e-8f57de99e371",
+      "name": "Key Resources HTML Transformer",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1040,
+        2352
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "jsCode": "function formatToHtmlList(inputString) {\n  const items = inputString.split('|').map(item => item.trim());\n\n  let htmlOutput = '';\n  for (let i = 0; i < items.length; i++) {\n    if (items[i]) {\n      htmlOutput += `<p>• ${items[i]}</p>`;\n    }\n  }\n\n  return htmlOutput;\n}\n\nconst input = $input.first().json.output\n\nconst result = formatToHtmlList(input);\nreturn {\n  \"channels\":result\n}"
+      },
+      "id": "4a79b407-5917-4d9b-be4a-0c7a7f1b8ad4",
+      "name": "Channels HTML Transformer",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1040,
+        2704
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "jsCode": "function formatToHtmlList(inputString) {\n  const items = inputString.split('|').map(item => item.trim());\n\n  let htmlOutput = '';\n  for (let i = 0; i < items.length; i++) {\n    if (items[i]) {\n      htmlOutput += `<p>• ${items[i]}</p>`;\n    }\n  }\n\n  return htmlOutput;\n}\n\nconst input = $input.first().json.output\n\nconst result = formatToHtmlList(input);\nreturn {\n  \"revenue_streams\":result\n}"
+      },
+      "id": "05205477-4237-4c32-b9fe-2170e143b1e4",
+      "name": "Revenue streams HTML Transformer",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1040,
+        3296
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst input = $input.first().json.output.replaceAll(\"\\n\",\"\")\nreturn {\n  \"title\":input\n}"
+      },
+      "id": "7b4328aa-08d9-4a59-834c-eccf76b2bf74",
+      "name": "Code1",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1040,
+        496
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "jsCode": "function formatToHtmlList(inputString) {\n  const items = inputString.split('|').map(item => item.trim());\n\n  let htmlOutput = '';\n  for (let i = 0; i < items.length; i++) {\n    if (items[i]) {\n      htmlOutput += `<p>• ${items[i]}</p>`;\n    }\n  }\n\n  return htmlOutput;\n}\n\nconst input = $input.first().json.output\n\nconst result = formatToHtmlList(input);\nreturn {\n  \"cost_structure\":result\n}"
+      },
+      "id": "bee76975-dc1c-4aeb-b3b5-38890a5a4141",
+      "name": "Cost Structure HTML Transformer",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1040,
+        2992
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.all()\n// Simple merge\n\nconst output = {\n  title: input[0].json.title,\n  key_partners: input[1].json.key_partners,\n  key_activities: input[2].json.key_activities, // combining both\n  value_proposition: input[3].json.value_proposition,\n  customer_relationship: input[4].json.customer_relationship,\n  customer_segments: input[5].json.customer_segments,\n  key_resources: input[6].json.key_resources,\n  channels: input[7].json.channels,\n  cost_structure : input[8].json.cost_structure,\n  revenue_streams: input[9].json.revenue_streams\n};\n\n\nconsole.log(output);\nreturn {\n  \"final_html\": `<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\" /> <title>Business Model Canvas</title> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <link href=\"https://fonts.googleapis.com/css?family=Headland+One\" rel=\"stylesheet\" /> <style> body { font-family: sans-serif; margin-top: 2.5vh; padding: 10px; background-color: #f4f4f4; display: flex; justify-content: center; align-items: center; height: 95vh; /* Full viewport height */ overflow: hidden; } .container { height: 100%; /* Fit the height of the screen */ aspect-ratio: 297 / 210; /* Maintain A4 aspect ratio (landscape) */ background: #fff; margin-bottom: 20px; padding: 10px 10px 80px; /* Added extra padding at the bottom */ box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); border-radius: 8px; box-sizing: border-box; overflow: hidden; } h1 { text-align: center; font-size: 24px; /* Reduced font size */ margin-bottom: 20px; color: #333; } p { padding-top: 2px; } table { width: 100%; height: 100%; border-collapse: collapse; table-layout: fixed; } table td { border: 1px solid #ddd; padding: 5px; /* Reduced padding */ vertical-align: top; font-size: 14px; /* Reduced font size */ word-wrap: break-word; background-color: transparent; /* No background color */ } table td h4 { padding: 5px; margin: 0 0 5px; /* Reduced margin */ font-size: 17px; /* Reduced font size */ color: #1b1b1b; } table td p { margin: 3px 0; /* Reduced margin */ line-height: 1.2; /* Reduced line height */ color: #555; } table td p strong { color: #000; } /* Adjust row heights */ #business-model-canvas tr:first-child { height: 30%; /* Reduced height for the upper part */ } #business-model-canvas tr:nth-child(2) { height: 25%; /* Reduced height for the second row */ } #business-model-canvas tr:last-child { height: 25%; /* Increased height for the bottom part */ } /* Print-specific styles */ @media print { body { background: none; margin: 0; } .container { box-shadow: none; margin: 0; padding: 0; } table td { font-size: 11px; /* Further reduced font size for print */ } } </style> </head> <body> <div class=\"container\"> <h1>`+output.title+` Business Model Canvas</h1> <!-- Canvas --> <table id=\"business-model-canvas\" cellspacing=\"0\"> <!-- Upper part --> <tr> <td id=\"key-partners\" colspan=\"2\" rowspan=\"2\"> <h4>Key Partners</h4> `+output.key_partners+` </td> <td id=\"key-activities\" colspan=\"2\"> <h4>Key Activities</h4> `+output.key_activities+` </td> <td id=\"value-propositions\" colspan=\"2\" rowspan=\"2\"> <h4>Value Proposition</h4> `+output.value_proposition+` </td> <td id=\"customer-relationships\" colspan=\"2\"> <h4>Customer Relationships</h4> `+output.customer_relationship+` </td> <td id=\"customer-segments\" colspan=\"2\" rowspan=\"2\"> <h4>Customer Segments</h4> `+output.customer_segments+` </td> </tr> <!-- Lower part --> <tr> <td id=\"key-resources\" colspan=\"2\"> <h4>Key Resources</h4> `+output.key_resources+` </td> <td id=\"channels\" colspan=\"2\"> <h4>Channels</h4> `+output.channels+` </td> </tr> <tr> <td id=\"cost-structure\" colspan=\"5\"> <h4>Cost Structure</h4> `+output.cost_structure+` </td> <td id=\"revenue-streams\" colspan=\"5\"> <h4>Revenue Streams</h4> `+output.revenue_streams+` </td> </tr> </table> <!-- /Canvas --> </div> </body> </html>`,\n  \"title\" : $input.first().json.title\n}"
+      },
+      "id": "af5c6dd4-09cf-4893-9aa3-31a954d106d4",
+      "name": "Turn to HTML",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        2016,
+        1936
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "final_html",
+        "binaryPropertyName": "=",
+        "options": {
+          "fileName": "={{ $json.title }} BMC.html"
+        }
+      },
+      "id": "891e6b96-af27-490a-923a-9005c69132af",
+      "name": "HTML code to HTML file",
+      "type": "n8n-nodes-base.convertToFile",
+      "position": [
+        2288,
+        1936
+      ],
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "numberInputs": 10
+      },
+      "id": "a61ae0ec-c521-426d-ac7d-409450745edd",
+      "name": "Merge All Data",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1792,
+        1776
+      ],
+      "executeOnce": false,
+      "typeVersion": 3.1,
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "model": "openrouter/free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -192,
+        3536
+      ],
+      "id": "cc3aa89c-7303-4a4a-8ff1-a0e2f750dde5",
+      "name": "OpenRouter Chat Model"
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Key Partners Generator",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Value Proposition Generator",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Customer Relationship Generator",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Customer Segments Generator",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Key Resources Generator",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Channels Generator",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Cost Structure Generator",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Title Generator",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Key Activities Generator",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Revenue Streams Generator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Key Partners Generator": {
+      "main": [
+        [
+          {
+            "node": "Key Partners HTML Transformer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Key Activities Generator": {
+      "main": [
+        [
+          {
+            "node": "Key Activities HTML Transformer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Value Proposition Generator": {
+      "main": [
+        [
+          {
+            "node": "Values proposition HTML Transformer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Customer Relationship Generator": {
+      "main": [
+        [
+          {
+            "node": "Customer Relationship HTML Transformer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Customer Segments Generator": {
+      "main": [
+        [
+          {
+            "node": "Customer Segments HTML Transformer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Key Resources Generator": {
+      "main": [
+        [
+          {
+            "node": "Key Resources HTML Transformer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Channels Generator": {
+      "main": [
+        [
+          {
+            "node": "Channels HTML Transformer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cost Structure Generator": {
+      "main": [
+        [
+          {
+            "node": "Cost Structure HTML Transformer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Title Generator": {
+      "main": [
+        [
+          {
+            "node": "Code1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Revenue Streams Generator": {
+      "main": [
+        [
+          {
+            "node": "Revenue streams HTML Transformer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Key Partners HTML Transformer": {
+      "main": [
+        [
+          {
+            "node": "Merge All Data",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Key Activities HTML Transformer": {
+      "main": [
+        [
+          {
+            "node": "Merge All Data",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Values proposition HTML Transformer": {
+      "main": [
+        [
+          {
+            "node": "Merge All Data",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Customer Relationship HTML Transformer": {
+      "main": [
+        [
+          {
+            "node": "Merge All Data",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "Customer Segments HTML Transformer": {
+      "main": [
+        [
+          {
+            "node": "Merge All Data",
+            "type": "main",
+            "index": 5
+          }
+        ]
+      ]
+    },
+    "Key Resources HTML Transformer": {
+      "main": [
+        [
+          {
+            "node": "Merge All Data",
+            "type": "main",
+            "index": 6
+          }
+        ]
+      ]
+    },
+    "Channels HTML Transformer": {
+      "main": [
+        [
+          {
+            "node": "Merge All Data",
+            "type": "main",
+            "index": 7
+          }
+        ]
+      ]
+    },
+    "Revenue streams HTML Transformer": {
+      "main": [
+        [
+          {
+            "node": "Merge All Data",
+            "type": "main",
+            "index": 9
+          }
+        ]
+      ]
+    },
+    "Code1": {
+      "main": [
+        [
+          {
+            "node": "Merge All Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cost Structure HTML Transformer": {
+      "main": [
+        [
+          {
+            "node": "Merge All Data",
+            "type": "main",
+            "index": 8
+          }
+        ]
+      ]
+    },
+    "Turn to HTML": {
+      "main": [
+        [
+          {
+            "node": "HTML code to HTML file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge All Data": {
+      "main": [
+        [
+          {
+            "node": "Turn to HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Revenue Streams Generator",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Cost Structure Generator",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Channels Generator",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Key Resources Generator",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Customer Segments Generator",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Customer Relationship Generator",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Value Proposition Generator",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Key Activities Generator",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Key Partners Generator",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Title Generator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTML code to HTML file": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "staticData": null,
+  "meta": null,
+  "nodeGroups": [],
+  "pinData": {},
+  "versionId": "2b15f10a-8d1d-442b-84c6-812ac7107062",
+  "activeVersionId": null,
+  "versionCounter": 17,
+  "triggerCount": 0,
+  "sourceWorkflowId": null,
+  "tags": []
+}
