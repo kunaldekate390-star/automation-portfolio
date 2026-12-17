@@ -81,6 +81,7 @@ flowchart LR
 - **Verified Production Run (`https://www.avoca.ai/` — `Deep Analysis`):**
   - Generated the full Competitor Intelligence Report, converted Markdown → HTML → styled PDF (`36fae65f-c214-4f...pdf`), attached and delivered it via Gmail (`Competitor Intelligence Report: Avoca ai - December 13, 2026`), and logged the run (`status: sent`, `execution_id: 32`, `pdf_link`) to Google Sheets (`Competitor Intelligence Report Generator (log details)`).
 - **Evidence Included:**
+  - Sample generated PDF output (`Avoca AI — Deep Analysis`): [samples/avoca-ai-competitor-report.pdf](samples/avoca-ai-competitor-report.pdf)
   - Workflow canvas screenshot: [screenshots/workflow-canvas.png](screenshots/workflow-canvas.png)
   - Gmail PDF delivery screenshot: [screenshots/gmail-delivery-evidence.png](screenshots/gmail-delivery-evidence.png)
   - Google Sheets execution log screenshot: [screenshots/google-sheets-log-evidence.png](screenshots/google-sheets-log-evidence.png)
