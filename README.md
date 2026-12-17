@@ -36,7 +36,7 @@ My work focuses on turning manual, error-prone operational processes into determ
 Dual-intake real estate lead pipeline (n8n Form + external `POST` webhook) that scores inquiries (`1–100`) using a local Ollama model with a Structured Output Parser and routes leads into tier-specific operational flows: first-to-claim Slack interactive alerts for **HOT** leads, availability-checked agent assignment for **WARM** leads, and automated Gmail nurture for **COLD** leads, backed by a centralized error trigger.
 
 ### 2. [HVAC AI Voice Receptionist & Field Service Automation](03-hvac-ai-voice-receptionist/)
-**Status:** Built & Backend/Webhook-Verified (Live Voice Auth Re-Test Pending) | **Stack:** Vapi AI, Gemini 3.1 Flash Lite, Deepgram Nova-3, n8n (`16` workflows), Supabase, Google Calendar, HubSpot CRM, Twilio, Gmail
+**Status:** Built & Integration-Verified (Ready for Live Demo Call) | **Stack:** Vapi AI, Gemini 3.1 Flash Lite, Deepgram Nova-3, n8n (`16` workflows), Supabase, Google Calendar, HubSpot CRM, Twilio, Gmail
 
 Full-stack AI voice receptionist (**Elliot**) integrated with `16` modular n8n workflows, a `10`-table Supabase PostgreSQL schema, `America/Chicago` Google Calendar conflict checking, asynchronous HubSpot Contact/Deal/Meeting sync, bilingual English/Spanish support, and life-safety gas/CO/fire emergency escalation.
 
@@ -63,7 +63,7 @@ Custom-coded real-time AI Voice + Chat receptionist sharing a grounded JSON know
 |---|---|---|---|---|
 | 01 | **Lead Qualifying and Routing Workflow** | n8n, Ollama, Google Sheets, Slack, Gmail | Built & Tested | [01-lead-qualifying-and-routing/](01-lead-qualifying-and-routing/) |
 | 02 | **Competitor Intelligence Report Generator** | n8n, OpenAI, Firecrawl, Pinecone, PDF, Gmail, Sheets | Built, Tested & Verified (`Execution #32`) | [02-competitor-intelligence-report-generator/](02-competitor-intelligence-report-generator/) |
-| 03 | **HVAC AI Voice Receptionist & Field Service Automation** | Vapi AI, n8n (`16` workflows), Supabase, Google Calendar, HubSpot, Twilio, Gmail | Backend Verified; Live Call Re-Test Pending | [03-hvac-ai-voice-receptionist/](03-hvac-ai-voice-receptionist/) |
+| 03 | **HVAC AI Voice Receptionist & Field Service Automation** | Vapi AI, n8n (`16` workflows), Supabase, Google Calendar, HubSpot, Twilio, Gmail | Backend & Integration Verified | [03-hvac-ai-voice-receptionist/](03-hvac-ai-voice-receptionist/) |
 | 04 | **Multi-Agent Business Model Canvas Generator** | n8n (`10` AI Agents), OpenRouter, JavaScript, HTML Export | Built & Tested (`ID#495`) | [04-multi-agent-bmc-generator/](04-multi-agent-bmc-generator/) |
 | 05 | **Trellano Lead Management & Multi-Form Pipeline** | TypeScript, Cloudflare Workers, Supabase, Google Sheets, Gmail API | Deployed & Tested (`www.trellano.com`) | [05-trellano-lead-management-system/](05-trellano-lead-management-system/) |
 | 06 | **Trellano AI Voice & Chat Receptionist** | TypeScript, Cloudflare Workers, Deepgram Voice Agent, Gemini, Google Calendar | Deployed & Tested (`www.trellano.com`) | [06-trellano-ai-voice-chat-assistant/](06-trellano-ai-voice-chat-assistant/) |

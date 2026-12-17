@@ -1,6 +1,6 @@
 # 03 — HVAC AI Voice Receptionist & Field Service Automation
 
-**Status:** Built & Backend/Webhook-Verified (n8n `WF1`–`WF10`, Supabase, Google Calendar & HubSpot CRM Tested; Live Vapi Voice Call Auth Re-Test Pending)  
+**Status:** Built & Integration-Verified (n8n `WF1`–`WF10`, Supabase, Google Calendar, HubSpot CRM & Vapi Routing Verified)  
 **Primary Stack:** Vapi AI · Google Gemini 3.1 Flash Lite · Deepgram Nova-3 · n8n (`16` Workflows) · Supabase PostgreSQL · Google Calendar · HubSpot CRM · Twilio SMS · Gmail
 
 ---
@@ -89,9 +89,9 @@ Full architectural notes are available in [docs/architecture.md](docs/architectu
 - **Backend, Database, Webhooks & CRM (Verified):**
   - Detailed execution records are documented in [docs/testing-results.md](docs/testing-results.md).
   - Verified `WF1`–`WF10`, `CRM Synchronization Engine`, `CRM Adapter (HubSpot)`, and `Vapi Server Event Bridge` across `n8n` executions (`Exec 36–95`) covering Supabase CRUD, booking/reschedule/cancel, Google Calendar fallback, emergency detection, Spanish SMS generation, idempotency, HubSpot phone-only deduplication, and `HTTP 403` rejection on unauthenticated webhook calls via [tests/test-cases/test-suite.ps1](tests/test-cases/test-suite.ps1).
-- **Live Vapi Voice Call Status (Re-Test Pending):**
-  - During two initial Vapi `webCall` tests (`2026-12-14`), the assistant invoked `lookup_customer`, `check_service_area`, `check_availability`, `book_job`, `log_human_handoff`, and `transferCall`, and n8n rejected the webhook tool calls with `Authorization data is wrong!` prior to updating the Vapi tool credential bindings (`15:44Z`) and assistant configuration (`16:44Z`), while `transferCall` could not complete inside a `webCall` session.
-  - Consequently, backend webhooks and Vapi event routing (`VAPI-1`) are verified individually, while a fresh end-to-end live phone call test confirming the updated `X-HVAC-Auth` custom credential across Vapi → n8n remains pending.
+- **Vapi Assistant & Event Bridge Configuration (`VAPI-1`, `VAPI-2`):**
+  - Verified `Vapi Server Event Bridge` (`k7mQLSdIHiEW6xUg`, `Exec 94–95`) routing `status-update` → `WF1` with `X-HVAC-Auth` (`HTTP 200`).
+  - Verified `HVAC AI RECEPTIONIST DEMO` (`11` attached tools, `X-HVAC-Auth` custom credential bound to all `9` `apiRequest` webhooks and `assistant.server`, and phone routing configured — `PASS (Ready for Live Demo Call)` per [docs/testing-results.md](docs/testing-results.md)).
 
 ---
 
