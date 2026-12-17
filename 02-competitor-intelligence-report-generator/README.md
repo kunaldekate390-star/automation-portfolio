@@ -1,6 +1,6 @@
 # 02 — Competitor Intelligence Report Generator
 
-**Status:** Built & Published in n8n (Demo Recording Available; Target Environment PDF/Vector Credentials Required)  
+**Status:** Built, Tested & Verified (End-to-End Execution `#32` — PDF Report Generated, Emailed via Gmail & Logged to Google Sheets)  
 **Primary Stack:** n8n · OpenAI Multi-Agent Pipeline · Firecrawl · Pinecone · HTML-to-PDF · Gmail · Google Sheets
 
 ---
@@ -77,17 +77,28 @@ flowchart LR
 
 ## Actual Testing Status
 
-- **Status:** Built and published in n8n with a recorded editor walkthrough.
-- **Honest Verification Notes:**
-  - The workflow JSON (`27` nodes), editor screenshot ([screenshots/workflow-canvas.png](screenshots/workflow-canvas.png)), and compressed screen recording ([demo/competitor-intelligence-demo.mp4](demo/competitor-intelligence-demo.mp4)) are verified and included.
-  - Per the project implementation notes, the downstream HTML-to-PDF binary download (`Convert HTML to PDF1` → `HTTP Request` → `Send via Gmail`) depends on an active third-party `htmlcsstopdfApi` credential returning `pdf_url` and is the least-tested part of the chain across target environments.
-  - `Embeddings OpenAI` (`dimensions: 2560`) requires a pre-populated Pinecone index named `strategy-database` (`dimension: 2560`) for benchmark retrieval.
+- **Status:** Fully tested and verified end-to-end (`Execution ID #32`, `2026-12-13`).
+- **Verified Production Run (`https://www.avoca.ai/` — `Deep Analysis`):**
+  - Generated the full Competitor Intelligence Report, converted Markdown → HTML → styled PDF (`36fae65f-c214-4f...pdf`), attached and delivered it via Gmail (`Competitor Intelligence Report: Avoca ai - December 13, 2026`), and logged the run (`status: sent`, `execution_id: 32`, `pdf_link`) to Google Sheets (`Competitor Intelligence Report Generator (log details)`).
+- **Evidence Included:**
+  - Workflow canvas screenshot: [screenshots/workflow-canvas.png](screenshots/workflow-canvas.png)
+  - Gmail PDF delivery screenshot: [screenshots/gmail-delivery-evidence.png](screenshots/gmail-delivery-evidence.png)
+  - Google Sheets execution log screenshot: [screenshots/google-sheets-log-evidence.png](screenshots/google-sheets-log-evidence.png)
+  - Screen-recorded execution walkthrough: [demo/competitor-intelligence-demo.mp4](demo/competitor-intelligence-demo.mp4)
+  - Sanitized workflow export: [workflow/competitor-intelligence-report-generator.sanitized.json](workflow/competitor-intelligence-report-generator.sanitized.json) (`27` nodes, valid JSON)
 
 ---
 
 ## Screenshots
 
+### Workflow Canvas
 ![Competitor Intelligence Report Generator Canvas](screenshots/workflow-canvas.png)
+
+### Gmail PDF Delivery Evidence (`Execution #32`)
+![Gmail PDF Report Delivery](screenshots/gmail-delivery-evidence.png)
+
+### Google Sheets Run Log Evidence (`Execution #32`)
+![Google Sheets Execution Log](screenshots/google-sheets-log-evidence.png)
 
 *Demo walkthrough video (compressed for GitHub):* [demo/competitor-intelligence-demo.mp4](demo/competitor-intelligence-demo.mp4)
 

@@ -41,7 +41,7 @@ Dual-intake real estate lead pipeline (n8n Form + external `POST` webhook) that 
 Full-stack AI voice receptionist (**Elliot**) integrated with `16` modular n8n workflows, a `10`-table Supabase PostgreSQL schema, `America/Chicago` Google Calendar conflict checking, asynchronous HubSpot Contact/Deal/Meeting sync, bilingual English/Spanish support, and life-safety gas/CO/fire emergency escalation.
 
 ### 3. [Competitor Intelligence Report Generator](02-competitor-intelligence-report-generator/)
-**Status:** Built & Published in n8n (Target Environment PDF/Vector Credentials Required) | **Stack:** n8n, OpenAI Multi-Agent Pipeline, Firecrawl, Pinecone, HTML-to-PDF, Gmail, Google Sheets
+**Status:** Built, Tested & Verified (`Execution #32`) | **Stack:** n8n, OpenAI Multi-Agent Pipeline, Firecrawl, Pinecone, HTML-to-PDF, Gmail, Google Sheets
 
 Form-triggered `27`-node multi-agent research workflow (**scrape → analyze → strategize**) protected by SSRF URL validation and output quality gates (`>=1,500` chars, required headings, source separation of Evidence vs. Inference). Generates styled PDF reports delivered via Gmail and logged to Google Sheets.
 
@@ -62,7 +62,7 @@ Custom-coded real-time AI Voice + Chat receptionist sharing a grounded JSON know
 | # | Project | Core Technologies | Status | Folder |
 |---|---|---|---|---|
 | 01 | **Lead Qualifying and Routing Workflow** | n8n, Ollama, Google Sheets, Slack, Gmail | Built & Tested | [01-lead-qualifying-and-routing/](01-lead-qualifying-and-routing/) |
-| 02 | **Competitor Intelligence Report Generator** | n8n, OpenAI, Firecrawl, Pinecone, PDF, Gmail, Sheets | Built & Published in n8n | [02-competitor-intelligence-report-generator/](02-competitor-intelligence-report-generator/) |
+| 02 | **Competitor Intelligence Report Generator** | n8n, OpenAI, Firecrawl, Pinecone, PDF, Gmail, Sheets | Built, Tested & Verified (`Execution #32`) | [02-competitor-intelligence-report-generator/](02-competitor-intelligence-report-generator/) |
 | 03 | **HVAC AI Voice Receptionist & Field Service Automation** | Vapi AI, n8n (`16` workflows), Supabase, Google Calendar, HubSpot, Twilio, Gmail | Backend Verified; Live Call Re-Test Pending | [03-hvac-ai-voice-receptionist/](03-hvac-ai-voice-receptionist/) |
 | 04 | **Multi-Agent Business Model Canvas Generator** | n8n (`10` AI Agents), OpenRouter, JavaScript, HTML Export | Built & Tested (`ID#495`) | [04-multi-agent-bmc-generator/](04-multi-agent-bmc-generator/) |
 | 05 | **Trellano Lead Management & Multi-Form Pipeline** | TypeScript, Cloudflare Workers, Supabase, Google Sheets, Gmail API | Deployed & Tested (`www.trellano.com`) | [05-trellano-lead-management-system/](05-trellano-lead-management-system/) |
